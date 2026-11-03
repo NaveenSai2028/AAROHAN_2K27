@@ -1,0 +1,382 @@
+'use client';
+
+import React, { useState } from 'react';
+import {
+  Sparkles,
+  Search,
+  CheckCircle2,
+  Calendar,
+  Clock,
+  MapPin,
+  ShieldCheck,
+  Building,
+  Trophy,
+} from 'lucide-react';
+import { Navbar } from '@/components/Navbar';
+import { Hero } from '@/components/Hero';
+import { EventCard } from '@/components/EventCard';
+import { EventModal } from '@/components/EventModal';
+import { RegistrationModal } from '@/components/RegistrationModal';
+import { TicketPassModal } from '@/components/TicketPassModal';
+import { Footer } from '@/components/Footer';
+import { EVENTS, FEST_DETAILS } from '@/data/events';
+import { EventItem, Registration } from '@/lib/types';
+
+export default function HomePage() {
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [selectedEventForModal, setSelectedEventForModal] = useState<EventItem | null>(null);
+  const [registerModalOpen, setRegisterModalOpen] = useState<boolean>(false);
+  const [preselectedEventId, setPreselectedEventId] = useState<string | undefined>(undefined);
+  const [confirmedRegistration, setConfirmedRegistration] = useState<Registration | null>(null);
+  const [scheduleDay, setScheduleDay] = useState<1 | 2>(1);
+
+  const filteredEvents = EVENTS.filter((event) => {
+    const matchesCategory =
+      selectedCategory === 'all'
+        ? true
+        : selectedCategory === 'technical'
+        ? event.category === 'technical'
+        : selectedCategory === 'gaming'
+        ? event.subCategory?.includes('Esports')
+        : event.category === 'non-technical' && !event.subCategory?.includes('Esports');
+
+    const matchesSearch =
+      event.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      event.tagline.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      event.description.toLowerCase().includes(searchQuery.toLowerCase());
+
+    return matchesCategory && matchesSearch;
+  });
+
+  const handleOpenRegister = (eventId?: string) => {
+    setPreselectedEventId(eventId || EVENTS[0].id);
+    setRegisterModalOpen(true);
+  };
+
+  const handleRegistrationSuccess = (newReg: Registration) => {
+    setConfirmedRegistration(newReg);
+  };
+
+  return (
+    <div className="relative min-h-screen bg-[#edf7ef] text-emerald-950">
+      {/* Top Navbar */}
+      <Navbar onOpenRegister={handleOpenRegister} />
+
+      {/* Hero Section */}
+      <Hero onOpenRegister={handleOpenRegister} />
+
+      {/* ================= ABOUT MTIEAT & FEST ================= */}
+      <section id="about" className="py-16 md:py-20 relative bg-[#e2f3e5] border-y border-[#c8e6cb]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#c2e2c6] text-emerald-900 text-xs font-black mb-4 shadow-sm">
+            <Building className="w-4 h-4 text-emerald-600" />
+            MTIEAT PALAMANER (AUTONOMOUS)
+          </div>
+
+          <h2 className="text-3xl sm:text-4xl font-black text-emerald-950 mb-4">
+            About AAROHAN-2K26
+          </h2>
+
+          <p className="text-sm sm:text-base text-emerald-900/90 leading-relaxed max-w-3xl mx-auto mb-10 font-normal">
+            <strong>Mother Theresa Institute of Engineering and Technology - MTIEAT PALAMANER (Autonomous)</strong> is organizing the National Level Technical and Cultural Fest <strong>AAROHAN-2K26</strong> tentatively on <strong>14th & 15th December, 2026</strong> at our campus in Palamaner, Chittoor District, Andhra Pradesh. This national symposium unites collegiate visionaries, coders, creative artists, and gamers across the nation for two days of competition and excellence.
+          </p>
+
+          {/* Clean Metric Cards - NO CASH PRIZE */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+            <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
+              <div className="text-2xl font-black text-emerald-800 mb-1">Trophies & Shields</div>
+              <div className="text-xs font-bold text-emerald-950">Awards & Recognition</div>
+              <p className="text-[11px] text-emerald-800/80 mt-1">Champion trophies, shields & merit certificates</p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
+              <div className="text-2xl font-black text-emerald-800 mb-1">Entrance Fee</div>
+              <div className="text-xs font-bold text-emerald-950">₹50 / ₹100 Only</div>
+              <p className="text-[11px] text-emerald-800/80 mt-1">Per head or per team according to events</p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
+              <div className="text-2xl font-black text-emerald-800 mb-1">Autonomous College</div>
+              <div className="text-xs font-bold text-emerald-950">MTIEAT PALAMANER</div>
+              <p className="text-[11px] text-emerald-800/80 mt-1">Palamaner, Chittoor Dist., Andhra Pradesh</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= EVENTS SHOWCASE ================= */}
+      <section id="events" className="py-20 relative bg-[#edf7ef]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="text-xs font-bold uppercase tracking-widest text-emerald-700 mb-2 block">
+              13 TECHNICAL & NON-TECHNICAL EVENTS
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-emerald-950 mb-3">
+              Explore Events
+            </h2>
+            <p className="text-xs sm:text-sm text-emerald-900/80">
+              Detailed instructions, rounds, and rules are provided for every event. Entrance fee is ₹50/- or ₹100/- according to the event.
+            </p>
+          </div>
+
+          {/* Filter Bar & Search */}
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8 pb-4 border-b border-[#c8e6cb]">
+            {/* Filter Tabs */}
+            <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+              {[
+                { id: 'all', label: `All Events (${EVENTS.length})` },
+                { id: 'technical', label: `Technical (${EVENTS.filter((e) => e.category === 'technical').length})` },
+                { id: 'non-technical', label: `Non-Technical (${EVENTS.filter((e) => e.category === 'non-technical' && !e.subCategory?.includes('Esports')).length})` },
+                { id: 'gaming', label: `Esports (${EVENTS.filter((e) => e.subCategory?.includes('Esports')).length})` },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setSelectedCategory(tab.id)}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                    selectedCategory === tab.id
+                      ? 'bg-emerald-600 text-white shadow-sm'
+                      : 'bg-white text-emerald-900 border border-[#cbe9d0] hover:bg-emerald-50'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Search Input */}
+            <div className="relative w-full md:w-64">
+              <Search className="w-4 h-4 text-emerald-600 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder="Search event name..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full bg-white border border-[#cbe9d0] rounded-xl pl-9 pr-4 py-2 text-xs text-emerald-950 placeholder-gray-400 focus:outline-none focus:border-emerald-500 shadow-sm"
+              />
+            </div>
+          </div>
+
+          {/* Events Grid */}
+          {filteredEvents.length === 0 ? (
+            <div className="text-center py-12 bg-white rounded-2xl border border-[#cbe9d0]">
+              <p className="text-gray-500 text-xs">No events found matching your search.</p>
+              <button
+                onClick={() => {
+                  setSelectedCategory('all');
+                  setSearchQuery('');
+                }}
+                className="mt-2 text-xs font-bold text-emerald-700 hover:underline"
+              >
+                Reset filters
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredEvents.map((event) => (
+                <EventCard
+                  key={event.id}
+                  event={event}
+                  onViewDetails={(ev) => setSelectedEventForModal(ev)}
+                  onRegister={(eventId) => handleOpenRegister(eventId)}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ================= SCHEDULE ================= */}
+      <section id="schedule" className="py-16 md:py-20 relative bg-[#e2f3e5] border-y border-[#c8e6cb]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-xl mx-auto mb-10">
+            <span className="text-xs font-bold uppercase tracking-widest text-emerald-700 mb-2 block">
+              SCHEDULE & TIMINGS
+            </span>
+            <h2 className="text-3xl font-black text-emerald-950">
+              Event Timeline
+            </h2>
+            <p className="text-xs text-emerald-900/80 mt-1">
+              Tentatively scheduled on 14th & 15th December, 2026 at MTIEAT Campus, Palamaner.
+            </p>
+
+            <div className="inline-flex p-1 rounded-xl bg-white border border-[#c2e2c6] mt-4 shadow-sm">
+              <button
+                onClick={() => setScheduleDay(1)}
+                className={`px-5 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                  scheduleDay === 1
+                    ? 'bg-emerald-600 text-white'
+                    : 'text-emerald-900 hover:bg-emerald-50'
+                }`}
+              >
+                Day 1 • 14th Dec 2026
+              </button>
+              <button
+                onClick={() => setScheduleDay(2)}
+                className={`px-5 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                  scheduleDay === 2
+                    ? 'bg-emerald-600 text-white'
+                    : 'text-emerald-900 hover:bg-emerald-50'
+                }`}
+              >
+                Day 2 • 15th Dec 2026
+              </button>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            {scheduleDay === 1 ? (
+              <>
+                <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+                  <div>
+                    <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                      08:30 AM - 10:00 AM
+                    </span>
+                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Central Registration & Inauguration</h4>
+                    <p className="text-xs text-emerald-900/70">Main Auditorium • Lamp Lighting & Keynote</p>
+                  </div>
+                  <span className="text-xs font-bold text-emerald-800">All Participants</span>
+                </div>
+
+                <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+                  <div>
+                    <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                      10:30 AM - 01:00 PM
+                    </span>
+                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Web Designing & Logo Designing</h4>
+                    <p className="text-xs text-emerald-900/70">Computer Center Lab 3 & CAD Simulation Lab</p>
+                  </div>
+                  <span className="text-xs font-bold text-emerald-800">Technical Events</span>
+                </div>
+
+                <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+                  <div>
+                    <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                      02:00 PM - 05:00 PM
+                    </span>
+                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Tech Quiz, Act and Guess, Free Fire</h4>
+                    <p className="text-xs text-emerald-900/70">Seminar Hall 1, Seminar Hall 3 & Esports Arena</p>
+                  </div>
+                  <span className="text-xs font-bold text-emerald-800">Afternoon Sessions</span>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+                  <div>
+                    <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                      09:30 AM - 01:00 PM
+                    </span>
+                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Paper Presentation & Ideathon</h4>
+                    <p className="text-xs text-emerald-900/70">Auditorium Conference Hall & Incubation Hub</p>
+                  </div>
+                  <span className="text-xs font-bold text-emerald-800">Symposium</span>
+                </div>
+
+                <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+                  <div>
+                    <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                      01:30 PM - 04:30 PM
+                    </span>
+                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Campus Treasure Hunt & BGMI Finals</h4>
+                    <p className="text-xs text-emerald-900/70">College Quadrangle & Esports Arena</p>
+                  </div>
+                  <span className="text-xs font-bold text-emerald-800">Grand Finals</span>
+                </div>
+
+                <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+                  <div>
+                    <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                      05:00 PM - 07:00 PM
+                    </span>
+                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Valedictory Ceremony & Prize Distribution</h4>
+                    <p className="text-xs text-emerald-900/70">Main Auditorium • Trophies, Shields & Merit Certificates</p>
+                  </div>
+                  <span className="text-xs font-bold text-emerald-800">Prize Ceremony</span>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* ================= GUIDELINES ================= */}
+      <section id="guidelines" className="py-16 md:py-20 relative bg-[#edf7ef]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-xl mx-auto mb-10">
+            <span className="text-xs font-bold uppercase tracking-widest text-emerald-700 mb-2 block">
+              RULES & GUIDELINES
+            </span>
+            <h2 className="text-3xl font-black text-emerald-950">
+              General Instructions
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+            <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] space-y-2 shadow-sm">
+              <h3 className="text-sm font-bold text-emerald-950 flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                Eligibility
+              </h3>
+              <p className="text-xs text-emerald-900/80 leading-relaxed">
+                Students enrolled in B.Tech, B.E., MCA, MBA, or Polytechnic courses from recognized colleges are eligible to participate.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] space-y-2 shadow-sm">
+              <h3 className="text-sm font-bold text-emerald-950 flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                Entrance Fee
+              </h3>
+              <p className="text-xs text-emerald-900/80 leading-relaxed">
+                Entrance fees are ₹50/- per head for individual events, and ₹100/- per team for squad/group events according to the event specifications.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] space-y-2 shadow-sm">
+              <h3 className="text-sm font-bold text-emerald-950 flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                Identification
+              </h3>
+              <p className="text-xs text-emerald-900/80 leading-relaxed">
+                Carrying your original College Identity Card and generated AAROHAN Digital E-Pass is mandatory for entry and verification.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] space-y-2 shadow-sm">
+              <h3 className="text-sm font-bold text-emerald-950 flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                Certificates & Awards
+              </h3>
+              <p className="text-xs text-emerald-900/80 leading-relaxed">
+                Trophies, shields, and Merit Certificates will be awarded to 1st and 2nd rankers. All participants will receive authenticated Participation Certificates.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <Footer />
+
+      {/* Modals */}
+      <EventModal
+        event={selectedEventForModal}
+        onClose={() => setSelectedEventForModal(null)}
+        onRegister={(eventId) => handleOpenRegister(eventId)}
+      />
+
+      <RegistrationModal
+        isOpen={registerModalOpen}
+        onClose={() => setRegisterModalOpen(false)}
+        preselectedEventId={preselectedEventId}
+        onSuccess={handleRegistrationSuccess}
+      />
+
+      <TicketPassModal
+        registration={confirmedRegistration}
+        onClose={() => setConfirmedRegistration(null)}
+      />
+    </div>
+  );
+}

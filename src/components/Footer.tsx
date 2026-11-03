@@ -1,0 +1,118 @@
+'use client';
+
+import React from 'react';
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Calendar,
+  Globe,
+  ExternalLink,
+} from 'lucide-react';
+import { FEST_DETAILS } from '@/data/events';
+
+export const Footer: React.FC = () => {
+  return (
+    <footer className="relative bg-[#edf7ef] border-t border-[#c8e6cb] pt-14 pb-10 text-emerald-950 text-xs">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+          {/* Col 1 */}
+          <div className="space-y-3">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-white border border-[#cbe9d0] p-1 flex items-center justify-center flex-shrink-0 shadow-sm">
+                <img src="/college-logo.png" alt="MTIEAT Logo" className="w-full h-full object-contain" />
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-xl font-black text-emerald-950 tracking-wide">
+                  AAROHAN<span className="text-emerald-600">_2K26</span>
+                </span>
+                <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900 border border-emerald-300">
+                  AUTONOMOUS
+                </span>
+              </div>
+            </div>
+            <p className="text-emerald-900/80 leading-relaxed">
+              National Level Technical and Cultural Fest organized by Mother Theresa Institute of Engineering and Technology - MTIEAT PALAMANER (Autonomous).
+            </p>
+            <div className="flex items-center gap-2 text-emerald-800 font-bold text-xs pt-1">
+              <Calendar className="w-4 h-4 text-emerald-600" />
+              <span>14th & 15th December, 2026 (Tentative)</span>
+            </div>
+          </div>
+
+          {/* Col 2 - HOST INSTITUTION WITH mtieat.org LINK */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-black text-emerald-900 uppercase tracking-wider">
+              Host Institution
+            </h4>
+            <p className="text-emerald-950 font-bold">
+              Mother Theresa Institute of Engineering and Technology (Autonomous)
+            </p>
+            <p className="text-emerald-900/80 leading-relaxed">
+              Autonomous College • Palamaner, Chittoor Dist., Andhra Pradesh.
+            </p>
+            <a
+              href="https://mtieat.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-900 font-bold"
+            >
+              <Globe className="w-3.5 h-3.5 text-emerald-600" />
+              <span>mtieat.org</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
+
+          {/* Col 3 */}
+          <div className="space-y-2">
+            <h4 className="text-xs font-black text-emerald-900 uppercase tracking-wider">
+              Fest Segments
+            </h4>
+            <ul className="space-y-1.5 text-emerald-900/90 font-medium">
+              <li>• Technical: Web Designing & Tech Quiz</li>
+              <li>• Technical: Paper Presentation & Ideathon</li>
+              <li>• Technical: Logo Designing & AI Visual Generation</li>
+              <li>• Non-Tech: Photography & Treasure Hunt</li>
+              <li>• Non-Tech: Act and Guess (Dumb Charades)</li>
+              <li>• Non-Tech: Logo Identification & Cinema Quiz</li>
+              <li>• Esports: Free Fire & BGMI Tournaments</li>
+            </ul>
+          </div>
+
+          {/* Col 4 */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-black text-emerald-900 uppercase tracking-wider">
+              Campus & Contact
+            </h4>
+            <div className="flex items-start gap-2.5">
+              <MapPin className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
+              <span className="text-emerald-900/90">
+                MTIEAT Campus, Melumoi Post, Palamaner, Chittoor District, Andhra Pradesh - 517408.
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <Phone className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+              <span className="text-emerald-900/90 font-medium">Helpline: {FEST_DETAILS.helpline}</span>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <Mail className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+              <span className="text-emerald-900/90 font-medium">Email: {FEST_DETAILS.email}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="border-t border-[#c8e6cb] pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-emerald-800 text-[11px]">
+          <div>
+            © 2026 <strong>AAROHAN_2K26</strong> • MTIEAT PALAMANER (Autonomous).
+          </div>
+          <div className="flex items-center gap-1 font-medium">
+            <span>Palamaner, Chittoor Dist., Andhra Pradesh</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};

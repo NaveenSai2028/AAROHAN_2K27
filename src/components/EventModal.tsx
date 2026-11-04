@@ -80,7 +80,7 @@ export const EventModal: React.FC<EventModalProps> = ({
               <div>
                 <div className="text-[10px] text-emerald-800 font-medium">Entrance Fee</div>
                 <div className="font-extrabold text-xs text-emerald-950">
-                  ₹{event.fee}/-
+                  ₹{event.fee} / Person
                 </div>
               </div>
             </div>

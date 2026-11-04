@@ -97,24 +97,6 @@ export default function HomePage() {
               <p className="text-[11px] text-emerald-800/80 mt-1">(Food will be provided for all participants)</p>
             </div>
           </div>
-
-          {/* Faculty Coordinator Card */}
-          <div className="max-w-md mx-auto p-4 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm flex items-center justify-between gap-4 text-left">
-            <div>
-              <span className="text-[10px] uppercase font-bold text-emerald-700 tracking-wider block">
-                Faculty Coordinator
-              </span>
-              <h4 className="text-sm font-black text-emerald-950">Mr. Srinivasa Rao Sir</h4>
-              <p className="text-[11px] text-emerald-800 font-medium">Mother Theresa Institute of Engineering and Technology</p>
-            </div>
-            <a
-              href="tel:+919494555001"
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-300 transition-colors shadow-sm flex-shrink-0"
-            >
-              <Phone className="w-3.5 h-3.5 text-emerald-600" />
-              <span>+91 94945 55001</span>
-            </a>
-          </div>
         </div>
       </section>
 

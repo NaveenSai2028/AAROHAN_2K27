@@ -71,8 +71,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Entrance fee: ₹100/- across all events
-    const calculatedAmount = 100;
+    // Entrance fee: ₹100 per person
+    const memberCount = (teamMembers && teamMembers.length > 0) ? teamMembers.length : 1;
+    const calculatedAmount = memberCount * 100;
 
     const newReg = await createRegistration({
       name: name.trim(),

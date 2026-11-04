@@ -95,7 +95,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister }) => {
             className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-emerald-600 to-green-600 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 group"
           >
             <Sparkles className="w-5 h-5 text-yellow-200" />
-            Register for Events (₹100/-)
+            Register
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </button>
 
@@ -119,7 +119,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister }) => {
           </div>
           <div className="p-3.5 bg-white rounded-2xl border border-[#cce8d0] shadow-sm">
             <div className="text-xl sm:text-2xl font-black text-emerald-800">Entrance Fee</div>
-            <div className="text-[11px] text-emerald-900/80 font-semibold mt-0.5">₹100/- per event</div>
+            <div className="text-[11px] text-emerald-900/80 font-semibold mt-0.5">₹100 / person</div>
           </div>
           <div className="p-3.5 bg-white rounded-2xl border border-[#cce8d0] shadow-sm">
             <div className="text-xl sm:text-2xl font-black text-emerald-800">Food Provided</div>

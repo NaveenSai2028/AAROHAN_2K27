@@ -36,7 +36,7 @@ const DEPARTMENTS = [
   'Computer Science & Engineering (CSE)',
   'CSE - Artificial Intelligence & Data Science (AI&DS)',
   'CSE - Data Science (DS)',
-  'Artificial Intelligence  (AI)',
+  'CSE Artificial Intelligence (AI)',
   'Electronics & Communication Engineering (ECE)',
   'Electrical & Electronics Engineering (EEE)',
   'Mechanical Engineering (MECH)',
@@ -115,8 +115,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     });
   };
 
-  // Fixed entrance fee of ₹100 across all events
-  const dynamicFee = 100;
+  // ₹100 per person/member (e.g. 1 member = ₹100, 2 = ₹200, 3 = ₹300, 4 = ₹400)
+  const dynamicFee = memberCount * 100;
 
   if (!isOpen) return null;
 
@@ -301,14 +301,14 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   <optgroup label="Technical Events">
                     {EVENTS.filter((e) => e.category === 'technical').map((e) => (
                       <option key={e.id} value={e.id}>
-                        {e.name} (₹100)
+                        {e.name}
                       </option>
                     ))}
                   </optgroup>
                   <optgroup label="Non-Technical Events">
                     {EVENTS.filter((e) => e.category === 'non-technical').map((e) => (
                       <option key={e.id} value={e.id}>
-                        {e.name} (₹100)
+                        {e.name}
                       </option>
                     ))}
                   </optgroup>
@@ -349,7 +349,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 </span>
               </div>
               <div className="text-right">
-                <span className="text-[10px] text-emerald-700 uppercase font-bold mr-1">Entrance Fee:</span>
+                <span className="text-[10px] text-emerald-700 uppercase font-bold mr-1">Entrance Fee (₹100/person):</span>
                 <span className="text-base font-black text-emerald-950">₹{dynamicFee}/-</span>
               </div>
             </div>

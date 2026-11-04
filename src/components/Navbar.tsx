@@ -77,7 +77,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRegister }) => {
             >
               <span className="relative flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-yellow-200" />
-                Register (₹100/-)
+                Register
               </span>
             </button>
           </div>
@@ -115,7 +115,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRegister }) => {
                   className="w-full flex items-center justify-center gap-2 py-3 text-center text-sm font-bold text-white bg-gradient-to-r from-emerald-600 to-green-600 rounded-xl shadow-md"
                 >
                   <Sparkles className="w-4 h-4 text-yellow-200" />
-                  Register for Events (₹100/-)
+                  Register
                 </button>
               </div>
             </div>

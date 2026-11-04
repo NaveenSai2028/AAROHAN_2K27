@@ -52,8 +52,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRegister }) => {
               </div>
               <p className="text-[11px] text-emerald-700 font-bold flex items-center gap-1.5 mt-0.5">
                 <span>AAROHAN-2K26</span>
-                <span className="w-1 h-1 rounded-full bg-emerald-500" />
-                <span>National Level Fest</span>
               </p>
             </div>
           </a>

@@ -10,6 +10,7 @@ import {
   MapPin,
   Trophy,
   UtensilsCrossed,
+  Phone,
 } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
@@ -73,11 +74,11 @@ export default function HomePage() {
           </h2>
 
           <p className="text-sm sm:text-base text-emerald-900/90 leading-relaxed max-w-3xl mx-auto mb-10 font-normal">
-            <strong>Mother Theresa Institute of Engineering and Technology</strong> is organizing the National Level Technical and Cultural Fest <strong>AAROHAN-2K26</strong> tentatively on <strong>14th & 15th December, 2026</strong> at our campus in Palamaner, Chittoor District, Andhra Pradesh. This national symposium unites collegiate visionaries, coders, research scholars, creative artists, and esports enthusiasts across the nation for two days of competition and brilliance.
+            <strong>Mother Theresa Institute of Engineering and Technology</strong> is organizing the Technical and Cultural Fest <strong>AAROHAN-2K26</strong> tentatively on <strong>14th & 15th December, 2026</strong> at our campus in Palamaner, Chittoor District, Andhra Pradesh. This national symposium unites collegiate visionaries, coders, research scholars, creative artists, and esports enthusiasts across the nation for two days of competition and brilliance.
           </p>
 
           {/* Clean Metric Cards - NO CASH PRIZE */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto mb-8">
             <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
               <div className="text-2xl font-black text-emerald-800 mb-1">Trophies & Shields</div>
               <div className="text-xs font-bold text-emerald-950">Awards & Recognition</div>
@@ -87,7 +88,7 @@ export default function HomePage() {
             <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
               <div className="text-2xl font-black text-emerald-800 mb-1">Entrance Fee</div>
               <div className="text-xs font-bold text-emerald-950">₹100/- Only</div>
-              <p className="text-[11px] text-emerald-800/80 mt-1">Flat ₹100 registration fee for all events</p>
+              <p className="text-[11px] text-emerald-800/80 mt-1">₹100 registration fee for all events</p>
             </div>
 
             <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
@@ -95,6 +96,24 @@ export default function HomePage() {
               <div className="text-xs font-bold text-emerald-950">Hospitality & Refreshments</div>
               <p className="text-[11px] text-emerald-800/80 mt-1">(Food will be provided for all participants)</p>
             </div>
+          </div>
+
+          {/* Faculty Coordinator Card */}
+          <div className="max-w-md mx-auto p-4 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm flex items-center justify-between gap-4 text-left">
+            <div>
+              <span className="text-[10px] uppercase font-bold text-emerald-700 tracking-wider block">
+                Faculty Coordinator
+              </span>
+              <h4 className="text-sm font-black text-emerald-950">Mr. Srinivasa Rao Sir</h4>
+              <p className="text-[11px] text-emerald-800 font-medium">Mother Theresa Institute of Engineering and Technology</p>
+            </div>
+            <a
+              href="tel:+919494555001"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-300 transition-colors shadow-sm flex-shrink-0"
+            >
+              <Phone className="w-3.5 h-3.5 text-emerald-600" />
+              <span>+91 94945 55001</span>
+            </a>
           </div>
         </div>
       </section>

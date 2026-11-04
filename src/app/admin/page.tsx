@@ -217,11 +217,11 @@ export default function AdminPage() {
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
               <label className="text-xs font-bold text-emerald-900 block mb-1">
-                Admin Username
+                Enter ID
               </label>
               <input
                 type="text"
-                placeholder="admin"
+                placeholder="Enter ID"
                 value={adminUser}
                 onChange={(e) => setAdminUser(e.target.value)}
                 className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-4 py-2.5 text-sm text-emerald-950 focus:outline-none focus:border-emerald-500"
@@ -230,11 +230,11 @@ export default function AdminPage() {
 
             <div>
               <label className="text-xs font-bold text-emerald-900 block mb-1">
-                Password / PIN
+                Enter Password
               </label>
               <input
                 type="password"
-                placeholder="aarohan2026 or 2026"
+                placeholder="Enter Password"
                 value={adminPassword}
                 onChange={(e) => setAdminPassword(e.target.value)}
                 className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-4 py-2.5 text-sm text-emerald-950 focus:outline-none focus:border-emerald-500"

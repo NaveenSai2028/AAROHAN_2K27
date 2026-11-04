@@ -49,7 +49,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister }) => {
 
         {/* Subtitle */}
         <p className="text-base sm:text-xl md:text-2xl font-bold text-emerald-800/90 max-w-2xl mx-auto mb-6">
-          National Level Technical & Cultural Fest
+          Technical & Cultural Fest
         </p>
 
         {/* Date Badge Only */}
@@ -119,7 +119,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister }) => {
           </div>
           <div className="p-3.5 bg-white rounded-2xl border border-[#cce8d0] shadow-sm">
             <div className="text-xl sm:text-2xl font-black text-emerald-800">Entrance Fee</div>
-            <div className="text-[11px] text-emerald-900/80 font-semibold mt-0.5">₹100/- Flat per event</div>
+            <div className="text-[11px] text-emerald-900/80 font-semibold mt-0.5">₹100/- per event</div>
           </div>
           <div className="p-3.5 bg-white rounded-2xl border border-[#cce8d0] shadow-sm">
             <div className="text-xl sm:text-2xl font-black text-emerald-800">Food Provided</div>

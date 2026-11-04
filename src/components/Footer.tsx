@@ -8,6 +8,7 @@ import {
   Calendar,
   Globe,
   ExternalLink,
+  UserCheck,
 } from 'lucide-react';
 import { FEST_DETAILS } from '@/data/events';
 
@@ -32,7 +33,7 @@ export const Footer: React.FC = () => {
               </div>
             </div>
             <p className="text-emerald-900/80 leading-relaxed">
-              National Level Technical and Cultural Fest organized by Mother Theresa Institute of Engineering and Technology, Palamaner.
+              Technical and Cultural Fest organized by Mother Theresa Institute of Engineering and Technology, Palamaner.
             </p>
             <div className="flex items-center gap-2 text-emerald-800 font-bold text-xs pt-1">
               <Calendar className="w-4 h-4 text-emerald-600" />
@@ -92,13 +93,23 @@ export const Footer: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-2.5">
-              <Phone className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-              <span className="text-emerald-900/90 font-medium">Helpline: {FEST_DETAILS.helpline}</span>
+              <Mail className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+              <span className="text-emerald-900/90 font-medium">Email: mtieat@gmail.com</span>
             </div>
 
-            <div className="flex items-center gap-2.5">
-              <Mail className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-              <span className="text-emerald-900/90 font-medium">Email: {FEST_DETAILS.email}</span>
+            {/* Single Faculty Coordinator Box */}
+            <div className="p-3 bg-white rounded-xl border border-[#cbe9d0] shadow-sm space-y-1">
+              <span className="text-[10px] uppercase font-bold text-emerald-700 tracking-wider block">
+                Faculty Coordinator
+              </span>
+              <p className="font-extrabold text-emerald-950 text-xs">Mr. Srinivasa Rao Sir</p>
+              <a
+                href="tel:+919494555001"
+                className="inline-flex items-center gap-1.5 text-emerald-800 hover:text-emerald-950 font-bold text-xs"
+              >
+                <Phone className="w-3.5 h-3.5 text-emerald-600" />
+                <span>+91 94945 55001</span>
+              </a>
             </div>
           </div>
         </div>

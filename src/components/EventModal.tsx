@@ -12,6 +12,7 @@ import {
   Phone,
   ArrowRight,
   AlertCircle,
+  Sparkles,
 } from 'lucide-react';
 import { EventItem } from '@/lib/types';
 
@@ -38,7 +39,7 @@ export const EventModal: React.FC<EventModalProps> = ({
 
       {/* Modal Dialog */}
       <div className="relative w-full max-w-2xl max-h-[90vh] flex flex-col rounded-3xl bg-white border border-[#cbe9d0] shadow-2xl overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-200">
-        {/* Header with Emerald/Pistachio banner */}
+        {/* Header with Emerald banner */}
         <div className="p-6 sm:p-7 bg-gradient-to-r from-emerald-800 to-green-700 text-white relative">
           <button
             onClick={onClose}
@@ -79,7 +80,7 @@ export const EventModal: React.FC<EventModalProps> = ({
               <div>
                 <div className="text-[10px] text-emerald-800 font-medium">Entrance Fee</div>
                 <div className="font-extrabold text-xs text-emerald-950">
-                  ₹{event.fee}/- Flat
+                  ₹{event.fee}/-
                 </div>
               </div>
             </div>
@@ -121,7 +122,7 @@ export const EventModal: React.FC<EventModalProps> = ({
                   <span className="flex-shrink-0 w-5 h-5 rounded-full bg-emerald-200 text-emerald-900 flex items-center justify-center font-bold text-[10px]">
                     {idx + 1}
                   </span>
-                  <span className="pt-0.5">{rule}</span>
+                  <span className="pt-0.5 whitespace-pre-line leading-relaxed">{rule}</span>
                 </div>
               ))}
             </div>
@@ -178,10 +179,11 @@ export const EventModal: React.FC<EventModalProps> = ({
             </p>
           </div>
 
-          {/* Coordinators */}
+          {/* Sparks (Formerly Coordinators) */}
           <div>
-            <h4 className="text-xs uppercase tracking-wider font-extrabold text-emerald-800 mb-2">
-              Event Coordinators
+            <h4 className="text-xs uppercase tracking-wider font-extrabold text-emerald-800 mb-2 flex items-center gap-1.5">
+              <Sparkles className="w-4 h-4 text-emerald-600" />
+              Sparks
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               {event.coordinators.map((c, i) => (
@@ -191,7 +193,9 @@ export const EventModal: React.FC<EventModalProps> = ({
                 >
                   <div>
                     <span className="font-bold text-emerald-950 block">{c.name}</span>
-                    <span className="text-[10px] text-emerald-800/80">{c.role}</span>
+                    <span className="text-[10px] text-emerald-800 font-bold px-1.5 py-0.5 rounded bg-emerald-100 border border-emerald-200">
+                      Sparks
+                    </span>
                   </div>
                   <a
                     href={`tel:${c.phone}`}

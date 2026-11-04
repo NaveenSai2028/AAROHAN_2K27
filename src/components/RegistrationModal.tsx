@@ -34,13 +34,13 @@ const COLLEGES_LIST = [
 
 const DEPARTMENTS = [
   'Computer Science & Engineering (CSE)',
-  'CSE - Artificial Intelligence & Machine Learning (AI&ML)',
+  'CSE - Artificial Intelligence & Data Science (AI&DS)',
   'CSE - Data Science (DS)',
+  'Artificial Intelligence  (AI)',
   'Electronics & Communication Engineering (ECE)',
   'Electrical & Electronics Engineering (EEE)',
   'Mechanical Engineering (MECH)',
   'Civil Engineering (CIVIL)',
-  'Information Technology (IT)',
   'Master of Computer Applications (MCA)',
   'Master of Business Administration (MBA)',
 ];

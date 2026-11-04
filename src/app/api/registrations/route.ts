@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Flat ₹100/- across all events
+    // Entrance fee: ₹100/- across all events
     const calculatedAmount = 100;
 
     const newReg = await createRegistration({

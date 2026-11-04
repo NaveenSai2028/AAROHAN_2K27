@@ -107,7 +107,7 @@ export const EventCard: React.FC<EventCardProps> = ({
           <div className="flex items-center gap-1.5">
             <IndianRupee className="w-3.5 h-3.5 text-emerald-700" />
             <span className="font-extrabold text-emerald-800">
-              {event.feeType === 'per_head' ? `₹${event.fee}/head` : `₹${event.fee}/team`}
+              ₹{event.fee}/- Flat
             </span>
           </div>
           <div className="flex items-center gap-1.5 col-span-2 text-emerald-900/90">

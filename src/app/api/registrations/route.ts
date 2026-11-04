@@ -71,13 +71,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Determine correct amount
-    let calculatedAmount = event.fee;
-    const memberCount = (teamMembers && teamMembers.length > 0) ? teamMembers.length : 1;
-
-    if (event.id === 'web-designing' || event.id === 'paper-presentation' || event.id === 'logo-identification') {
-      calculatedAmount = memberCount > 1 ? 100 : 50;
-    }
+    // Flat ₹100/- across all events
+    const calculatedAmount = 100;
 
     const newReg = await createRegistration({
       name: name.trim(),
@@ -99,15 +94,18 @@ export async function POST(request: NextRequest) {
       notes: notes ? notes.trim() : undefined,
     });
 
-    return NextResponse.json({
-      success: true,
-      message: 'Registration submitted successfully!',
-      registration: newReg,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        registration: newReg,
+        message: 'Registration created successfully',
+      },
+      { status: 201 }
+    );
   } catch (error) {
     console.error('Error creating registration:', error);
     return NextResponse.json(
-      { success: false, error: 'Internal server error while saving registration' },
+      { success: false, error: 'Failed to submit registration' },
       { status: 500 }
     );
   }

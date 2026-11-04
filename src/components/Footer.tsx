@@ -22,17 +22,17 @@ export const Footer: React.FC = () => {
               <div className="w-9 h-9 rounded-xl bg-white border border-[#cbe9d0] p-1 flex items-center justify-center flex-shrink-0 shadow-sm">
                 <img src="/college-logo.png" alt="MTIEAT Logo" className="w-full h-full object-contain" />
               </div>
-              <div className="flex items-center gap-2">
-                <span className="text-xl font-black text-emerald-950 tracking-wide">
+              <div>
+                <span className="text-lg font-black text-emerald-950 tracking-wide block">
                   AAROHAN<span className="text-emerald-600">_2K26</span>
                 </span>
-                <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900 border border-emerald-300">
-                  AUTONOMOUS
+                <span className="text-[10px] text-emerald-800 font-semibold block">
+                  Mother Theresa Institute of Engineering and Technology
                 </span>
               </div>
             </div>
             <p className="text-emerald-900/80 leading-relaxed">
-              National Level Technical and Cultural Fest organized by Mother Theresa Institute of Engineering and Technology - MTIEAT PALAMANER (Autonomous).
+              National Level Technical and Cultural Fest organized by Mother Theresa Institute of Engineering and Technology, Palamaner.
             </p>
             <div className="flex items-center gap-2 text-emerald-800 font-bold text-xs pt-1">
               <Calendar className="w-4 h-4 text-emerald-600" />
@@ -45,17 +45,17 @@ export const Footer: React.FC = () => {
             <h4 className="text-xs font-black text-emerald-900 uppercase tracking-wider">
               Host Institution
             </h4>
-            <p className="text-emerald-950 font-bold">
-              Mother Theresa Institute of Engineering and Technology (Autonomous)
+            <p className="text-emerald-950 font-bold leading-snug">
+              Mother Theresa Institute of Engineering and Technology
             </p>
             <p className="text-emerald-900/80 leading-relaxed">
-              Autonomous College • Palamaner, Chittoor Dist., Andhra Pradesh.
+              Palamaner, Chittoor District, Andhra Pradesh.
             </p>
             <a
               href="https://mtieat.org"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-900 font-bold"
+              className="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-900 font-bold pt-1"
             >
               <Globe className="w-3.5 h-3.5 text-emerald-600" />
               <span>mtieat.org</span>
@@ -69,9 +69,9 @@ export const Footer: React.FC = () => {
               Fest Segments
             </h4>
             <ul className="space-y-1.5 text-emerald-900/90 font-medium">
-              <li>• Technical: Web Designing & Tech Quiz</li>
-              <li>• Technical: Paper Presentation & Ideathon</li>
-              <li>• Technical: Logo Designing & AI Visual Generation</li>
+              <li>• Technical: Project Expo & Paper Presentation</li>
+              <li>• Technical: Web Designing & Poster Presentation</li>
+              <li>• Technical: Tech Quiz, Logo Designing & AI Visual</li>
               <li>• Non-Tech: Photography & Treasure Hunt</li>
               <li>• Non-Tech: Act and Guess (Dumb Charades)</li>
               <li>• Non-Tech: Logo Identification & Cinema Quiz</li>
@@ -103,10 +103,10 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Bar */}
+        {/* Bottom Bar - College Name Only */}
         <div className="border-t border-[#c8e6cb] pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-emerald-800 text-[11px]">
           <div>
-            © 2026 <strong>AAROHAN_2K26</strong> • MTIEAT PALAMANER (Autonomous).
+            © 2026 <strong>Mother Theresa Institute of Engineering and Technology</strong>. All rights reserved.
           </div>
           <div className="flex items-center gap-1 font-medium">
             <span>Palamaner, Chittoor Dist., Andhra Pradesh</span>

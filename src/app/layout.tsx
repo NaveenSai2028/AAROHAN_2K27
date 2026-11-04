@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'AAROHAN_2K26 | National Level Fest - MTIEAT PALAMANER (Autonomous)',
+  title: 'AAROHAN_2K26 | National Level Fest - Mother Theresa Institute of Engineering and Technology',
   description:
-    'Official Portal for AAROHAN-2K26 organized by Mother Theresa Institute of Engineering and Technology - MTIEAT PALAMANER (Autonomous) on 14th & 15th December, 2026. Register for Web Designing, Tech Quiz, Paper Presentation, Ideathon, Free Fire, BGMI, Treasure Hunt, and more!',
+    'Official Portal for AAROHAN-2K26 organized by Mother Theresa Institute of Engineering and Technology on 14th & 15th December, 2026. Register for Web Designing, Tech Quiz, Paper Presentation, Project Expo, Poster Presentation, Free Fire, BGMI, Treasure Hunt, and more!',
   keywords: [
     'AAROHAN_2K26',
     'AAROHAN 2026',

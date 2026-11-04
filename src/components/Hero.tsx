@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Calendar, MapPin, Sparkles, ArrowRight, ShieldCheck, Trophy, Award } from 'lucide-react';
+import { Calendar, Sparkles, ArrowRight, UtensilsCrossed } from 'lucide-react';
 import { FEST_DETAILS } from '@/data/events';
 
 interface HeroProps {
@@ -26,8 +26,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister }) => {
       if (difference > 0) {
         setTimeLeft({
           days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-          hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60)),
-          minutes: Math.floor((difference % (1000 * 60)) / (1000 * 60)),
+          hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+          minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
           seconds: Math.floor((difference % (1000 * 60)) / 1000),
         });
       }
@@ -41,14 +41,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister }) => {
   return (
     <section className="relative pt-28 pb-16 md:pt-32 md:pb-24 flex flex-col items-center justify-center overflow-hidden bg-[#edf7ef] bg-pista-grid">
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        {/* College Header Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#c2e2c6] shadow-sm mb-6">
-          <ShieldCheck className="w-4 h-4 text-emerald-600" />
-          <span className="text-xs sm:text-sm font-black text-emerald-900 tracking-wide">
-            MTIEAT PALAMANER (Autonomous)
-          </span>
-        </div>
-
         {/* Fest Title */}
         <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight uppercase leading-none mb-3">
           <span className="text-emerald-950">AAROHAN</span>
@@ -60,20 +52,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister }) => {
           National Level Technical & Cultural Fest
         </p>
 
-        {/* Date & Location Badges */}
-        <div className="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-emerald-950 mb-10">
-          <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-[#c2e2c6] shadow-sm">
+        {/* Date Badge Only */}
+        <div className="flex items-center justify-center mb-10">
+          <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-white border border-[#c2e2c6] shadow-sm text-xs sm:text-sm text-emerald-950">
             <Calendar className="w-4 h-4 text-emerald-600" />
             <span className="font-bold">14th & 15th December, 2026</span>
             <span className="text-emerald-700/80 text-xs font-semibold">(Tentative)</span>
           </div>
-          <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-[#c2e2c6] shadow-sm">
-            <MapPin className="w-4 h-4 text-emerald-600" />
-            <span className="font-semibold">MTIEAT Campus, Palamaner, Chittoor Dist.</span>
-          </div>
         </div>
 
-        {/* Countdown Timer */}
+        {/* Countdown Timer (Clean 24-hour format) */}
         <div className="max-w-xl mx-auto mb-10">
           <p className="text-xs uppercase tracking-widest text-emerald-800 font-bold mb-3">
             Fest Kickoff Countdown
@@ -107,7 +95,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister }) => {
             className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-emerald-600 to-green-600 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 group"
           >
             <Sparkles className="w-5 h-5 text-yellow-200" />
-            Register for Events (₹50 / ₹100)
+            Register for Events (₹100/-)
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </button>
 
@@ -115,14 +103,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister }) => {
             href="#events"
             className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white hover:bg-emerald-50 border border-[#b8dfbd] text-emerald-900 font-bold text-sm sm:text-base transition-all hover:scale-105 shadow-sm flex items-center justify-center gap-2"
           >
-            Explore All 13 Events
+            Explore All 14 Events
           </a>
         </div>
 
-        {/* Quick Highlights Strip - NO CASH PRIZE */}
+        {/* Quick Highlights Strip - NO CASH PRIZE - (Food will be provided) */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto pt-6 border-t border-[#c2e2c6]">
           <div className="p-3.5 bg-white rounded-2xl border border-[#cce8d0] shadow-sm">
-            <div className="text-xl sm:text-2xl font-black text-emerald-800">13 Mega Events</div>
+            <div className="text-xl sm:text-2xl font-black text-emerald-800">14 Mega Events</div>
             <div className="text-[11px] text-emerald-900/80 font-semibold mt-0.5">Tech, Non-Tech & Esports</div>
           </div>
           <div className="p-3.5 bg-white rounded-2xl border border-[#cce8d0] shadow-sm">
@@ -131,11 +119,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister }) => {
           </div>
           <div className="p-3.5 bg-white rounded-2xl border border-[#cce8d0] shadow-sm">
             <div className="text-xl sm:text-2xl font-black text-emerald-800">Entrance Fee</div>
-            <div className="text-[11px] text-emerald-900/80 font-semibold mt-0.5">₹50 / ₹100 per event</div>
+            <div className="text-[11px] text-emerald-900/80 font-semibold mt-0.5">₹100/- Flat per event</div>
           </div>
           <div className="p-3.5 bg-white rounded-2xl border border-[#cce8d0] shadow-sm">
-            <div className="text-xl sm:text-2xl font-black text-emerald-800">Autonomous</div>
-            <div className="text-[11px] text-emerald-900/80 font-semibold mt-0.5">MTIEAT PALAMANER</div>
+            <div className="text-xl sm:text-2xl font-black text-emerald-800">Food Provided</div>
+            <div className="text-[11px] text-emerald-900/80 font-semibold mt-0.5">(Food will be provided)</div>
           </div>
         </div>
       </div>

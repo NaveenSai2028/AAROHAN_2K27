@@ -47,7 +47,7 @@ export default function AdminPage() {
     name: '',
     email: '',
     phone: '',
-    college: 'Mother Theresa Institute of Engineering and Technology - MTIEAT PALAMANER (Autonomous)',
+    college: 'Mother Theresa Institute of Engineering and Technology',
     department: 'Computer Science & Engineering',
     year: '3rd Year',
     rollNo: '',
@@ -200,7 +200,7 @@ export default function AdminPage() {
             </div>
             <h1 className="text-2xl font-black text-emerald-950">AAROHAN-2K26</h1>
             <p className="text-xs uppercase tracking-widest text-emerald-700 font-bold mt-1">
-              Admin Portal • MTIEAT PALAMANER (Autonomous)
+              Admin Portal • Mother Theresa Institute of Engineering and Technology
             </p>
             <p className="text-xs text-emerald-900/70 mt-1">
               Review participants, verify payment screenshots & 12-digit UTR codes.
@@ -250,7 +250,7 @@ export default function AdminPage() {
           </form>
 
           <div className="mt-5 text-center text-[11px] text-emerald-800/80 font-bold">
-            MTIEAT PALAMANER (Autonomous)
+            Mother Theresa Institute of Engineering and Technology
           </div>
         </div>
       </div>
@@ -275,7 +275,7 @@ export default function AdminPage() {
                 </span>
               </div>
               <p className="text-[11px] text-emerald-800/80 font-bold hidden sm:block">
-                MTIEAT PALAMANER (Autonomous)
+                Mother Theresa Institute of Engineering and Technology
               </p>
             </div>
           </div>
@@ -465,7 +465,7 @@ export default function AdminPage() {
               Registrations List ({filteredRegistrations.length} entries)
             </span>
             <span className="text-xs text-emerald-800 font-bold">
-              MTIEAT PALAMANER (Autonomous)
+              Mother Theresa Institute of Engineering and Technology
             </span>
           </div>
 
@@ -788,7 +788,7 @@ export default function AdminPage() {
                 >
                   {EVENTS.map((ev) => (
                     <option key={ev.id} value={ev.id}>
-                      {ev.name} ({ev.feeType === 'per_head' ? '₹50/head' : '₹100/team'})
+                      {ev.name} (₹100/-)
                     </option>
                   ))}
                 </select>

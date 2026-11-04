@@ -37,26 +37,23 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRegister }) => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          {/* Logo & College Brand with Real College Emblem */}
-          <a href="#" className="flex items-center gap-3 group">
-            <div className="w-11 h-11 rounded-xl bg-white border border-[#cbe9d0] p-1 flex items-center justify-center transition-transform group-hover:scale-105 shadow-sm">
+          {/* Logo & College Name Brand */}
+          <a href="#" className="flex items-center gap-3 group max-w-xl">
+            <div className="w-11 h-11 rounded-xl bg-white border border-[#cbe9d0] p-1 flex items-center justify-center transition-transform group-hover:scale-105 shadow-sm flex-shrink-0">
               <img
                 src="/college-logo.png"
-                alt="MTIEAT Logo"
+                alt="Mother Theresa Institute Logo"
                 className="w-full h-full object-contain"
               />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xl font-extrabold tracking-wide text-emerald-950">
-                  AAROHAN<span className="text-emerald-600">_2K26</span>
-                </span>
-                <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
-                  AUTONOMOUS
-                </span>
+              <div className="text-sm sm:text-base md:text-lg font-black tracking-tight text-emerald-950 leading-tight">
+                Mother Theresa Institute of Engineering and Technology
               </div>
-              <p className="text-[10px] text-emerald-800/80 font-bold hidden sm:block">
-                MTIEAT PALAMANER (Autonomous)
+              <p className="text-[11px] text-emerald-700 font-bold flex items-center gap-1.5 mt-0.5">
+                <span>AAROHAN-2K26</span>
+                <span className="w-1 h-1 rounded-full bg-emerald-500" />
+                <span>National Level Fest</span>
               </p>
             </div>
           </a>
@@ -82,7 +79,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRegister }) => {
             >
               <span className="relative flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-yellow-200" />
-                Register Now
+                Register (₹100/-)
               </span>
             </button>
           </div>
@@ -120,7 +117,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRegister }) => {
                   className="w-full flex items-center justify-center gap-2 py-3 text-center text-sm font-bold text-white bg-gradient-to-r from-emerald-600 to-green-600 rounded-xl shadow-md"
                 >
                   <Sparkles className="w-4 h-4 text-yellow-200" />
-                  Register for Events
+                  Register for Events (₹100/-)
                 </button>
               </div>
             </div>

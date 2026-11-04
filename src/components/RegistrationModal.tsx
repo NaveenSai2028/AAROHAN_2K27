@@ -21,7 +21,7 @@ interface RegistrationModalProps {
 }
 
 const COLLEGES_LIST = [
-  'Mother Theresa Institute of Engineering and Technology - MTIEAT PALAMANER (Autonomous)',
+  'Mother Theresa Institute of Engineering and Technology',
   'Sreenivasa Institute of Technology and Management Studies (SITAMS)',
   'Kuppam Engineering College (KEC)',
   'Sri Venkateswara College of Engineering (SVCE Tirupati)',
@@ -64,7 +64,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     name: '',
     email: '',
     phone: '',
-    college: 'Mother Theresa Institute of Engineering and Technology - MTIEAT PALAMANER (Autonomous)',
+    college: 'Mother Theresa Institute of Engineering and Technology',
     customCollege: '',
     department: DEPARTMENTS[0],
     year: '3rd Year',
@@ -115,16 +115,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     });
   };
 
-  // Dynamic fee calculation
-  const isSoloOrDuo = ['web-designing', 'paper-presentation', 'logo-identification'].includes(currentEvent.id);
-  let dynamicFee = currentEvent.fee;
-  if (isSoloOrDuo) {
-    dynamicFee = memberCount > 1 ? 100 : 50;
-  } else if (currentEvent.feeType === 'per_team') {
-    dynamicFee = 100;
-  } else {
-    dynamicFee = 50;
-  }
+  // Fixed entrance fee of ₹100 across all events
+  const dynamicFee = 100;
 
   if (!isOpen) return null;
 
@@ -269,7 +261,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               OFFICIAL REGISTRATION
             </span>
             <span className="text-xs text-emerald-100 font-semibold">
-              MTIEAT PALAMANER (Autonomous)
+              Mother Theresa Institute of Engineering and Technology
             </span>
           </div>
 
@@ -309,14 +301,14 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   <optgroup label="Technical Events">
                     {EVENTS.filter((e) => e.category === 'technical').map((e) => (
                       <option key={e.id} value={e.id}>
-                        {e.name} ({e.feeType === 'per_head' ? '₹50/head' : '₹100/team'})
+                        {e.name} (₹100)
                       </option>
                     ))}
                   </optgroup>
                   <optgroup label="Non-Technical Events">
                     {EVENTS.filter((e) => e.category === 'non-technical').map((e) => (
                       <option key={e.id} value={e.id}>
-                        {e.name} ({e.feeType === 'per_head' ? '₹50/head' : '₹100/team'})
+                        {e.name} (₹100)
                       </option>
                     ))}
                   </optgroup>
@@ -342,7 +334,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   </select>
                 ) : (
                   <div className="w-full bg-[#edf7ef] border border-[#cbe9d0] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-emerald-950 font-bold">
-                    {memberCount} {memberCount === 1 ? 'Member (Solo)' : 'Members (Fixed Squad)'}
+                    {memberCount} {memberCount === 1 ? 'Member (Solo)' : 'Members (Fixed Team)'}
                   </div>
                 )}
               </div>
@@ -449,27 +441,32 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     </option>
                   ))}
                 </select>
+              </div>
 
-                {formData.college === 'Other / External College' && (
+              {formData.college === 'Other / External College' && (
+                <div className="sm:col-span-2">
+                  <label className="text-xs font-semibold text-emerald-900 block mb-1">
+                    Enter Your College / Institution Name <span className="text-red-500">*</span>
+                  </label>
                   <input
                     type="text"
                     required
-                    placeholder="Enter your college full name and city"
+                    placeholder="e.g. S.V. University College of Engineering"
                     value={formData.customCollege}
                     onChange={(e) => setFormData({ ...formData, customCollege: e.target.value })}
-                    className="w-full mt-2 bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-emerald-950 placeholder-gray-400 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-emerald-950 placeholder-gray-400 focus:outline-none focus:border-emerald-500"
                   />
-                )}
-              </div>
+                </div>
+              )}
 
               <div>
                 <label className="text-xs font-semibold text-emerald-900 block mb-1">
-                  Department
+                  Department / Branch <span className="text-red-500">*</span>
                 </label>
                 <select
                   value={formData.department}
                   onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                  className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-emerald-950 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-emerald-950 font-medium focus:outline-none focus:border-emerald-500"
                 >
                   {DEPARTMENTS.map((dept) => (
                     <option key={dept} value={dept}>
@@ -481,55 +478,50 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
               <div>
                 <label className="text-xs font-semibold text-emerald-900 block mb-1">
-                  Year of Study
+                  Year of Study <span className="text-red-500">*</span>
                 </label>
                 <select
                   value={formData.year}
                   onChange={(e) => setFormData({ ...formData, year: e.target.value })}
-                  className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-emerald-950 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-emerald-950 font-medium focus:outline-none focus:border-emerald-500"
                 >
                   <option value="1st Year">1st Year</option>
                   <option value="2nd Year">2nd Year</option>
                   <option value="3rd Year">3rd Year</option>
                   <option value="4th Year">4th Year</option>
+                  <option value="Post Graduate (MCA / MBA / M.Tech)">Post Graduate (MCA / MBA / M.Tech)</option>
                 </select>
               </div>
+
+              {memberCount > 1 && (
+                <div className="sm:col-span-2">
+                  <label className="text-xs font-semibold text-emerald-900 block mb-1">
+                    Team Name (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Pixel Pioneers / Tech Titans"
+                    value={formData.teamName}
+                    onChange={(e) => setFormData({ ...formData, teamName: e.target.value })}
+                    className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-emerald-950 placeholder-gray-400 focus:outline-none focus:border-emerald-500"
+                  />
+                </div>
+              )}
             </div>
           </div>
 
-          {/* Section 3: Additional Team Members Details (Rendered if memberCount > 1) */}
+          {/* Section 3: Additional Team Members Details (if memberCount > 1) */}
           {memberCount > 1 && (
             <div className="space-y-4 pt-4 border-t border-[#d6eed9]">
               <div className="flex items-center justify-between">
-                <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-emerald-800 block">
-                    3. Additional Team Members Details ({teamMembers.length} Members)
-                  </label>
-                  <p className="text-[11px] text-emerald-800/80">
-                    Please enter the contact & roll number details for each teammate.
-                  </p>
-                </div>
-
-                <div className="text-xs font-bold text-emerald-900 bg-emerald-100 px-3 py-1 rounded-lg">
-                  Total Team: {memberCount} Members
-                </div>
-              </div>
-
-              {/* Optional Team Name */}
-              <div>
-                <label className="text-xs font-semibold text-emerald-900 block mb-1">
-                  Team / Squad Name (Optional)
+                <label className="text-xs font-bold uppercase tracking-wider text-emerald-800 block">
+                  3. Additional Team Members ({teamMembers.length} remaining)
                 </label>
-                <input
-                  type="text"
-                  placeholder="e.g. Pixel Pioneers / Alpha Squad"
-                  value={formData.teamName}
-                  onChange={(e) => setFormData({ ...formData, teamName: e.target.value })}
-                  className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-emerald-950 placeholder-gray-400 focus:outline-none focus:border-emerald-500"
-                />
+                <span className="text-[11px] text-emerald-700 font-semibold">
+                  Total Squad: {memberCount} Persons
+                </span>
               </div>
 
-              {/* Dynamic Member Cards */}
               <div className="space-y-3">
                 {teamMembers.map((member, idx) => (
                   <div
@@ -537,13 +529,13 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     className="p-3.5 rounded-2xl bg-[#edf7ef] border border-[#cbe9d0] space-y-2.5"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-black text-emerald-950 flex items-center gap-1.5">
-                        <span className="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold">
-                          {idx + 2}
-                        </span>
-                        Team Member #{idx + 2} Details
+                      <span className="text-xs font-bold text-emerald-950 flex items-center gap-1.5">
+                        <Users className="w-3.5 h-3.5 text-emerald-700" />
+                        Team Member #{idx + 2}
                       </span>
-                      <span className="text-[10px] text-emerald-800 font-semibold">Teammate</span>
+                      <span className="text-[10px] text-emerald-700 font-semibold">
+                        Teammate #{idx + 2}
+                      </span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -656,70 +648,74 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     </label>
 
                     {paymentScreenshot && (
-                      <div className="relative w-12 h-12 rounded-lg overflow-hidden border border-emerald-500 flex-shrink-0">
+                      <div className="relative w-14 h-14 rounded-xl border-2 border-emerald-500 overflow-hidden shadow-sm flex-shrink-0">
                         <img
                           src={paymentScreenshot}
-                          alt="Preview"
+                          alt="Uploaded receipt"
                           className="w-full h-full object-cover"
                         />
+                        <div className="absolute inset-0 bg-emerald-600/30 flex items-center justify-center">
+                          <Check className="w-5 h-5 text-white stroke-[3]" />
+                        </div>
                       </div>
                     )}
                   </div>
                   {paymentScreenshot && (
-                    <p className="text-[11px] text-emerald-700 font-semibold flex items-center gap-1">
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      Payment photo uploaded successfully!
+                    <p className="text-[11px] text-emerald-700 font-semibold">
+                      ✓ Payment photo successfully attached.
                     </p>
                   )}
                 </div>
 
-                {/* 12-digit UTR Input */}
+                {/* 12-Digit UTR Input */}
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-emerald-900 block">
-                    12-Digit UTR Code / UPI Transaction ID <span className="text-red-500">*</span>
+                    12-Digit UPI Transaction ID / UTR Number <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
                     required
                     maxLength={12}
-                    placeholder="Enter exactly 12 digits (e.g. 412093847291)"
+                    placeholder="Enter exactly 12-digit UTR code (e.g. 412093847291)"
                     value={formData.utrNumber}
                     onChange={(e) => setFormData({ ...formData, utrNumber: e.target.value.replace(/\s+/g, '') })}
-                    className="w-full bg-white border border-[#cbe9d0] focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm font-mono tracking-wider text-emerald-950 font-bold focus:outline-none"
+                    className="w-full bg-white border-2 border-emerald-400 focus:border-emerald-600 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-mono text-emerald-950 font-bold focus:outline-none uppercase tracking-wider"
                   />
-                  <p className="text-[10px] text-emerald-800/80">
-                    Find the 12-digit UPI Ref ID / UTR in your payment details on PhonePe/GPay.
+                  <p className="text-[10px] text-emerald-700">
+                    Find this 12-digit number on your Google Pay / PhonePe / Paytm completed payment receipt.
                   </p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Submit Action */}
-          <div className="pt-3 border-t border-[#d6eed9] flex items-center justify-between gap-4">
-            <button
-              type="button"
-              onClick={onClose}
-              disabled={loading}
-              className="px-5 py-2.5 rounded-xl text-xs font-bold text-emerald-900 hover:text-emerald-950"
-            >
-              Cancel
-            </button>
+          {/* Terms checkbox */}
+          <div className="flex items-center gap-2 pt-2">
+            <input
+              type="checkbox"
+              id="terms"
+              checked={formData.agreeTerms}
+              onChange={(e) => setFormData({ ...formData, agreeTerms: e.target.checked })}
+              className="w-4 h-4 text-emerald-600 rounded border-gray-300 focus:ring-emerald-500"
+            />
+            <label htmlFor="terms" className="text-xs text-emerald-900 font-medium">
+              I agree to abide by the official rules and guidelines of AAROHAN-2K26.
+            </label>
+          </div>
 
+          {/* Submit Button */}
+          <div className="pt-2">
             <button
               type="submit"
-              disabled={loading}
-              className="px-8 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-sm transition-all flex items-center gap-2 disabled:opacity-50"
+              disabled={loading || !formData.agreeTerms}
+              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-700 hover:to-green-700 text-white font-black text-sm tracking-wide shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
             >
               {loading ? (
-                <>
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  <span>Verifying & Submitting...</span>
-                </>
+                <span>Submitting Registration & Verifying...</span>
               ) : (
                 <>
                   <Sparkles className="w-4 h-4 text-yellow-200" />
-                  <span>Submit Registration ({memberCount} {memberCount === 1 ? 'Member' : 'Members'} • ₹{dynamicFee})</span>
+                  <span>Confirm Registration (₹{dynamicFee}/-) & Get E-Pass</span>
                 </>
               )}
             </button>

@@ -8,9 +8,8 @@ import {
   Calendar,
   Clock,
   MapPin,
-  ShieldCheck,
-  Building,
   Trophy,
+  UtensilsCrossed,
 } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
@@ -66,20 +65,15 @@ export default function HomePage() {
       {/* Hero Section */}
       <Hero onOpenRegister={handleOpenRegister} />
 
-      {/* ================= ABOUT MTIEAT & FEST ================= */}
+      {/* ================= ABOUT FEST ================= */}
       <section id="about" className="py-16 md:py-20 relative bg-[#e2f3e5] border-y border-[#c8e6cb]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#c2e2c6] text-emerald-900 text-xs font-black mb-4 shadow-sm">
-            <Building className="w-4 h-4 text-emerald-600" />
-            MTIEAT PALAMANER (AUTONOMOUS)
-          </div>
-
           <h2 className="text-3xl sm:text-4xl font-black text-emerald-950 mb-4">
             About AAROHAN-2K26
           </h2>
 
           <p className="text-sm sm:text-base text-emerald-900/90 leading-relaxed max-w-3xl mx-auto mb-10 font-normal">
-            <strong>Mother Theresa Institute of Engineering and Technology - MTIEAT PALAMANER (Autonomous)</strong> is organizing the National Level Technical and Cultural Fest <strong>AAROHAN-2K26</strong> tentatively on <strong>14th & 15th December, 2026</strong> at our campus in Palamaner, Chittoor District, Andhra Pradesh. This national symposium unites collegiate visionaries, coders, creative artists, and gamers across the nation for two days of competition and excellence.
+            <strong>Mother Theresa Institute of Engineering and Technology</strong> is organizing the National Level Technical and Cultural Fest <strong>AAROHAN-2K26</strong> tentatively on <strong>14th & 15th December, 2026</strong> at our campus in Palamaner, Chittoor District, Andhra Pradesh. This national symposium unites collegiate visionaries, coders, research scholars, creative artists, and esports enthusiasts across the nation for two days of competition and brilliance.
           </p>
 
           {/* Clean Metric Cards - NO CASH PRIZE */}
@@ -92,14 +86,14 @@ export default function HomePage() {
 
             <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
               <div className="text-2xl font-black text-emerald-800 mb-1">Entrance Fee</div>
-              <div className="text-xs font-bold text-emerald-950">₹50 / ₹100 Only</div>
-              <p className="text-[11px] text-emerald-800/80 mt-1">Per head or per team according to events</p>
+              <div className="text-xs font-bold text-emerald-950">₹100/- Only</div>
+              <p className="text-[11px] text-emerald-800/80 mt-1">Flat ₹100 registration fee for all events</p>
             </div>
 
             <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
-              <div className="text-2xl font-black text-emerald-800 mb-1">Autonomous College</div>
-              <div className="text-xs font-bold text-emerald-950">MTIEAT PALAMANER</div>
-              <p className="text-[11px] text-emerald-800/80 mt-1">Palamaner, Chittoor Dist., Andhra Pradesh</p>
+              <div className="text-2xl font-black text-emerald-800 mb-1">Food Provided</div>
+              <div className="text-xs font-bold text-emerald-950">Hospitality & Refreshments</div>
+              <p className="text-[11px] text-emerald-800/80 mt-1">(Food will be provided for all participants)</p>
             </div>
           </div>
         </div>
@@ -110,13 +104,13 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-bold uppercase tracking-widest text-emerald-700 mb-2 block">
-              13 TECHNICAL & NON-TECHNICAL EVENTS
+              14 TECHNICAL & NON-TECHNICAL EVENTS
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-emerald-950 mb-3">
               Explore Events
             </h2>
             <p className="text-xs sm:text-sm text-emerald-900/80">
-              Detailed instructions, rounds, and rules are provided for every event. Entrance fee is ₹50/- or ₹100/- according to the event.
+              Detailed instructions, rounds, and rules are provided for every event. Entrance fee is ₹100/- for all events.
             </p>
           </div>
 
@@ -197,7 +191,7 @@ export default function HomePage() {
               Event Timeline
             </h2>
             <p className="text-xs text-emerald-900/80 mt-1">
-              Tentatively scheduled on 14th & 15th December, 2026 at MTIEAT Campus, Palamaner.
+              Tentatively scheduled on 14th & 15th December, 2026.
             </p>
 
             <div className="inline-flex p-1 rounded-xl bg-white border border-[#c2e2c6] mt-4 shadow-sm">
@@ -233,7 +227,7 @@ export default function HomePage() {
                       08:30 AM - 10:00 AM
                     </span>
                     <h4 className="font-bold text-emerald-950 text-sm mt-1">Central Registration & Inauguration</h4>
-                    <p className="text-xs text-emerald-900/70">Main Auditorium • Lamp Lighting & Keynote</p>
+                    <p className="text-xs text-emerald-900/70">APJ Block Auditorium • Lamp Lighting & Keynote</p>
                   </div>
                   <span className="text-xs font-bold text-emerald-800">All Participants</span>
                 </div>
@@ -243,8 +237,8 @@ export default function HomePage() {
                     <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
                       10:30 AM - 01:00 PM
                     </span>
-                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Web Designing & Logo Designing</h4>
-                    <p className="text-xs text-emerald-900/70">Computer Center Lab 3 & CAD Simulation Lab</p>
+                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Paper Presentation, Web Designing & Logo Designing</h4>
+                    <p className="text-xs text-emerald-900/70">Visweswaraya Block Seminar Hall • 11 Domain Tracks & Coding Lab</p>
                   </div>
                   <span className="text-xs font-bold text-emerald-800">Technical Events</span>
                 </div>
@@ -255,7 +249,7 @@ export default function HomePage() {
                       02:00 PM - 05:00 PM
                     </span>
                     <h4 className="font-bold text-emerald-950 text-sm mt-1">Tech Quiz, Act and Guess, Free Fire</h4>
-                    <p className="text-xs text-emerald-900/70">Seminar Hall 1, Seminar Hall 3 & Esports Arena</p>
+                    <p className="text-xs text-emerald-900/70">Seminar Hall • Quiz, Charades & Esports Battles</p>
                   </div>
                   <span className="text-xs font-bold text-emerald-800">Afternoon Sessions</span>
                 </div>
@@ -267,10 +261,10 @@ export default function HomePage() {
                     <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
                       09:30 AM - 01:00 PM
                     </span>
-                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Paper Presentation & Ideathon</h4>
-                    <p className="text-xs text-emerald-900/70">Auditorium Conference Hall & Incubation Hub</p>
+                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Project Expo & Poster Presentation</h4>
+                    <p className="text-xs text-emerald-900/70">Visweswaraya Block Seminar Hall • Working Models & Concept Displays</p>
                   </div>
-                  <span className="text-xs font-bold text-emerald-800">Symposium</span>
+                  <span className="text-xs font-bold text-emerald-800">Technical Symposium</span>
                 </div>
 
                 <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
@@ -278,8 +272,8 @@ export default function HomePage() {
                     <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
                       01:30 PM - 04:30 PM
                     </span>
-                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Campus Treasure Hunt & BGMI Finals</h4>
-                    <p className="text-xs text-emerald-900/70">College Quadrangle & Esports Arena</p>
+                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Campus Treasure Hunt, Cinema Quiz & BGMI Finals</h4>
+                    <p className="text-xs text-emerald-900/70">College Quadrangle & Seminar Hall</p>
                   </div>
                   <span className="text-xs font-bold text-emerald-800">Grand Finals</span>
                 </div>
@@ -290,7 +284,7 @@ export default function HomePage() {
                       05:00 PM - 07:00 PM
                     </span>
                     <h4 className="font-bold text-emerald-950 text-sm mt-1">Valedictory Ceremony & Prize Distribution</h4>
-                    <p className="text-xs text-emerald-900/70">Main Auditorium • Trophies, Shields & Merit Certificates</p>
+                    <p className="text-xs text-emerald-900/70">APJ Block Auditorium • Trophies, Shields & Merit Certificates</p>
                   </div>
                   <span className="text-xs font-bold text-emerald-800">Prize Ceremony</span>
                 </div>
@@ -319,7 +313,7 @@ export default function HomePage() {
                 Eligibility
               </h3>
               <p className="text-xs text-emerald-900/80 leading-relaxed">
-                Students enrolled in B.Tech, B.E., MCA, MBA, or Polytechnic courses from recognized colleges are eligible to participate.
+                Students enrolled in B.Tech, B.E., MCA, MBA, or Polytechnic courses from recognized institutions are eligible to participate.
               </p>
             </div>
 
@@ -329,7 +323,7 @@ export default function HomePage() {
                 Entrance Fee
               </h3>
               <p className="text-xs text-emerald-900/80 leading-relaxed">
-                Entrance fees are ₹50/- per head for individual events, and ₹100/- per team for squad/group events according to the event specifications.
+                Entrance fee is ₹100/- across all events (individual or team entry). Food will be provided for all registered participants.
               </p>
             </div>
 

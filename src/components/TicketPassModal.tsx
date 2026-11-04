@@ -29,7 +29,7 @@ export const TicketPassModal: React.FC<TicketPassModalProps> = ({
     if (navigator.share) {
       navigator.share({
         title: `AAROHAN-2K26 Entry Pass - ${registration.eventName}`,
-        text: `Hey, I just registered for ${registration.eventName} at AAROHAN-2K26 (MTIEAT PALAMANER Autonomous)! My Pass ID is ${registration.id}.`,
+        text: `Hey, I just registered for ${registration.eventName} at AAROHAN-2K26 (Mother Theresa Institute of Engineering and Technology)! My Pass ID is ${registration.id}.`,
         url: window.location.href,
       }).catch(() => {});
     } else {
@@ -85,7 +85,7 @@ export const TicketPassModal: React.FC<TicketPassModalProps> = ({
                   </span>
                 </div>
                 <p className="text-xs text-emerald-900 font-bold mt-0.5">
-                  MTIEAT PALAMANER (Autonomous)
+                  Mother Theresa Institute of Engineering and Technology
                 </p>
                 <p className="text-[11px] text-emerald-800/80">
                   Palamaner, Chittoor Dist., AP • 14th & 15th December, 2026

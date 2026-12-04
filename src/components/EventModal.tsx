@@ -179,11 +179,11 @@ export const EventModal: React.FC<EventModalProps> = ({
             </p>
           </div>
 
-          {/* Sparks (Formerly Coordinators) */}
+          {/* SPOC (Single Point of Contact) */}
           <div>
             <h4 className="text-xs uppercase tracking-wider font-extrabold text-emerald-800 mb-2 flex items-center gap-1.5">
               <Sparkles className="w-4 h-4 text-emerald-600" />
-              Sparks
+              SPOC
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               {event.coordinators.map((c, i) => (
@@ -194,7 +194,7 @@ export const EventModal: React.FC<EventModalProps> = ({
                   <div>
                     <span className="font-bold text-emerald-950 block">{c.name}</span>
                     <span className="text-[10px] text-emerald-800 font-bold px-1.5 py-0.5 rounded bg-emerald-100 border border-emerald-200">
-                      Sparks
+                      {c.role || 'SPOC'}
                     </span>
                   </div>
                   <a

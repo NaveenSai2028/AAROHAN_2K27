@@ -71,9 +71,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Entrance fee: ₹100 per person
+    // Entrance fee per person based on selected event (e.g. ₹100 or ₹50 for ARVR Gaming Hub)
     const memberCount = (teamMembers && teamMembers.length > 0) ? teamMembers.length : 1;
-    const calculatedAmount = memberCount * 100;
+    const calculatedAmount = memberCount * event.fee;
 
     const newReg = await createRegistration({
       name: name.trim(),

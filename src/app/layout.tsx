@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'AAROHAN_2K26 | Technical & Cultural Fest - Mother Theresa Institute of Engineering and Technology',
+  title: 'AAROHAN_2K27 | Technical & Cultural Fest - Mother Theresa Institute of Engineering and Technology',
   description:
-    'Official Portal for AAROHAN-2K26 organized by Mother Theresa Institute of Engineering and Technology on 14th & 15th December, 2026. Register for Web Designing, Tech Quiz, Paper Presentation, Project Expo, Poster Presentation, Free Fire, BGMI, Treasure Hunt, and more!',
+    'Official Portal for AAROHAN-2K27 organized by Mother Theresa Institute of Engineering and Technology on 21st & 22nd January, 2027. Register for Web Designing, Technical Quiz, Paper Presentation, Project Expo, Poster Presentation, ARVR Gaming Hub, Free Fire, BGMI, Treasure Hunt, and more!',
   keywords: [
-    'AAROHAN_2K26',
-    'AAROHAN 2026',
+    'AAROHAN_2K27',
+    'AAROHAN 2027',
     'MTIEAT PALAMANER',
     'Mother Theresa Institute of Engineering and Technology',
     'Autonomous College',

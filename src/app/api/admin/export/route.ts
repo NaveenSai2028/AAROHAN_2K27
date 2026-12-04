@@ -67,7 +67,7 @@ export async function GET() {
     return new NextResponse(csvContent, {
       headers: {
         'Content-Type': 'text/csv; charset=utf-8',
-        'Content-Disposition': `attachment; filename="AAROHAN_2K26_Registrations_${new Date().toISOString().split('T')[0]}.csv"`,
+        'Content-Disposition': `attachment; filename="AAROHAN_2K27_Registrations_${new Date().toISOString().split('T')[0]}.csv"`,
       },
     });
   } catch (error) {

@@ -28,13 +28,13 @@ export const TicketPassModal: React.FC<TicketPassModalProps> = ({
   const handleShare = () => {
     if (navigator.share) {
       navigator.share({
-        title: `AAROHAN-2K26 Entry Pass - ${registration.eventName}`,
-        text: `Hey, I just registered for ${registration.eventName} at AAROHAN-2K26 (Mother Theresa Institute of Engineering and Technology)! My Pass ID is ${registration.id}.`,
+        title: `AAROHAN-2K27 Entry Pass - ${registration.eventName}`,
+        text: `Hey, I just registered for ${registration.eventName} at AAROHAN-2K27 (Mother Theresa Institute of Engineering and Technology)! My Pass ID is ${registration.id}.`,
         url: window.location.href,
       }).catch(() => {});
     } else {
       navigator.clipboard.writeText(
-        `I registered for ${registration.eventName} at AAROHAN-2K26! Registration ID: ${registration.id}`
+        `I registered for ${registration.eventName} at AAROHAN-2K27! Registration ID: ${registration.id}`
       );
       alert('Pass details copied to clipboard!');
     }
@@ -78,7 +78,7 @@ export const TicketPassModal: React.FC<TicketPassModalProps> = ({
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-xl font-black text-emerald-950">
-                    AAROHAN<span className="text-emerald-600">-2K26</span>
+                    AAROHAN<span className="text-emerald-600">-2K27</span>
                   </span>
                   <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
                     E-PASS
@@ -88,7 +88,7 @@ export const TicketPassModal: React.FC<TicketPassModalProps> = ({
                   Mother Theresa Institute of Engineering and Technology
                 </p>
                 <p className="text-[11px] text-emerald-800/80">
-                  Palamaner, Chittoor Dist., AP • 14th & 15th December, 2026
+                  Palamaner, Chittoor Dist., AP • 21st & 22nd January, 2027
                 </p>
               </div>
             </div>
@@ -182,7 +182,7 @@ export const TicketPassModal: React.FC<TicketPassModalProps> = ({
               Entry Guidelines:
             </p>
             <p>• Please bring this E-Pass along with your College ID card.</p>
-            <p>• Reporting time: 08:30 AM on 14th/15th December 2026 at MTIEAT Central Registration Desk.</p>
+            <p>• Reporting time: 08:30 AM on 21st/22nd January 2027 at MTIEAT Central Registration Desk.</p>
           </div>
         </div>
 

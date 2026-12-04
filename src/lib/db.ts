@@ -205,7 +205,7 @@ export async function createRegistration(
   const randomSuffix = Math.floor(1000 + Math.random() * 9000);
   const newRegistration: Registration = {
     ...input,
-    id: `ARH-26-${randomSuffix}`,
+    id: `ARH-27-${randomSuffix}`,
     createdAt: new Date().toISOString(),
   };
 

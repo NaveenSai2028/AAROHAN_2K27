@@ -25,7 +25,7 @@ export const Footer: React.FC = () => {
               </div>
               <div>
                 <span className="text-lg font-black text-emerald-950 tracking-wide block">
-                  AAROHAN<span className="text-emerald-600">_2K26</span>
+                  AAROHAN<span className="text-emerald-600">_2K27</span>
                 </span>
                 <span className="text-[10px] text-emerald-800 font-semibold block">
                   Mother Theresa Institute of Engineering and Technology
@@ -37,7 +37,7 @@ export const Footer: React.FC = () => {
             </p>
             <div className="flex items-center gap-2 text-emerald-800 font-bold text-xs pt-1">
               <Calendar className="w-4 h-4 text-emerald-600" />
-              <span>14th & 15th December, 2026 (Tentative)</span>
+              <span>21st & 22nd January, 2027</span>
             </div>
           </div>
 
@@ -72,11 +72,11 @@ export const Footer: React.FC = () => {
             <ul className="space-y-1.5 text-emerald-900/90 font-medium">
               <li>• Technical: Project Expo & Paper Presentation</li>
               <li>• Technical: Web Designing & Poster Presentation</li>
-              <li>• Technical: Tech Quiz, Logo Designing & AI Visual</li>
+              <li>• Technical: Technical Quiz, Logo Designing & AI Visual</li>
               <li>• Non-Tech: Photography & Treasure Hunt</li>
               <li>• Non-Tech: Act and Guess (Dumb Charades)</li>
               <li>• Non-Tech: Logo Identification & Cinema Quiz</li>
-              <li>• Esports: Free Fire & BGMI Tournaments</li>
+              <li>• Gaming & Esports: ARVR Gaming Hub, Free Fire & BGMI</li>
             </ul>
           </div>
 
@@ -122,7 +122,7 @@ export const Footer: React.FC = () => {
         {/* Bottom Bar - College Name Only */}
         <div className="border-t border-[#c8e6cb] pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-emerald-800 text-[11px]">
           <div>
-            © 2026 <strong>Mother Theresa Institute of Engineering and Technology</strong>. All rights reserved.
+            © 2027 <strong>Mother Theresa Institute of Engineering and Technology</strong>. All rights reserved.
           </div>
           <div className="flex items-center gap-1 font-medium">
             <span>Palamaner, Chittoor Dist., Andhra Pradesh</span>

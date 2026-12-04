@@ -51,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRegister }) => {
                 Mother Theresa Institute of Engineering and Technology
               </div>
               <p className="text-[11px] text-emerald-700 font-bold flex items-center gap-1.5 mt-0.5">
-                <span>AAROHAN-2K26</span>
+                <span>AAROHAN-2K27</span>
               </p>
             </div>
           </a>

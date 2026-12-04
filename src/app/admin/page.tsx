@@ -70,9 +70,9 @@ export default function AdminPage() {
     setAuthError(null);
 
     if (
-      (adminUser.toLowerCase() === 'admin' && adminPassword === 'aarohan2026') ||
-      adminPassword === 'aarohan@2026' ||
-      adminPassword === '2026'
+      (adminUser.toLowerCase() === 'admin' && (adminPassword === 'aarohan2027' || adminPassword === 'aarohan2026')) ||
+      adminPassword === 'aarohan@2027' || adminPassword === 'aarohan@2026' ||
+      adminPassword === '2027' || adminPassword === '2026'
     ) {
       setIsAuthenticated(true);
       sessionStorage.setItem('aarohan_admin_logged', 'true');
@@ -198,7 +198,7 @@ export default function AdminPage() {
             <div className="w-16 h-16 mx-auto mb-3 rounded-2xl bg-white border border-[#cbe9d0] p-2 flex items-center justify-center shadow-md">
               <img src="/college-logo.png" alt="MTIEAT Logo" className="w-full h-full object-contain" />
             </div>
-            <h1 className="text-2xl font-black text-emerald-950">AAROHAN-2K26</h1>
+            <h1 className="text-2xl font-black text-emerald-950">AAROHAN-2K27</h1>
             <p className="text-xs uppercase tracking-widest text-emerald-700 font-bold mt-1">
               Admin Portal • Mother Theresa Institute of Engineering and Technology
             </p>
@@ -269,7 +269,7 @@ export default function AdminPage() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-black text-lg text-emerald-950">AAROHAN_2K26</span>
+                <span className="font-black text-lg text-emerald-950">AAROHAN_2K27</span>
                 <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
                   ADMIN CONSOLE
                 </span>
@@ -788,7 +788,7 @@ export default function AdminPage() {
                 >
                   {EVENTS.map((ev) => (
                     <option key={ev.id} value={ev.id}>
-                      {ev.name} (₹100/-)
+                      {ev.name} (₹{ev.fee}/-)
                     </option>
                   ))}
                 </select>

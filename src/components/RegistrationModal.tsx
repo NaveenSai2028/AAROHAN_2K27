@@ -115,8 +115,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     });
   };
 
-  // ₹100 per person/member (e.g. 1 member = ₹100, 2 = ₹200, 3 = ₹300, 4 = ₹400)
-  const dynamicFee = memberCount * 100;
+  // Per-person entrance fee based on selected event (e.g. ₹100/person or ₹50/person for ARVR Gaming Hub)
+  const dynamicFee = memberCount * currentEvent.fee;
 
   if (!isOpen) return null;
 
@@ -266,7 +266,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
           </div>
 
           <h2 className="text-2xl sm:text-3xl font-black">
-            Register for AAROHAN-2K26
+            Register for AAROHAN-2K27
           </h2>
           <p className="text-xs sm:text-sm text-emerald-100 mt-1">
             Enter team member details, scan PhonePe QR, upload payment receipt & 12-digit UTR.
@@ -349,7 +349,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 </span>
               </div>
               <div className="text-right">
-                <span className="text-[10px] text-emerald-700 uppercase font-bold mr-1">Entrance Fee (₹100/person):</span>
+                <span className="text-[10px] text-emerald-700 uppercase font-bold mr-1">Entrance Fee (₹{currentEvent.fee}/person):</span>
                 <span className="text-base font-black text-emerald-950">₹{dynamicFee}/-</span>
               </div>
             </div>
@@ -699,7 +699,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               className="w-4 h-4 text-emerald-600 rounded border-gray-300 focus:ring-emerald-500"
             />
             <label htmlFor="terms" className="text-xs text-emerald-900 font-medium">
-              I agree to abide by the official rules and guidelines of AAROHAN-2K26.
+              I agree to abide by the official rules and guidelines of AAROHAN-2K27.
             </label>
           </div>
 

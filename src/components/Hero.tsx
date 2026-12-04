@@ -1,15 +1,15 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Calendar, Sparkles, ArrowRight, UtensilsCrossed } from 'lucide-react';
-import { FEST_DETAILS } from '@/data/events';
+import { Calendar, Sparkles, ArrowRight } from 'lucide-react';
+import { EVENTS } from '@/data/events';
 
 interface HeroProps {
   onOpenRegister: (eventId?: string) => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({ onOpenRegister }) => {
-  const targetDate = new Date('2026-12-14T09:00:00+05:30').getTime();
+  const targetDate = new Date('2027-01-21T09:00:00+05:30').getTime();
 
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
@@ -44,7 +44,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister }) => {
         {/* Fest Title */}
         <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight uppercase leading-none mb-3">
           <span className="text-emerald-950">AAROHAN</span>
-          <span className="text-emerald-600 ml-2 sm:ml-4">2K26</span>
+          <span className="text-emerald-600 ml-2 sm:ml-4">2K27</span>
         </h1>
 
         {/* Subtitle */}
@@ -56,8 +56,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister }) => {
         <div className="flex items-center justify-center mb-10">
           <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-white border border-[#c2e2c6] shadow-sm text-xs sm:text-sm text-emerald-950">
             <Calendar className="w-4 h-4 text-emerald-600" />
-            <span className="font-bold">14th & 15th December, 2026</span>
-            <span className="text-emerald-700/80 text-xs font-semibold">(Tentative)</span>
+            <span className="font-bold">21st & 22nd January, 2027</span>
           </div>
         </div>
 
@@ -103,15 +102,15 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister }) => {
             href="#events"
             className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white hover:bg-emerald-50 border border-[#b8dfbd] text-emerald-900 font-bold text-sm sm:text-base transition-all hover:scale-105 shadow-sm flex items-center justify-center gap-2"
           >
-            Explore All 14 Events
+            Explore All {EVENTS.length} Events
           </a>
         </div>
 
         {/* Quick Highlights Strip - NO CASH PRIZE - (Food will be provided) */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto pt-6 border-t border-[#c2e2c6]">
           <div className="p-3.5 bg-white rounded-2xl border border-[#cce8d0] shadow-sm">
-            <div className="text-xl sm:text-2xl font-black text-emerald-800">14 Mega Events</div>
-            <div className="text-[11px] text-emerald-900/80 font-semibold mt-0.5">Tech, Non-Tech & Esports</div>
+            <div className="text-xl sm:text-2xl font-black text-emerald-800">{EVENTS.length} Mega Events</div>
+            <div className="text-[11px] text-emerald-900/80 font-semibold mt-0.5">Tech, Non-Tech & AR/VR Gaming</div>
           </div>
           <div className="p-3.5 bg-white rounded-2xl border border-[#cce8d0] shadow-sm">
             <div className="text-xl sm:text-2xl font-black text-emerald-800">Trophies & Shields</div>
@@ -119,7 +118,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister }) => {
           </div>
           <div className="p-3.5 bg-white rounded-2xl border border-[#cce8d0] shadow-sm">
             <div className="text-xl sm:text-2xl font-black text-emerald-800">Entrance Fee</div>
-            <div className="text-[11px] text-emerald-900/80 font-semibold mt-0.5">₹100 / person</div>
+            <div className="text-[11px] text-emerald-900/80 font-semibold mt-0.5">₹100 / person • ₹50 ARVR Hub</div>
           </div>
           <div className="p-3.5 bg-white rounded-2xl border border-[#cce8d0] shadow-sm">
             <div className="text-xl sm:text-2xl font-black text-emerald-800">Food Provided</div>

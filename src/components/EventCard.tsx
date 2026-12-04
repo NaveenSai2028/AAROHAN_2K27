@@ -15,6 +15,7 @@ import {
   Film,
   Flame,
   Crosshair,
+  Gamepad2,
   Users,
   Calendar,
   IndianRupee,
@@ -43,6 +44,7 @@ const ICON_MAP: Record<string, React.ElementType> = {
   Film,
   Flame,
   Crosshair,
+  Gamepad2,
 };
 
 export const EventCard: React.FC<EventCardProps> = ({

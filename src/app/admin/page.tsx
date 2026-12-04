@@ -192,17 +192,17 @@ export default function AdminPage() {
   // ================= LOGIN SCREEN =================
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#edf7ef] flex items-center justify-center p-4">
-        <div className="w-full max-w-md p-8 rounded-3xl bg-white border border-[#cbe9d0] shadow-xl">
+      <div className="min-h-screen bg-[#fdf4f6] flex items-center justify-center p-4">
+        <div className="w-full max-w-md p-8 rounded-3xl bg-white border border-[#e6bec9] shadow-xl">
           <div className="text-center mb-6">
-            <div className="w-16 h-16 mx-auto mb-3 rounded-2xl bg-white border border-[#cbe9d0] p-2 flex items-center justify-center shadow-md">
+            <div className="w-16 h-16 mx-auto mb-3 rounded-2xl bg-white border border-[#e6bec9] p-2 flex items-center justify-center shadow-md">
               <img src="/college-logo.png" alt="MTIEAT Logo" className="w-full h-full object-contain" />
             </div>
-            <h1 className="text-2xl font-black text-emerald-950">AAROHAN-2K27</h1>
-            <p className="text-xs uppercase tracking-widest text-emerald-700 font-bold mt-1">
+            <h1 className="text-2xl font-black text-rose-950">AAROHAN-2K27</h1>
+            <p className="text-xs uppercase tracking-widest text-rose-800 font-bold mt-1">
               Admin Portal • Mother Theresa Institute of Engineering and Technology
             </p>
-            <p className="text-xs text-emerald-900/70 mt-1">
+            <p className="text-xs text-rose-900/70 mt-1">
               Review participants, verify payment screenshots & 12-digit UTR codes.
             </p>
           </div>
@@ -216,7 +216,7 @@ export default function AdminPage() {
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="text-xs font-bold text-emerald-900 block mb-1">
+              <label className="text-xs font-bold text-rose-900 block mb-1">
                 Enter ID
               </label>
               <input
@@ -224,12 +224,12 @@ export default function AdminPage() {
                 placeholder="Enter ID"
                 value={adminUser}
                 onChange={(e) => setAdminUser(e.target.value)}
-                className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-4 py-2.5 text-sm text-emerald-950 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-[#fdf7f8] border border-[#e6bec9] rounded-xl px-4 py-2.5 text-sm text-rose-950 focus:outline-none focus:border-rose-600"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold text-emerald-900 block mb-1">
+              <label className="text-xs font-bold text-rose-900 block mb-1">
                 Enter Password
               </label>
               <input
@@ -237,19 +237,19 @@ export default function AdminPage() {
                 placeholder="Enter Password"
                 value={adminPassword}
                 onChange={(e) => setAdminPassword(e.target.value)}
-                className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-4 py-2.5 text-sm text-emerald-950 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-[#fdf7f8] border border-[#e6bec9] rounded-xl px-4 py-2.5 text-sm text-rose-950 focus:outline-none focus:border-rose-600"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition-all"
+              className="w-full py-3 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-bold text-sm shadow-sm transition-all"
             >
               Sign In to Admin Console
             </button>
           </form>
 
-          <div className="mt-5 text-center text-[11px] text-emerald-800/80 font-bold">
+          <div className="mt-5 text-center text-[11px] text-rose-800/80 font-bold">
             Mother Theresa Institute of Engineering and Technology
           </div>
         </div>
@@ -259,22 +259,22 @@ export default function AdminPage() {
 
   // ================= ADMIN DASHBOARD =================
   return (
-    <div className="min-h-screen bg-[#edf7ef] text-emerald-950">
+    <div className="min-h-screen bg-[#fdf4f6] text-rose-950">
       {/* Top Header */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#cbe9d0] py-3.5 shadow-sm">
+      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#e6bec9] py-3.5 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white border border-[#cbe9d0] p-1 flex items-center justify-center shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-white border border-[#e6bec9] p-1 flex items-center justify-center shadow-sm">
               <img src="/college-logo.png" alt="MTIEAT Logo" className="w-full h-full object-contain" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-black text-lg text-emerald-950">AAROHAN_2K27</span>
-                <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                <span className="font-black text-lg text-rose-950">AAROHAN_2K27</span>
+                <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-300">
                   ADMIN CONSOLE
                 </span>
               </div>
-              <p className="text-[11px] text-emerald-800/80 font-bold hidden sm:block">
+              <p className="text-[11px] text-rose-800/80 font-bold hidden sm:block">
                 Mother Theresa Institute of Engineering and Technology
               </p>
             </div>
@@ -284,7 +284,7 @@ export default function AdminPage() {
             <button
               onClick={fetchAdminData}
               disabled={loading}
-              className="p-2 rounded-xl bg-[#edf7ef] text-emerald-900 hover:bg-emerald-100 border border-[#cbe9d0] transition-colors"
+              className="p-2 rounded-xl bg-[#fdf4f6] text-rose-900 hover:bg-rose-100 border border-[#e6bec9] transition-colors"
               title="Refresh Data"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -294,15 +294,15 @@ export default function AdminPage() {
               href="/api/admin/export"
               target="_blank"
               download
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white text-emerald-900 border border-[#cbe9d0] hover:bg-emerald-50 text-xs font-bold transition-colors shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white text-rose-900 border border-[#e6bec9] hover:bg-rose-50 text-xs font-bold transition-colors shadow-sm"
             >
-              <FileSpreadsheet className="w-4 h-4 text-emerald-700" />
+              <FileSpreadsheet className="w-4 h-4 text-rose-800" />
               <span className="hidden sm:inline">Export CSV</span>
             </a>
 
             <button
               onClick={() => setIsManualModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-700 text-white text-xs font-bold hover:bg-rose-800 shadow-sm"
             >
               <PlusCircle className="w-4 h-4" />
               <span className="hidden sm:inline">On-Spot Registration</span>
@@ -324,64 +324,64 @@ export default function AdminPage() {
         {/* STATS METRIC CARDS */}
         {stats && (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
-            <div className="p-4 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm">
-              <div className="text-[11px] text-emerald-800 font-semibold">Total Entries</div>
-              <div className="text-2xl sm:text-3xl font-black text-emerald-950 mt-1">
+            <div className="p-4 rounded-2xl bg-white border border-[#e6bec9] shadow-sm">
+              <div className="text-[11px] text-rose-800 font-semibold">Total Entries</div>
+              <div className="text-2xl sm:text-3xl font-black text-rose-950 mt-1">
                 {stats.totalRegistrations}
               </div>
-              <div className="text-[10px] text-emerald-700 font-bold mt-0.5">Registrations</div>
+              <div className="text-[10px] text-rose-800 font-bold mt-0.5">Registrations</div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm">
-              <div className="text-[11px] text-emerald-800 font-semibold">Total Heads</div>
-              <div className="text-2xl sm:text-3xl font-black text-emerald-950 mt-1">
+            <div className="p-4 rounded-2xl bg-white border border-[#e6bec9] shadow-sm">
+              <div className="text-[11px] text-rose-800 font-semibold">Total Heads</div>
+              <div className="text-2xl sm:text-3xl font-black text-rose-950 mt-1">
                 {stats.totalParticipants}
               </div>
-              <div className="text-[10px] text-emerald-700 font-bold mt-0.5">With team members</div>
+              <div className="text-[10px] text-rose-800 font-bold mt-0.5">With team members</div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm">
-              <div className="text-[11px] text-emerald-800 font-semibold">Verified Fees</div>
-              <div className="text-2xl sm:text-3xl font-black text-emerald-950 mt-1">
+            <div className="p-4 rounded-2xl bg-white border border-[#e6bec9] shadow-sm">
+              <div className="text-[11px] text-rose-800 font-semibold">Verified Fees</div>
+              <div className="text-2xl sm:text-3xl font-black text-rose-950 mt-1">
                 ₹{stats.totalRevenue}
               </div>
-              <div className="text-[10px] text-emerald-700 font-bold mt-0.5">Collected</div>
+              <div className="text-[10px] text-rose-800 font-bold mt-0.5">Collected</div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm">
-              <div className="text-[11px] text-emerald-800 font-semibold">Verified Paid</div>
-              <div className="text-2xl sm:text-3xl font-black text-emerald-700 mt-1">
+            <div className="p-4 rounded-2xl bg-white border border-[#e6bec9] shadow-sm">
+              <div className="text-[11px] text-rose-800 font-semibold">Verified Paid</div>
+              <div className="text-2xl sm:text-3xl font-black text-rose-800 mt-1">
                 {stats.verifiedCount}
               </div>
-              <div className="text-[10px] text-emerald-700 font-bold mt-0.5">UTR Confirmed</div>
+              <div className="text-[10px] text-rose-800 font-bold mt-0.5">UTR Confirmed</div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm">
-              <div className="text-[11px] text-emerald-800 font-semibold">Pending Review</div>
+            <div className="p-4 rounded-2xl bg-white border border-[#e6bec9] shadow-sm">
+              <div className="text-[11px] text-rose-800 font-semibold">Pending Review</div>
               <div className="text-2xl sm:text-3xl font-black text-amber-700 mt-1">
                 {stats.pendingCount}
               </div>
               <div className="text-[10px] text-amber-700 font-bold mt-0.5">Awaiting Check</div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm">
-              <div className="text-[11px] text-emerald-800 font-semibold">Tech : Non-Tech</div>
-              <div className="text-2xl sm:text-3xl font-black text-emerald-950 mt-1">
+            <div className="p-4 rounded-2xl bg-white border border-[#e6bec9] shadow-sm">
+              <div className="text-[11px] text-rose-800 font-semibold">Tech : Non-Tech</div>
+              <div className="text-2xl sm:text-3xl font-black text-rose-950 mt-1">
                 {stats.technicalCount} : {stats.nonTechnicalCount}
               </div>
-              <div className="text-[10px] text-emerald-700 font-bold mt-0.5">Ratio</div>
+              <div className="text-[10px] text-rose-800 font-bold mt-0.5">Ratio</div>
             </div>
           </div>
         )}
 
         {/* EVENT-WISE DISTRIBUTION */}
         {stats && stats.eventBreakdown && (
-          <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm">
+          <div className="p-5 rounded-2xl bg-white border border-[#e6bec9] shadow-sm">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-xs font-black text-emerald-950 uppercase tracking-wider">
+              <h3 className="text-xs font-black text-rose-950 uppercase tracking-wider">
                 Event-Wise Participant Count (Click to filter)
               </h3>
-              <span className="text-[11px] font-semibold text-emerald-800">13 Events</span>
+              <span className="text-[11px] font-semibold text-rose-800">{EVENTS.length} Events</span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2.5">
@@ -391,16 +391,16 @@ export default function AdminPage() {
                   onClick={() => setFilterEvent(filterEvent === item.eventId ? 'all' : item.eventId)}
                   className={`p-2.5 rounded-xl border cursor-pointer transition-all ${
                     filterEvent === item.eventId
-                      ? 'bg-emerald-100 border-emerald-600 shadow-sm'
-                      : 'bg-[#f4fbf5] border-[#cbe9d0] hover:bg-emerald-50'
+                      ? 'bg-rose-100 border-rose-700 shadow-sm'
+                      : 'bg-[#fdf7f8] border-[#e6bec9] hover:bg-rose-50'
                   }`}
                 >
-                  <div className="text-[11px] font-bold text-emerald-950 truncate" title={item.eventName}>
+                  <div className="text-[11px] font-bold text-rose-950 truncate" title={item.eventName}>
                     {item.eventName}
                   </div>
                   <div className="flex items-baseline justify-between mt-1">
-                    <span className="text-base font-black text-emerald-950">{item.count}</span>
-                    <span className="text-[10px] text-emerald-800 font-semibold font-mono">₹{item.revenue}</span>
+                    <span className="text-base font-black text-rose-950">{item.count}</span>
+                    <span className="text-[10px] text-rose-800 font-semibold font-mono">₹{item.revenue}</span>
                   </div>
                 </div>
               ))}
@@ -409,15 +409,15 @@ export default function AdminPage() {
         )}
 
         {/* SEARCH & FILTERS */}
-        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm">
+        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-[#e6bec9] shadow-sm">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-emerald-600 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-rose-700 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search by ID, Name, College, Roll No, Phone, or 12-digit UTR..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl pl-9 pr-4 py-2 text-xs text-emerald-950 placeholder-gray-400 focus:outline-none focus:border-emerald-500"
+              className="w-full bg-[#fdf7f8] border border-[#e6bec9] rounded-xl pl-9 pr-4 py-2 text-xs text-rose-950 placeholder-gray-400 focus:outline-none focus:border-rose-600"
             />
           </div>
 
@@ -425,7 +425,7 @@ export default function AdminPage() {
             <select
               value={filterCategory}
               onChange={(e) => setFilterCategory(e.target.value)}
-              className="bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3 py-2 text-emerald-950 font-medium focus:outline-none focus:border-emerald-500"
+              className="bg-[#fdf7f8] border border-[#e6bec9] rounded-xl px-3 py-2 text-rose-950 font-medium focus:outline-none focus:border-rose-600"
             >
               <option value="all">All Categories</option>
               <option value="technical">Technical</option>
@@ -435,7 +435,7 @@ export default function AdminPage() {
             <select
               value={filterEvent}
               onChange={(e) => setFilterEvent(e.target.value)}
-              className="bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3 py-2 text-emerald-950 font-medium focus:outline-none focus:border-emerald-500 max-w-xs"
+              className="bg-[#fdf7f8] border border-[#e6bec9] rounded-xl px-3 py-2 text-rose-950 font-medium focus:outline-none focus:border-rose-600 max-w-xs"
             >
               <option value="all">All Events</option>
               {EVENTS.map((e) => (
@@ -448,7 +448,7 @@ export default function AdminPage() {
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3 py-2 text-emerald-950 font-medium focus:outline-none focus:border-emerald-500"
+              className="bg-[#fdf7f8] border border-[#e6bec9] rounded-xl px-3 py-2 text-rose-950 font-medium focus:outline-none focus:border-rose-600"
             >
               <option value="all">All Statuses</option>
               <option value="verified">Verified</option>
@@ -459,19 +459,19 @@ export default function AdminPage() {
         </div>
 
         {/* REGISTRATIONS TABLE */}
-        <div className="rounded-2xl bg-white border border-[#cbe9d0] overflow-hidden shadow-sm">
-          <div className="p-3.5 bg-[#edf7ef] border-b border-[#cbe9d0] flex items-center justify-between">
-            <span className="text-xs font-bold text-emerald-950">
+        <div className="rounded-2xl bg-white border border-[#e6bec9] overflow-hidden shadow-sm">
+          <div className="p-3.5 bg-[#fdf4f6] border-b border-[#e6bec9] flex items-center justify-between">
+            <span className="text-xs font-bold text-rose-950">
               Registrations List ({filteredRegistrations.length} entries)
             </span>
-            <span className="text-xs text-emerald-800 font-bold">
+            <span className="text-xs text-rose-800 font-bold">
               Mother Theresa Institute of Engineering and Technology
             </span>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#f4fbf5] text-emerald-900 uppercase font-bold border-b border-[#cbe9d0]">
+              <thead className="bg-[#fdf7f8] text-rose-900 uppercase font-bold border-b border-[#e6bec9]">
                 <tr>
                   <th className="py-2.5 px-3.5">ID</th>
                   <th className="py-2.5 px-3.5">Participant & College</th>
@@ -484,7 +484,7 @@ export default function AdminPage() {
                   <th className="py-2.5 px-3.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#edf7ef]">
+              <tbody className="divide-y divide-[#fdf4f6]">
                 {filteredRegistrations.length === 0 ? (
                   <tr>
                     <td colSpan={9} className="py-10 text-center text-gray-500">
@@ -493,14 +493,14 @@ export default function AdminPage() {
                   </tr>
                 ) : (
                   filteredRegistrations.map((r) => (
-                    <tr key={r.id} className="hover:bg-[#f4fbf5] transition-colors">
-                      <td className="py-3 px-3.5 font-mono font-bold text-emerald-800">
+                    <tr key={r.id} className="hover:bg-[#fdf7f8] transition-colors">
+                      <td className="py-3 px-3.5 font-mono font-bold text-rose-800">
                         {r.id}
                       </td>
 
                       <td className="py-3 px-3.5">
-                        <div className="font-bold text-emerald-950">{r.name}</div>
-                        <div className="text-[11px] text-emerald-800/80 truncate max-w-[200px]" title={r.college}>
+                        <div className="font-bold text-rose-950">{r.name}</div>
+                        <div className="text-[11px] text-rose-800/80 truncate max-w-[200px]" title={r.college}>
                           {r.college}
                         </div>
                         <div className="text-[10px] text-gray-500">
@@ -509,8 +509,8 @@ export default function AdminPage() {
                       </td>
 
                       <td className="py-3 px-3.5">
-                        <div className="font-bold text-emerald-950">{r.eventName}</div>
-                        <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                        <div className="font-bold text-rose-950">{r.eventName}</div>
+                        <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-rose-100 text-rose-800">
                           {r.eventCategory}
                         </span>
                       </td>
@@ -521,7 +521,7 @@ export default function AdminPage() {
                           <button
                             type="button"
                             onClick={() => setExpandedImage(r.paymentScreenshot!)}
-                            className="group relative w-10 h-10 rounded-lg overflow-hidden border border-emerald-400 hover:border-emerald-600 shadow-sm"
+                            className="group relative w-10 h-10 rounded-lg overflow-hidden border border-rose-400 hover:border-rose-700 shadow-sm"
                             title="Click to view full payment screenshot"
                           >
                             <img
@@ -537,13 +537,13 @@ export default function AdminPage() {
 
                       {/* 12-Digit UTR */}
                       <td className="py-3 px-3.5">
-                        <span className="font-mono font-bold text-emerald-950 text-xs select-all">
+                        <span className="font-mono font-bold text-rose-950 text-xs select-all">
                           {r.utrNumber}
                         </span>
                       </td>
 
                       <td className="py-3 px-3.5">
-                        <div className="font-black text-emerald-950">₹{r.amount}/-</div>
+                        <div className="font-black text-rose-950">₹{r.amount}/-</div>
                       </td>
 
                       <td className="py-3 px-3.5">
@@ -557,7 +557,7 @@ export default function AdminPage() {
                           }
                           className={`px-2 py-1 rounded-lg text-[10px] font-bold uppercase border focus:outline-none cursor-pointer ${
                             r.paymentStatus === 'verified'
-                              ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                              ? 'bg-green-100 text-green-800 border-green-300'
                               : r.paymentStatus === 'pending'
                               ? 'bg-amber-100 text-amber-800 border-amber-300'
                               : 'bg-red-100 text-red-800 border-red-300'
@@ -580,7 +580,7 @@ export default function AdminPage() {
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             onClick={() => setViewingRegistration(r)}
-                            className="p-1.5 rounded-lg bg-[#edf7ef] text-emerald-800 hover:bg-emerald-100"
+                            className="p-1.5 rounded-lg bg-[#fdf4f6] text-rose-800 hover:bg-rose-100"
                             title="View Full Details"
                           >
                             <Eye className="w-3.5 h-3.5" />
@@ -606,76 +606,76 @@ export default function AdminPage() {
       {/* DETAIL MODAL WITH PAYMENT PHOTO */}
       {viewingRegistration && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
-          <div className="w-full max-w-xl rounded-2xl bg-white border border-[#cbe9d0] overflow-hidden shadow-2xl">
-            <div className="p-5 bg-[#edf7ef] border-b border-[#cbe9d0] flex items-center justify-between">
+          <div className="w-full max-w-xl rounded-2xl bg-white border border-[#e6bec9] overflow-hidden shadow-2xl">
+            <div className="p-5 bg-[#fdf4f6] border-b border-[#e6bec9] flex items-center justify-between">
               <div>
-                <span className="text-[10px] uppercase font-bold text-emerald-800">
+                <span className="text-[10px] uppercase font-bold text-rose-800">
                   Registration ID
                 </span>
-                <h3 className="text-lg font-black text-emerald-950">{viewingRegistration.id}</h3>
+                <h3 className="text-lg font-black text-rose-950">{viewingRegistration.id}</h3>
               </div>
               <button
                 onClick={() => setViewingRegistration(null)}
-                className="p-1.5 rounded-lg bg-white text-emerald-800 hover:bg-emerald-50"
+                className="p-1.5 rounded-lg bg-white text-rose-800 hover:bg-rose-50"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-5 space-y-3.5 text-xs text-emerald-950 max-h-[75vh] overflow-y-auto">
-              <div className="grid grid-cols-2 gap-2.5 bg-[#f4fbf5] p-3.5 rounded-xl border border-[#cbe9d0]">
+            <div className="p-5 space-y-3.5 text-xs text-rose-950 max-h-[75vh] overflow-y-auto">
+              <div className="grid grid-cols-2 gap-2.5 bg-[#fdf7f8] p-3.5 rounded-xl border border-[#e6bec9]">
                 <div>
-                  <span className="text-emerald-700 block text-[10px] font-semibold">Participant Name</span>
+                  <span className="text-rose-800 block text-[10px] font-semibold">Participant Name</span>
                   <span className="font-bold">{viewingRegistration.name}</span>
                 </div>
                 <div>
-                  <span className="text-emerald-700 block text-[10px] font-semibold">Roll No</span>
+                  <span className="text-rose-800 block text-[10px] font-semibold">Roll No</span>
                   <span className="font-bold uppercase">{viewingRegistration.rollNo}</span>
                 </div>
                 <div>
-                  <span className="text-emerald-700 block text-[10px] font-semibold">Phone</span>
+                  <span className="text-rose-800 block text-[10px] font-semibold">Phone</span>
                   <span className="font-bold">{viewingRegistration.phone}</span>
                 </div>
                 <div>
-                  <span className="text-emerald-700 block text-[10px] font-semibold">Email</span>
+                  <span className="text-rose-800 block text-[10px] font-semibold">Email</span>
                   <span className="font-bold truncate block">{viewingRegistration.email}</span>
                 </div>
                 <div className="col-span-2">
-                  <span className="text-emerald-700 block text-[10px] font-semibold">College</span>
+                  <span className="text-rose-800 block text-[10px] font-semibold">College</span>
                   <span className="font-bold">{viewingRegistration.college}</span>
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#edf7ef] border border-[#cbe9d0] flex items-center justify-between">
+              <div className="p-3.5 rounded-xl bg-[#fdf4f6] border border-[#e6bec9] flex items-center justify-between">
                 <div>
-                  <span className="font-bold text-emerald-950 block text-sm">
+                  <span className="font-bold text-rose-950 block text-sm">
                     {viewingRegistration.eventName}
                   </span>
-                  <span className="text-[11px] text-emerald-800 capitalize">
+                  <span className="text-[11px] text-rose-800 capitalize">
                     {viewingRegistration.eventCategory} Event
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="text-emerald-700 text-[10px] font-bold block">Fee</span>
-                  <span className="text-base font-black text-emerald-950">
+                  <span className="text-rose-800 text-[10px] font-bold block">Fee</span>
+                  <span className="text-base font-black text-rose-950">
                     ₹{viewingRegistration.amount}/-
                   </span>
                 </div>
               </div>
 
               {/* Payment Proof & 12-digit UTR Details */}
-              <div className="p-3.5 rounded-xl bg-[#f4fbf5] border border-[#cbe9d0] space-y-3">
+              <div className="p-3.5 rounded-xl bg-[#fdf7f8] border border-[#e6bec9] space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] font-bold text-emerald-800 block">12-Digit UTR Code:</span>
-                    <span className="font-mono font-bold text-sm text-emerald-950 select-all">
+                    <span className="text-[10px] font-bold text-rose-800 block">12-Digit UTR Code:</span>
+                    <span className="font-mono font-bold text-sm text-rose-950 select-all">
                       {viewingRegistration.utrNumber}
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => handleUpdateStatus(viewingRegistration.id, 'verified')}
-                      className="px-3 py-1 rounded bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700"
+                      className="px-3 py-1 rounded bg-rose-700 text-white text-xs font-bold hover:bg-rose-800"
                     >
                       Mark Verified
                     </button>
@@ -691,12 +691,12 @@ export default function AdminPage() {
                 {/* Uploaded Receipt Image */}
                 {viewingRegistration.paymentScreenshot && (
                   <div>
-                    <span className="text-[10px] font-bold text-emerald-800 block mb-1">
+                    <span className="text-[10px] font-bold text-rose-800 block mb-1">
                       Uploaded Payment Receipt Photo:
                     </span>
                     <div
                       onClick={() => setExpandedImage(viewingRegistration.paymentScreenshot!)}
-                      className="cursor-pointer max-w-xs border border-emerald-400 rounded-xl overflow-hidden hover:opacity-90"
+                      className="cursor-pointer max-w-xs border border-rose-400 rounded-xl overflow-hidden hover:opacity-90"
                     >
                       <img
                         src={viewingRegistration.paymentScreenshot}
@@ -711,24 +711,24 @@ export default function AdminPage() {
 
               {/* Team Members */}
               {viewingRegistration.teamMembers && viewingRegistration.teamMembers.length > 0 && (
-                <div className="p-3.5 rounded-xl bg-[#edf7ef] border border-[#cbe9d0] space-y-1.5">
-                  <span className="text-[10px] text-emerald-800 uppercase font-bold block">
+                <div className="p-3.5 rounded-xl bg-[#fdf4f6] border border-[#e6bec9] space-y-1.5">
+                  <span className="text-[10px] text-rose-800 uppercase font-bold block">
                     Team Members ({viewingRegistration.teamMembers.length})
                   </span>
                   {viewingRegistration.teamMembers.map((m, idx) => (
                     <div key={idx} className="flex items-center justify-between text-xs py-0.5">
                       <span className="font-medium">{idx + 1}. {m.name}</span>
-                      <span className="text-emerald-800/80">{m.phone} {m.rollNo ? `(${m.rollNo})` : ''}</span>
+                      <span className="text-rose-800/80">{m.phone} {m.rollNo ? `(${m.rollNo})` : ''}</span>
                     </div>
                   ))}
                 </div>
               )}
             </div>
 
-            <div className="p-3.5 bg-[#edf7ef] border-t border-[#cbe9d0] text-right">
+            <div className="p-3.5 bg-[#fdf4f6] border-t border-[#e6bec9] text-right">
               <button
                 onClick={() => setViewingRegistration(null)}
-                className="px-4 py-1.5 rounded-xl bg-white border border-[#cbe9d0] text-emerald-950 font-bold text-xs"
+                className="px-4 py-1.5 rounded-xl bg-white border border-[#e6bec9] text-rose-950 font-bold text-xs"
               >
                 Close
               </button>
@@ -762,17 +762,17 @@ export default function AdminPage() {
       {/* ON-SPOT MANUAL REGISTRATION MODAL */}
       {isManualModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl bg-white border border-[#cbe9d0] overflow-hidden shadow-2xl">
-            <div className="p-5 bg-[#edf7ef] border-b border-[#cbe9d0] flex items-center justify-between">
+          <div className="w-full max-w-md rounded-2xl bg-white border border-[#e6bec9] overflow-hidden shadow-2xl">
+            <div className="p-5 bg-[#fdf4f6] border-b border-[#e6bec9] flex items-center justify-between">
               <div>
-                <span className="text-[10px] uppercase font-bold text-emerald-800">
+                <span className="text-[10px] uppercase font-bold text-rose-800">
                   MTIEAT Fest Desk
                 </span>
-                <h3 className="text-base font-black text-emerald-950">On-Spot Registration</h3>
+                <h3 className="text-base font-black text-rose-950">On-Spot Registration</h3>
               </div>
               <button
                 onClick={() => setIsManualModalOpen(false)}
-                className="p-1.5 rounded-lg bg-white text-emerald-800 hover:bg-emerald-50"
+                className="p-1.5 rounded-lg bg-white text-rose-800 hover:bg-rose-50"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -780,11 +780,11 @@ export default function AdminPage() {
 
             <form onSubmit={handleManualSubmit} className="p-5 space-y-3 text-xs">
               <div>
-                <label className="text-emerald-900 font-bold block mb-1">Select Event</label>
+                <label className="text-rose-900 font-bold block mb-1">Select Event</label>
                 <select
                   value={manualForm.eventId}
                   onChange={(e) => setManualForm({ ...manualForm, eventId: e.target.value })}
-                  className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl p-2 text-emerald-950"
+                  className="w-full bg-[#fdf7f8] border border-[#e6bec9] rounded-xl p-2 text-rose-950"
                 >
                   {EVENTS.map((ev) => (
                     <option key={ev.id} value={ev.id}>
@@ -795,68 +795,68 @@ export default function AdminPage() {
               </div>
 
               <div>
-                <label className="text-emerald-900 font-bold block mb-1">Full Name</label>
+                <label className="text-rose-900 font-bold block mb-1">Full Name</label>
                 <input
                   type="text"
                   required
                   value={manualForm.name}
                   onChange={(e) => setManualForm({ ...manualForm, name: e.target.value })}
-                  className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl p-2 text-emerald-950"
+                  className="w-full bg-[#fdf7f8] border border-[#e6bec9] rounded-xl p-2 text-rose-950"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-emerald-900 font-bold block mb-1">Phone</label>
+                  <label className="text-rose-900 font-bold block mb-1">Phone</label>
                   <input
                     type="tel"
                     required
                     value={manualForm.phone}
                     onChange={(e) => setManualForm({ ...manualForm, phone: e.target.value })}
-                    className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl p-2 text-emerald-950"
+                    className="w-full bg-[#fdf7f8] border border-[#e6bec9] rounded-xl p-2 text-rose-950"
                   />
                 </div>
                 <div>
-                  <label className="text-emerald-900 font-bold block mb-1">Roll No</label>
+                  <label className="text-rose-900 font-bold block mb-1">Roll No</label>
                   <input
                     type="text"
                     required
                     value={manualForm.rollNo}
                     onChange={(e) => setManualForm({ ...manualForm, rollNo: e.target.value })}
-                    className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl p-2 text-emerald-950 uppercase"
+                    className="w-full bg-[#fdf7f8] border border-[#e6bec9] rounded-xl p-2 text-rose-950 uppercase"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-emerald-900 font-bold block mb-1">College Name</label>
+                <label className="text-rose-900 font-bold block mb-1">College Name</label>
                 <input
                   type="text"
                   required
                   value={manualForm.college}
                   onChange={(e) => setManualForm({ ...manualForm, college: e.target.value })}
-                  className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl p-2 text-emerald-950"
+                  className="w-full bg-[#fdf7f8] border border-[#e6bec9] rounded-xl p-2 text-rose-950"
                 />
               </div>
 
               <div>
-                <label className="text-emerald-900 font-bold block mb-1">Email</label>
+                <label className="text-rose-900 font-bold block mb-1">Email</label>
                 <input
                   type="email"
                   required
                   value={manualForm.email}
                   onChange={(e) => setManualForm({ ...manualForm, email: e.target.value })}
-                  className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl p-2 text-emerald-950"
+                  className="w-full bg-[#fdf7f8] border border-[#e6bec9] rounded-xl p-2 text-rose-950"
                 />
               </div>
 
               <div>
-                <label className="text-emerald-900 font-bold block mb-1">12-Digit UTR / Reference</label>
+                <label className="text-rose-900 font-bold block mb-1">12-Digit UTR / Reference</label>
                 <input
                   type="text"
                   value={manualForm.utrNumber}
                   onChange={(e) => setManualForm({ ...manualForm, utrNumber: e.target.value })}
-                  className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl p-2 text-emerald-950 font-mono"
+                  className="w-full bg-[#fdf7f8] border border-[#e6bec9] rounded-xl p-2 text-rose-950 font-mono"
                 />
               </div>
 
@@ -864,13 +864,13 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={() => setIsManualModalOpen(false)}
-                  className="px-4 py-2 text-emerald-900 font-bold"
+                  className="px-4 py-2 text-rose-900 font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+                  className="px-5 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-bold"
                 >
                   Register Participant
                 </button>

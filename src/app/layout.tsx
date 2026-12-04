@@ -24,7 +24,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className="min-h-screen bg-[#edf7ef] text-emerald-950 antialiased selection:bg-emerald-600 selection:text-white">
+      <body className="min-h-screen bg-[#fdf4f6] text-[#3b0a18] antialiased selection:bg-[#800020] selection:text-white">
         {children}
       </body>
     </html>

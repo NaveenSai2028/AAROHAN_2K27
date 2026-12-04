@@ -2,15 +2,8 @@
 
 import React, { useState } from 'react';
 import {
-  Sparkles,
   Search,
   CheckCircle2,
-  Calendar,
-  Clock,
-  MapPin,
-  Trophy,
-  UtensilsCrossed,
-  Phone,
 } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
@@ -19,7 +12,7 @@ import { EventModal } from '@/components/EventModal';
 import { RegistrationModal } from '@/components/RegistrationModal';
 import { TicketPassModal } from '@/components/TicketPassModal';
 import { Footer } from '@/components/Footer';
-import { EVENTS, FEST_DETAILS } from '@/data/events';
+import { EVENTS } from '@/data/events';
 import { EventItem, Registration } from '@/lib/types';
 
 export default function HomePage() {
@@ -62,7 +55,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#edf7ef] text-emerald-950">
+    <div className="relative min-h-screen bg-[#fdf4f6] text-[#3b0a18]">
       {/* Top Navbar */}
       <Navbar onOpenRegister={handleOpenRegister} />
 
@@ -70,56 +63,56 @@ export default function HomePage() {
       <Hero onOpenRegister={handleOpenRegister} />
 
       {/* ================= ABOUT FEST ================= */}
-      <section id="about" className="py-16 md:py-20 relative bg-[#e2f3e5] border-y border-[#c8e6cb]">
+      <section id="about" className="py-16 md:py-20 relative bg-[#f9e8ec] border-y border-[#e6bec9]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl sm:text-4xl font-black text-emerald-950 mb-4">
+          <h2 className="text-3xl sm:text-4xl font-black text-[#3b0a18] mb-4">
             About AAROHAN-2K27
           </h2>
 
-          <p className="text-sm sm:text-base text-emerald-900/90 leading-relaxed max-w-3xl mx-auto mb-10 font-normal">
-            <strong>Mother Theresa Institute of Engineering and Technology</strong> is organizing the Technical and Cultural Fest <strong>AAROHAN-2K27</strong> on <strong>21st & 22nd January, 2027</strong> at our campus in Palamaner, Chittoor District, Andhra Pradesh. This fest unites collegiate visionaries, coders, research scholars, creative artists, and gaming enthusiasts for two days of competition and brilliance.
+          <p className="text-sm sm:text-base text-[#5c162b]/90 leading-relaxed max-w-3xl mx-auto mb-10 font-normal">
+            <strong>Mother Theresa Institute of Engineering and Technology (UGC-Autonomous)</strong> is organizing the Technical and Cultural Fest <strong>AAROHAN-2K27</strong> on <strong>21st &amp; 22nd January, 2027</strong> at our campus in Melumoi (Post), Palamaner-517408, Chittoor District, Andhra Pradesh. This fest unites collegiate visionaries, coders, research scholars, creative artists, and gaming enthusiasts for two days of competition and brilliance.
           </p>
 
           {/* Clean Metric Cards - NO CASH PRIZE */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto mb-8">
-            <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
-              <div className="text-2xl font-black text-emerald-800 mb-1">Trophies & Shields</div>
-              <div className="text-xs font-bold text-emerald-950">Awards & Recognition</div>
-              <p className="text-[11px] text-emerald-800/80 mt-1">Champion trophies, shields & merit certificates</p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto mb-4">
+            <div className="p-5 rounded-2xl bg-white border border-[#e6bec9] shadow-sm text-center">
+              <div className="text-2xl font-black text-[#800020] mb-1">Trophies &amp; Shields</div>
+              <div className="text-xs font-bold text-[#3b0a18]">Awards &amp; Recognition</div>
+              <p className="text-[11px] text-[#7f1d3a]/85 mt-1">Champion trophies, shields &amp; merit certificates</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
-              <div className="text-2xl font-black text-emerald-800 mb-1">Entrance Fee</div>
-              <div className="text-xs font-bold text-emerald-950">₹100/- & ₹50/-</div>
-              <p className="text-[11px] text-emerald-800/80 mt-1">₹100/person for Events • ₹50/person for ARVR Hub</p>
+            <div className="p-5 rounded-2xl bg-white border border-[#e6bec9] shadow-sm text-center">
+              <div className="text-2xl font-black text-[#800020] mb-1">Entrance Fee</div>
+              <div className="text-xs font-bold text-[#3b0a18]">₹100/- &amp; ₹50/-</div>
+              <p className="text-[11px] text-[#7f1d3a]/85 mt-1">₹100/person for Events • ₹50/person for ARVR Hub</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
-              <div className="text-2xl font-black text-emerald-800 mb-1">Food Provided</div>
-              <div className="text-xs font-bold text-emerald-950">Hospitality & Refreshments</div>
-              <p className="text-[11px] text-emerald-800/80 mt-1">(Food will be provided for all participants)</p>
+            <div className="p-5 rounded-2xl bg-white border border-[#e6bec9] shadow-sm text-center">
+              <div className="text-2xl font-black text-[#800020] mb-1">Food Provided</div>
+              <div className="text-xs font-bold text-[#3b0a18]">Hospitality &amp; Refreshments</div>
+              <p className="text-[11px] text-[#7f1d3a]/85 mt-1">(Food will be provided for all participants)</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* ================= EVENTS SHOWCASE ================= */}
-      <section id="events" className="py-20 relative bg-[#edf7ef]">
+      <section id="events" className="py-20 relative bg-[#fdf4f6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-widest text-emerald-700 mb-2 block">
-              {EVENTS.length} TECHNICAL & NON-TECHNICAL EVENTS
+            <span className="text-xs font-bold uppercase tracking-widest text-[#800020] mb-2 block">
+              {EVENTS.length} TECHNICAL &amp; NON-TECHNICAL EVENTS
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-emerald-950 mb-3">
+            <h2 className="text-3xl sm:text-4xl font-black text-[#3b0a18] mb-3">
               Explore Events
             </h2>
-            <p className="text-xs sm:text-sm text-emerald-900/80">
+            <p className="text-xs sm:text-sm text-[#5c162b]/85">
               Detailed instructions, rounds, and rules are provided for every event. Entrance fee is ₹100/- per person (₹50/- per person for ARVR Gaming Hub).
             </p>
           </div>
 
           {/* Filter Bar & Search */}
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8 pb-4 border-b border-[#c8e6cb]">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8 pb-4 border-b border-[#e6bec9]">
             {/* Filter Tabs */}
             <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
               {[
@@ -133,8 +126,8 @@ export default function HomePage() {
                   onClick={() => setSelectedCategory(tab.id)}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                     selectedCategory === tab.id
-                      ? 'bg-emerald-600 text-white shadow-sm'
-                      : 'bg-white text-emerald-900 border border-[#cbe9d0] hover:bg-emerald-50'
+                      ? 'bg-[#800020] text-white shadow-sm'
+                      : 'bg-white text-[#3b0a18] border border-[#e6bec9] hover:bg-rose-50'
                   }`}
                 >
                   {tab.label}
@@ -144,27 +137,27 @@ export default function HomePage() {
 
             {/* Search Input */}
             <div className="relative w-full md:w-64">
-              <Search className="w-4 h-4 text-emerald-600 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#800020] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search event name..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-white border border-[#cbe9d0] rounded-xl pl-9 pr-4 py-2 text-xs text-emerald-950 placeholder-gray-400 focus:outline-none focus:border-emerald-500 shadow-sm"
+                className="w-full bg-white border border-[#e6bec9] rounded-xl pl-9 pr-4 py-2 text-xs text-[#3b0a18] placeholder-gray-400 focus:outline-none focus:border-[#800020] shadow-sm"
               />
             </div>
           </div>
 
           {/* Events Grid */}
           {filteredEvents.length === 0 ? (
-            <div className="text-center py-12 bg-white rounded-2xl border border-[#cbe9d0]">
+            <div className="text-center py-12 bg-white rounded-2xl border border-[#e6bec9]">
               <p className="text-gray-500 text-xs">No events found matching your search.</p>
               <button
                 onClick={() => {
                   setSelectedCategory('all');
                   setSearchQuery('');
                 }}
-                className="mt-2 text-xs font-bold text-emerald-700 hover:underline"
+                className="mt-2 text-xs font-bold text-[#800020] hover:underline"
               >
                 Reset filters
               </button>
@@ -185,26 +178,26 @@ export default function HomePage() {
       </section>
 
       {/* ================= SCHEDULE ================= */}
-      <section id="schedule" className="py-16 md:py-20 relative bg-[#e2f3e5] border-y border-[#c8e6cb]">
+      <section id="schedule" className="py-16 md:py-20 relative bg-[#f9e8ec] border-y border-[#e6bec9]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-widest text-emerald-700 mb-2 block">
-              SCHEDULE & TIMINGS
+            <span className="text-xs font-bold uppercase tracking-widest text-[#800020] mb-2 block">
+              SCHEDULE &amp; TIMINGS
             </span>
-            <h2 className="text-3xl font-black text-emerald-950">
+            <h2 className="text-3xl font-black text-[#3b0a18]">
               Event Timeline
             </h2>
-            <p className="text-xs text-emerald-900/80 mt-1">
-              Scheduled on 21st & 22nd January, 2027.
+            <p className="text-xs text-[#5c162b]/85 mt-1">
+              Scheduled on 21st &amp; 22nd January, 2027.
             </p>
 
-            <div className="inline-flex p-1 rounded-xl bg-white border border-[#c2e2c6] mt-4 shadow-sm">
+            <div className="inline-flex p-1 rounded-xl bg-white border border-[#e6bec9] mt-4 shadow-sm">
               <button
                 onClick={() => setScheduleDay(1)}
                 className={`px-5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                   scheduleDay === 1
-                    ? 'bg-emerald-600 text-white'
-                    : 'text-emerald-900 hover:bg-emerald-50'
+                    ? 'bg-[#800020] text-white'
+                    : 'text-[#3b0a18] hover:bg-rose-50'
                 }`}
               >
                 Day 1 • 21st Jan 2027
@@ -213,8 +206,8 @@ export default function HomePage() {
                 onClick={() => setScheduleDay(2)}
                 className={`px-5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                   scheduleDay === 2
-                    ? 'bg-emerald-600 text-white'
-                    : 'text-emerald-900 hover:bg-emerald-50'
+                    ? 'bg-[#800020] text-white'
+                    : 'text-[#3b0a18] hover:bg-rose-50'
                 }`}
               >
                 Day 2 • 22nd Jan 2027
@@ -225,94 +218,94 @@ export default function HomePage() {
           <div className="space-y-3">
             {scheduleDay === 1 ? (
               <>
-                <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+                <div className="p-4 rounded-xl bg-white border border-[#e6bec9] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
                   <div>
-                    <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-mono font-bold text-[#800020] bg-rose-100 px-2 py-0.5 rounded">
                       08:30 AM - 10:00 AM
                     </span>
-                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Central Registration & Inauguration</h4>
-                    <p className="text-xs text-emerald-900/70">APJ Block Auditorium • Lamp Lighting & Keynote</p>
+                    <h4 className="font-bold text-[#3b0a18] text-sm mt-1">Central Registration &amp; Inauguration</h4>
+                    <p className="text-xs text-[#5c162b]/75">APJ Block Auditorium • Lamp Lighting &amp; Keynote</p>
                   </div>
-                  <span className="text-xs font-bold text-emerald-800">All Participants</span>
+                  <span className="text-xs font-bold text-[#800020]">All Participants</span>
                 </div>
 
-                <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+                <div className="p-4 rounded-xl bg-white border border-[#e6bec9] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
                   <div>
-                    <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-mono font-bold text-[#800020] bg-rose-100 px-2 py-0.5 rounded">
                       10:00 AM - 05:00 PM
                     </span>
-                    <h4 className="font-bold text-emerald-950 text-sm mt-1">ARVR Gaming Hub (Day 1 & Day 2)</h4>
-                    <p className="text-xs text-emerald-900/70">AR/VR Experience Zone (Visweswaraya Block) • ₹50/- per person</p>
+                    <h4 className="font-bold text-[#3b0a18] text-sm mt-1">ARVR Gaming Hub (Day 1 &amp; Day 2)</h4>
+                    <p className="text-xs text-[#5c162b]/75">AR/VR Experience Zone (Visweswaraya Block) • ₹50/- per person</p>
                   </div>
-                  <span className="text-xs font-bold text-emerald-800">AR/VR & Gaming</span>
+                  <span className="text-xs font-bold text-[#800020]">AR/VR &amp; Gaming</span>
                 </div>
 
-                <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+                <div className="p-4 rounded-xl bg-white border border-[#e6bec9] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
                   <div>
-                    <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-mono font-bold text-[#800020] bg-rose-100 px-2 py-0.5 rounded">
                       10:30 AM - 01:00 PM
                     </span>
-                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Paper Presentation, Web Designing & Logo Designing</h4>
-                    <p className="text-xs text-emerald-900/70">Visweswaraya Block Seminar Hall • 11 Domain Tracks & Coding Lab</p>
+                    <h4 className="font-bold text-[#3b0a18] text-sm mt-1">Paper Presentation, Web Designing &amp; Logo Designing</h4>
+                    <p className="text-xs text-[#5c162b]/75">Visweswaraya Block Seminar Hall • 11 Domain Tracks &amp; Coding Lab</p>
                   </div>
-                  <span className="text-xs font-bold text-emerald-800">Technical Events</span>
+                  <span className="text-xs font-bold text-[#800020]">Technical Events</span>
                 </div>
 
-                <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+                <div className="p-4 rounded-xl bg-white border border-[#e6bec9] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
                   <div>
-                    <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-mono font-bold text-[#800020] bg-rose-100 px-2 py-0.5 rounded">
                       02:00 PM - 05:00 PM
                     </span>
-                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Technical Quiz, Act and Guess, Free Fire</h4>
-                    <p className="text-xs text-emerald-900/70">Seminar Hall • Quiz, Charades & Esports Battles</p>
+                    <h4 className="font-bold text-[#3b0a18] text-sm mt-1">Technical Quiz, Act and Guess, Free Fire</h4>
+                    <p className="text-xs text-[#5c162b]/75">Seminar Hall • Quiz, Charades &amp; Esports Battles</p>
                   </div>
-                  <span className="text-xs font-bold text-emerald-800">Afternoon Sessions</span>
+                  <span className="text-xs font-bold text-[#800020]">Afternoon Sessions</span>
                 </div>
               </>
             ) : (
               <>
-                <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+                <div className="p-4 rounded-xl bg-white border border-[#e6bec9] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
                   <div>
-                    <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-mono font-bold text-[#800020] bg-rose-100 px-2 py-0.5 rounded">
                       09:30 AM - 01:00 PM
                     </span>
-                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Project Expo & Poster Presentation</h4>
-                    <p className="text-xs text-emerald-900/70">Visweswaraya Block Seminar Hall • Working Models & Concept Displays</p>
+                    <h4 className="font-bold text-[#3b0a18] text-sm mt-1">Poster Presentations &amp; Project Expo</h4>
+                    <p className="text-xs text-[#5c162b]/75">Visweswaraya Block Seminar Hall • Concept Displays &amp; Working Models</p>
                   </div>
-                  <span className="text-xs font-bold text-emerald-800">Technical Symposium</span>
+                  <span className="text-xs font-bold text-[#800020]">Technical Symposium</span>
                 </div>
 
-                <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+                <div className="p-4 rounded-xl bg-white border border-[#e6bec9] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
                   <div>
-                    <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-mono font-bold text-[#800020] bg-rose-100 px-2 py-0.5 rounded">
                       10:00 AM - 05:00 PM
                     </span>
-                    <h4 className="font-bold text-emerald-950 text-sm mt-1">ARVR Gaming Hub (Day 1 & Day 2)</h4>
-                    <p className="text-xs text-emerald-900/70">AR/VR Experience Zone (Visweswaraya Block) • ₹50/- per person</p>
+                    <h4 className="font-bold text-[#3b0a18] text-sm mt-1">ARVR Gaming Hub (Day 1 &amp; Day 2)</h4>
+                    <p className="text-xs text-[#5c162b]/75">AR/VR Experience Zone (Visweswaraya Block) • ₹50/- per person</p>
                   </div>
-                  <span className="text-xs font-bold text-emerald-800">AR/VR & Gaming</span>
+                  <span className="text-xs font-bold text-[#800020]">AR/VR &amp; Gaming</span>
                 </div>
 
-                <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+                <div className="p-4 rounded-xl bg-white border border-[#e6bec9] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
                   <div>
-                    <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-mono font-bold text-[#800020] bg-rose-100 px-2 py-0.5 rounded">
                       01:30 PM - 04:30 PM
                     </span>
-                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Campus Treasure Hunt, Cinema Quiz & BGMI Finals</h4>
-                    <p className="text-xs text-emerald-900/70">College Quadrangle & Seminar Hall</p>
+                    <h4 className="font-bold text-[#3b0a18] text-sm mt-1">Campus Treasure Hunt, Cinema Quiz &amp; BGMI Finals</h4>
+                    <p className="text-xs text-[#5c162b]/75">College Quadrangle &amp; Seminar Hall</p>
                   </div>
-                  <span className="text-xs font-bold text-emerald-800">Grand Finals</span>
+                  <span className="text-xs font-bold text-[#800020]">Grand Finals</span>
                 </div>
 
-                <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+                <div className="p-4 rounded-xl bg-white border border-[#e6bec9] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
                   <div>
-                    <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-mono font-bold text-[#800020] bg-rose-100 px-2 py-0.5 rounded">
                       05:00 PM - 07:00 PM
                     </span>
-                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Valedictory Ceremony & Prize Distribution</h4>
-                    <p className="text-xs text-emerald-900/70">APJ Block Auditorium • Trophies, Shields & Merit Certificates</p>
+                    <h4 className="font-bold text-[#3b0a18] text-sm mt-1">Valedictory Ceremony &amp; Prize Distribution</h4>
+                    <p className="text-xs text-[#5c162b]/75">APJ Block Auditorium • Trophies, Shields &amp; Merit Certificates</p>
                   </div>
-                  <span className="text-xs font-bold text-emerald-800">Prize Ceremony</span>
+                  <span className="text-xs font-bold text-[#800020]">Prize Ceremony</span>
                 </div>
               </>
             )}
@@ -321,54 +314,54 @@ export default function HomePage() {
       </section>
 
       {/* ================= GUIDELINES ================= */}
-      <section id="guidelines" className="py-16 md:py-20 relative bg-[#edf7ef]">
+      <section id="guidelines" className="py-16 md:py-20 relative bg-[#fdf4f6]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-widest text-emerald-700 mb-2 block">
-              RULES & GUIDELINES
+            <span className="text-xs font-bold uppercase tracking-widest text-[#800020] mb-2 block">
+              RULES &amp; GUIDELINES
             </span>
-            <h2 className="text-3xl font-black text-emerald-950">
+            <h2 className="text-3xl font-black text-[#3b0a18]">
               General Instructions
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
-            <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] space-y-2 shadow-sm">
-              <h3 className="text-sm font-bold text-emerald-950 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <div className="p-5 rounded-2xl bg-white border border-[#e6bec9] space-y-2 shadow-sm">
+              <h3 className="text-sm font-bold text-[#3b0a18] flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#800020]" />
                 Eligibility
               </h3>
-              <p className="text-xs text-emerald-900/80 leading-relaxed">
+              <p className="text-xs text-[#5c162b]/85 leading-relaxed">
                 Students enrolled in B.Tech, B.E., MCA, MBA, or Polytechnic courses from recognized institutions are eligible to participate.
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] space-y-2 shadow-sm">
-              <h3 className="text-sm font-bold text-emerald-950 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <div className="p-5 rounded-2xl bg-white border border-[#e6bec9] space-y-2 shadow-sm">
+              <h3 className="text-sm font-bold text-[#3b0a18] flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#800020]" />
                 Entrance Fee
               </h3>
-              <p className="text-xs text-emerald-900/80 leading-relaxed">
+              <p className="text-xs text-[#5c162b]/85 leading-relaxed">
                 Entrance fee is ₹100/- per person across events (₹50/- per person for ARVR Gaming Hub). Food will be provided for all registered participants.
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] space-y-2 shadow-sm">
-              <h3 className="text-sm font-bold text-emerald-950 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <div className="p-5 rounded-2xl bg-white border border-[#e6bec9] space-y-2 shadow-sm">
+              <h3 className="text-sm font-bold text-[#3b0a18] flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#800020]" />
                 Identification
               </h3>
-              <p className="text-xs text-emerald-900/80 leading-relaxed">
+              <p className="text-xs text-[#5c162b]/85 leading-relaxed">
                 Carrying your original College Identity Card and generated AAROHAN Digital E-Pass is mandatory for entry and verification.
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] space-y-2 shadow-sm">
-              <h3 className="text-sm font-bold text-emerald-950 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                Certificates & Awards
+            <div className="p-5 rounded-2xl bg-white border border-[#e6bec9] space-y-2 shadow-sm">
+              <h3 className="text-sm font-bold text-[#3b0a18] flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#800020]" />
+                Certificates &amp; Awards
               </h3>
-              <p className="text-xs text-emerald-900/80 leading-relaxed">
+              <p className="text-xs text-[#5c162b]/85 leading-relaxed">
                 Trophies, shields, and Merit Certificates will be awarded to 1st and 2nd rankers. All participants will receive authenticated Participation Certificates.
               </p>
             </div>
@@ -377,7 +370,9 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <Footer />
+      <div id="contact">
+        <Footer />
+      </div>
 
       {/* Modals */}
       <EventModal

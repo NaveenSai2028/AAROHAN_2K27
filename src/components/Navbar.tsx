@@ -31,38 +31,46 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRegister }) => {
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#edf7ef]/95 backdrop-blur-md border-b border-[#c8e6cb] shadow-sm py-3'
-          : 'bg-transparent py-4 sm:py-5'
+          ? 'bg-[#fdf4f6]/95 backdrop-blur-md border-b border-[#e6bec9] shadow-sm py-2.5'
+          : 'bg-[#fdf4f6]/85 backdrop-blur-sm border-b border-[#efd5dc]/70 py-3'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Logo & College Name Brand */}
-          <a href="#" className="flex items-center gap-3 group max-w-xl">
-            <div className="w-11 h-11 rounded-xl bg-white border border-[#cbe9d0] p-1 flex items-center justify-center transition-transform group-hover:scale-105 shadow-sm flex-shrink-0">
+        <div className="flex items-center justify-between gap-4">
+          {/* Logo & Official College Header Details */}
+          <a href="#" className="flex items-center gap-3 group max-w-2xl">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white border border-[#e6bec9] p-1 flex items-center justify-center transition-transform group-hover:scale-105 shadow-sm flex-shrink-0">
               <img
                 src="/college-logo.png"
                 alt="Mother Theresa Institute Logo"
                 className="w-full h-full object-contain"
               />
             </div>
-            <div>
-              <div className="text-sm sm:text-base md:text-lg font-black tracking-tight text-emerald-950 leading-tight">
-                Mother Theresa Institute of Engineering and Technology
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 leading-tight">
+                <span className="text-xs sm:text-sm lg:text-[15px] font-black tracking-tight text-[#3b0a18] uppercase">
+                  Mother Theresa Institute of Engineering and Technology
+                </span>
+                <span className="text-[9px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#800020] text-white tracking-wider uppercase flex-shrink-0">
+                  UGC-Autonomous
+                </span>
               </div>
-              <p className="text-[11px] text-emerald-700 font-bold flex items-center gap-1.5 mt-0.5">
-                <span>AAROHAN-2K27</span>
+              <p className="text-[10px] sm:text-[11px] text-[#800020] font-bold leading-snug mt-0.5">
+                Melumoi (Post), Palamaner-517408, Chittoor dist., A.P.
+              </p>
+              <p className="text-[9.5px] sm:text-[10px] text-[#5c162b]/90 font-semibold leading-snug hidden sm:block">
+                Approved by AICTE &amp; Affiliated to JNTUA, Anantapuramu • Accredited by NBA (ECE &amp; CSE) &amp; NAAC with A+ Grade • An ISO 9001:2015 Certified Institute
               </p>
             </div>
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-6 flex-shrink-0">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="text-sm font-semibold text-emerald-950/80 hover:text-emerald-700 transition-colors"
+                className="text-sm font-semibold text-[#3b0a18]/85 hover:text-[#800020] transition-colors whitespace-nowrap"
               >
                 {link.label}
               </a>
@@ -70,13 +78,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRegister }) => {
           </nav>
 
           {/* Action Button */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-3 flex-shrink-0">
             <button
               onClick={() => onOpenRegister()}
-              className="relative inline-flex items-center justify-center px-6 py-2.5 text-sm font-bold text-white transition-all duration-200 bg-gradient-to-r from-emerald-600 to-green-600 rounded-full hover:shadow-md hover:scale-105 active:scale-95 group shadow-sm"
+              className="relative inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold text-white transition-all duration-200 bg-gradient-to-r from-[#800020] to-rose-700 rounded-full hover:shadow-md hover:scale-105 active:scale-95 group shadow-sm whitespace-nowrap"
             >
               <span className="relative flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-yellow-200" />
+                <Sparkles className="w-4 h-4 text-rose-200" />
                 Register
               </span>
             </button>
@@ -85,36 +93,39 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRegister }) => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden text-emerald-900 p-2 rounded-lg bg-white border border-[#c8e6cb]"
+            className="lg:hidden text-[#3b0a18] p-2 rounded-lg bg-white border border-[#e6bec9] flex-shrink-0"
             aria-label="Toggle Navigation"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6 text-emerald-700" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-6 h-6 text-[#800020]" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
 
         {/* Mobile Dropdown */}
         {mobileMenuOpen && (
-          <div className="md:hidden mt-3 pb-4 pt-2 border-t border-[#c8e6cb] bg-white rounded-2xl px-4 shadow-xl">
+          <div className="lg:hidden mt-3 pb-4 pt-2 border-t border-[#e6bec9] bg-white rounded-2xl px-4 shadow-xl">
+            <p className="text-[10px] text-[#5c162b] font-semibold pb-2 mb-1 border-b border-rose-100 sm:hidden">
+              Approved by AICTE &amp; Affiliated to JNTUA, Anantapuramu • Accredited by NBA (ECE &amp; CSE) &amp; NAAC with A+ Grade • An ISO 9001:2015 Certified Institute
+            </p>
             <div className="flex flex-col gap-2 py-2">
               {navLinks.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-base font-semibold text-emerald-950 hover:text-emerald-600 py-1.5"
+                  className="text-base font-semibold text-[#3b0a18] hover:text-[#800020] py-1.5"
                 >
                   {link.label}
                 </a>
               ))}
-              <div className="pt-2 border-t border-emerald-100">
+              <div className="pt-2 border-t border-rose-100">
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
                     onOpenRegister();
                   }}
-                  className="w-full flex items-center justify-center gap-2 py-3 text-center text-sm font-bold text-white bg-gradient-to-r from-emerald-600 to-green-600 rounded-xl shadow-md"
+                  className="w-full flex items-center justify-center gap-2 py-3 text-center text-sm font-bold text-white bg-gradient-to-r from-[#800020] to-rose-700 rounded-xl shadow-md"
                 >
-                  <Sparkles className="w-4 h-4 text-yellow-200" />
+                  <Sparkles className="w-4 h-4 text-rose-200" />
                   Register
                 </button>
               </div>

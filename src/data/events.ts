@@ -83,7 +83,7 @@ export const EVENTS: EventItem[] = [
       { name: 'M. Bharath', phone: '+91 94411 98765', role: 'SPOC' },
     ],
     iconName: 'FileText',
-    gradient: 'from-[#800020] to-rose-700',
+    gradient: 'from-blue-700 to-cyan-700',
   },
   {
     id: 'poster-presentation',
@@ -139,7 +139,7 @@ export const EVENTS: EventItem[] = [
       { name: 'G. Tharun', phone: '+91 94408 77665', role: 'SPOC' },
     ],
     iconName: 'PenTool',
-    gradient: 'from-rose-800 to-pink-700',
+    gradient: 'from-green-700 to-emerald-900',
   },
   {
     id: 'tech-quiz',
@@ -198,7 +198,7 @@ export const EVENTS: EventItem[] = [
       { name: 'C. Hemant', phone: '+91 94902 34567', role: 'SPOC' },
     ],
     iconName: 'HelpCircle',
-    gradient: 'from-rose-700 to-[#800020]',
+    gradient: 'from-amber-600 to-emerald-700',
   },
   {
     id: 'web-designing',
@@ -260,7 +260,7 @@ export const EVENTS: EventItem[] = [
       { name: 'K. Sai Charan', phone: '+91 98480 11223', role: 'SPOC' },
     ],
     iconName: 'Code',
-    gradient: 'from-[#6b0f2b] to-rose-600',
+    gradient: 'from-emerald-700 to-teal-600',
   },
   {
     id: 'project-expo',
@@ -315,7 +315,7 @@ export const EVENTS: EventItem[] = [
       { name: 'T. Praveen', phone: '+91 98855 44332', role: 'SPOC' },
     ],
     iconName: 'Lightbulb',
-    gradient: 'from-rose-900 to-rose-700',
+    gradient: 'from-emerald-700 to-teal-800',
   },
   {
     id: 'logo-designing',
@@ -425,7 +425,7 @@ export const EVENTS: EventItem[] = [
       { name: 'M. Dinesh', phone: '+91 94408 77665', role: 'SPOC' },
     ],
     iconName: 'Sparkles',
-    gradient: 'from-rose-600 to-[#800020]',
+    gradient: 'from-teal-600 to-emerald-700',
   },
 
   // ================= NON-TECHNICAL EVENTS =================
@@ -482,7 +482,7 @@ export const EVENTS: EventItem[] = [
       { name: 'S. Rohith', phone: '+91 94911 33221', role: 'SPOC' },
     ],
     iconName: 'Camera',
-    gradient: 'from-[#800020] to-pink-700',
+    gradient: 'from-emerald-600 to-green-700',
   },
   {
     id: 'treasure-hunt',
@@ -541,7 +541,7 @@ export const EVENTS: EventItem[] = [
       { name: 'M. Harish', phone: '+91 94412 88990', role: 'SPOC' },
     ],
     iconName: 'Compass',
-    gradient: 'from-rose-800 to-amber-700',
+    gradient: 'from-green-700 to-amber-700',
   },
   {
     id: 'act-and-guess',
@@ -657,7 +657,7 @@ export const EVENTS: EventItem[] = [
       { name: 'T. Naveen', phone: '+91 94405 66778', role: 'SPOC' },
     ],
     iconName: 'Eye',
-    gradient: 'from-rose-700 to-[#5c0a21]',
+    gradient: 'from-emerald-700 to-teal-800',
   },
   {
     id: 'cinema-quiz',
@@ -769,7 +769,7 @@ export const EVENTS: EventItem[] = [
       { name: 'T. Jagadeesh', phone: '+91 94940 12389', role: 'SPOC' },
     ],
     iconName: 'Flame',
-    gradient: 'from-orange-700 to-[#800020]',
+    gradient: 'from-orange-700 to-emerald-800',
   },
   {
     id: 'bgmi',
@@ -823,15 +823,15 @@ export const EVENTS: EventItem[] = [
       { name: 'P. Naresh', phone: '+91 94409 88776', role: 'SPOC' },
     ],
     iconName: 'Crosshair',
-    gradient: 'from-[#800020] to-rose-800',
+    gradient: 'from-emerald-700 to-green-800',
   },
   {
     id: 'arvr-gaming-hub',
-    name: 'ARVR Gaming Hub',
+    name: 'AR/VR Gaming Hub',
     category: 'non-technical',
     subCategory: 'AR/VR & Gaming',
     tagline: 'Step Into Immersive Worlds — Experience Next-Gen AR & VR',
-    description: 'Dive into virtual realms and augmented reality arenas at the ARVR Gaming Hub! Compete in thrilling VR motion games, rhythm challenges, and interactive AR experiences running across both fest days.',
+    description: 'Dive into virtual realms and augmented reality arenas at the AR/VR Gaming Hub! Compete in thrilling VR motion games, rhythm challenges, and interactive AR experiences running across both fest days.',
     feeType: 'per_head',
     fee: 50,
     teamSize: {
@@ -873,10 +873,10 @@ export const EVENTS: EventItem[] = [
       certificate: 'Official Participation Certificate for all participants',
     },
     coordinators: [
-      { name: 'SPOC 1 (ARVR Hub)', phone: '+91 98480 00001', role: 'SPOC' },
-      { name: 'SPOC 2 (ARVR Hub)', phone: '+91 98480 00002', role: 'SPOC' },
+      { name: 'SPOC 1 (AR/VR Hub)', phone: '+91 98480 00001', role: 'SPOC' },
+      { name: 'SPOC 2 (AR/VR Hub)', phone: '+91 98480 00002', role: 'SPOC' },
     ],
     iconName: 'Gamepad2',
-    gradient: 'from-[#800020] to-purple-800',
+    gradient: 'from-emerald-600 to-cyan-700',
   },
 ];

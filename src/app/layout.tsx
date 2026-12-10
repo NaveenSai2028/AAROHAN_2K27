@@ -4,7 +4,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'AAROHAN_2K27 | Technical & Cultural Fest - Mother Theresa Institute of Engineering and Technology',
   description:
-    'Official Portal for AAROHAN-2K27 organized by Mother Theresa Institute of Engineering and Technology on 21st & 22nd January, 2027. Register for Web Designing, Technical Quiz, Paper Presentation, Project Expo, Poster Presentation, ARVR Gaming Hub, Free Fire, BGMI, Treasure Hunt, and more!',
+    'Official Portal for AAROHAN-2K27 organized by Mother Theresa Institute of Engineering and Technology on 21st & 22nd January, 2027. Register for Paper Presentation, Poster Presentations, Technical Quiz, Web Designing, Project Expo, AR/VR Gaming Hub, Free Fire, BGMI, Treasure Hunt, and more!',
   keywords: [
     'AAROHAN_2K27',
     'AAROHAN 2027',
@@ -24,7 +24,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className="min-h-screen bg-[#fdf4f6] text-[#3b0a18] antialiased selection:bg-[#800020] selection:text-white">
+      <body className="min-h-screen bg-[#edf7ef] text-emerald-950 antialiased selection:bg-emerald-600 selection:text-white">
         {children}
       </body>
     </html>

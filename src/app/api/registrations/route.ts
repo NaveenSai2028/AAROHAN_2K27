@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Entrance fee per person based on selected event (e.g. ₹100 or ₹50 for ARVR Gaming Hub)
+    // Entrance fee per person based on selected event (e.g. ₹100 or ₹50 for AR/VR Gaming Hub)
     const memberCount = (teamMembers && teamMembers.length > 0) ? teamMembers.length : 1;
     const calculatedAmount = memberCount * event.fee;
 

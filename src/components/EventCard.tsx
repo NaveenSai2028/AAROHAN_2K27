@@ -56,23 +56,23 @@ export const EventCard: React.FC<EventCardProps> = ({
   const isTechnical = event.category === 'technical';
 
   return (
-    <div className="group relative flex flex-col justify-between rounded-2xl bg-white p-6 border border-[#e6bec9] hover:border-[#800020] shadow-sm hover:shadow-md transition-all duration-200">
+    <div className="group relative flex flex-col justify-between rounded-2xl bg-white p-6 border border-[#cbe9d0] hover:border-emerald-500 shadow-sm hover:shadow-md transition-all duration-200">
       <div>
         {/* Category & Subcategory Header */}
         <div className="flex items-center justify-between gap-2 mb-4">
           <span
             className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
               isTechnical
-                ? 'bg-rose-100 text-[#800020] border border-rose-300'
-                : 'bg-[#f9e8ec] text-[#5c162b] border border-[#e2b6c2]'
+                ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                : 'bg-green-100 text-green-900 border border-green-300'
             }`}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#800020]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
             {event.category === 'technical' ? 'Technical' : 'Non-Technical'}
           </span>
 
           {event.subCategory && (
-            <span className="text-[11px] font-semibold text-[#7f1d3a] bg-[#fdf4f6] px-2.5 py-0.5 rounded-md border border-[#e6bec9]">
+            <span className="text-[11px] font-semibold text-emerald-800/80 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-[#cbe9d0]">
               {event.subCategory}
             </span>
           )}
@@ -86,52 +86,52 @@ export const EventCard: React.FC<EventCardProps> = ({
             <IconComponent className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h3 className="text-lg font-black text-[#3b0a18] group-hover:text-[#800020] transition-colors">
+            <h3 className="text-lg font-black text-emerald-950 group-hover:text-emerald-700 transition-colors">
               {event.name}
             </h3>
-            <p className="text-xs text-[#7f1d3a] font-medium line-clamp-1 mt-0.5">
+            <p className="text-xs text-emerald-800 font-medium line-clamp-1 mt-0.5">
               {event.tagline}
             </p>
           </div>
         </div>
 
         {/* Description */}
-        <p className="text-xs text-[#5c162b]/85 line-clamp-2 leading-relaxed mb-4 font-normal">
+        <p className="text-xs text-emerald-900/80 line-clamp-2 leading-relaxed mb-4 font-normal">
           {event.description}
         </p>
 
         {/* Info Grid */}
-        <div className="grid grid-cols-2 gap-2 text-xs mb-5 bg-[#fdf7f8] p-3 rounded-xl border border-[#efd5dc]">
-          <div className="flex items-center gap-1.5 text-[#3b0a18]">
-            <Users className="w-3.5 h-3.5 text-[#800020]" />
+        <div className="grid grid-cols-2 gap-2 text-xs mb-5 bg-[#f4fbf5] p-3 rounded-xl border border-[#d6eed9]">
+          <div className="flex items-center gap-1.5 text-emerald-900">
+            <Users className="w-3.5 h-3.5 text-emerald-700" />
             <span className="truncate font-medium">{event.teamSize.description}</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <IndianRupee className="w-3.5 h-3.5 text-[#800020]" />
-            <span className="font-extrabold text-[#800020]">
+            <IndianRupee className="w-3.5 h-3.5 text-emerald-700" />
+            <span className="font-extrabold text-emerald-800">
               ₹{event.fee} / Person
             </span>
           </div>
-          <div className="flex items-center gap-1.5 col-span-2 text-[#5c162b]">
-            <Calendar className="w-3.5 h-3.5 text-[#800020]" />
+          <div className="flex items-center gap-1.5 col-span-2 text-emerald-900/90">
+            <Calendar className="w-3.5 h-3.5 text-emerald-700" />
             <span className="text-[11px] font-medium truncate">{event.date}</span>
           </div>
         </div>
       </div>
 
       {/* Actions */}
-      <div className="flex items-center gap-2 pt-2 border-t border-[#f3dce2]">
+      <div className="flex items-center gap-2 pt-2 border-t border-[#e2f3e5]">
         <button
           onClick={() => onViewDetails(event)}
-          className="flex-1 py-2 px-3 rounded-xl text-xs font-bold text-[#3b0a18] bg-[#fdf4f6] hover:bg-rose-100 border border-[#e6bec9] transition-colors flex items-center justify-center gap-1.5"
+          className="flex-1 py-2 px-3 rounded-xl text-xs font-bold text-emerald-900 bg-[#edf7ef] hover:bg-emerald-100 border border-[#cbe9d0] transition-colors flex items-center justify-center gap-1.5"
         >
-          <Info className="w-3.5 h-3.5 text-[#800020]" />
+          <Info className="w-3.5 h-3.5 text-emerald-700" />
           Details &amp; Rules
         </button>
 
         <button
           onClick={() => onRegister(event.id)}
-          className="flex-1 py-2 px-3 rounded-xl text-xs font-bold text-white bg-[#800020] hover:bg-[#66001a] transition-colors shadow-sm flex items-center justify-center gap-1"
+          className="flex-1 py-2 px-3 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors shadow-sm flex items-center justify-center gap-1"
         >
           <span>Register</span>
           <ChevronRight className="w-3.5 h-3.5" />

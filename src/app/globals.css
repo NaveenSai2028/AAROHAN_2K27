@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --background: #fdf4f6;
-  --foreground: #3b0a18;
+  --background: #edf7ef;
+  --foreground: #152718;
 }
 
 body {
@@ -19,39 +19,37 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f7e4e8;
+  background: #e2f2e5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d99aa8;
+  background: #99cf9f;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #b85d72;
+  background: #6fba77;
 }
 
-/* Light Burgundy Subtle Pattern */
-.bg-pista-grid,
-.bg-burgundy-grid {
+/* Pistachio Subtle Pattern */
+.bg-pista-grid {
   background-size: 32px 32px;
   background-image: 
-    linear-gradient(to right, rgba(128, 0, 32, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(128, 0, 32, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(46, 125, 50, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(46, 125, 50, 0.05) 1px, transparent 1px);
 }
 
 /* Soft Cards */
-.pista-card,
-.burgundy-card {
+.pista-card {
   background: #ffffff;
-  border: 1px solid #ebc8d1;
-  box-shadow: 0 4px 20px -2px rgba(128, 0, 32, 0.06);
+  border: 1px solid #cbe9d0;
+  box-shadow: 0 4px 20px -2px rgba(33, 85, 41, 0.06);
 }
 
 .pista-card-hover {
   transition: all 0.25s ease;
 }
 .pista-card-hover:hover {
-  border-color: #a61c3c;
-  box-shadow: 0 10px 25px -4px rgba(128, 0, 32, 0.12);
+  border-color: #66ba6c;
+  box-shadow: 0 10px 25px -4px rgba(33, 85, 41, 0.12);
   transform: translateY(-2px);
 }
 

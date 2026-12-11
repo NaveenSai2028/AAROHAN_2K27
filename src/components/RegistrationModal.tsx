@@ -238,7 +238,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 overflow-y-auto">
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-emerald-950/50 backdrop-blur-sm transition-opacity"
@@ -246,35 +246,35 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
       />
 
       {/* Main Container */}
-      <div className="relative w-full max-w-3xl max-h-[92vh] flex flex-col rounded-3xl bg-white border border-[#cbe9d0] shadow-2xl overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-3xl max-h-[94vh] sm:max-h-[92vh] flex flex-col rounded-2xl sm:rounded-3xl bg-white border border-[#cbe9d0] shadow-2xl overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="p-5 sm:p-7 bg-gradient-to-r from-emerald-800 to-green-700 text-white relative">
+        <div className="p-4 sm:p-7 bg-gradient-to-r from-emerald-800 to-green-700 text-white relative">
           <button
             onClick={onClose}
-            className="absolute top-5 right-5 p-2 rounded-full bg-black/20 hover:bg-black/30 text-white transition-colors"
+            className="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 p-2 rounded-full bg-black/20 hover:bg-black/30 text-white transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
 
-          <div className="flex items-center gap-2 mb-1">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1 pr-8">
             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/20">
               OFFICIAL REGISTRATION
             </span>
-            <span className="text-xs text-emerald-100 font-semibold">
+            <span className="text-[11px] sm:text-xs text-emerald-100 font-semibold">
               Mother Theresa Institute of Engineering and Technology
             </span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl font-black">
+          <h2 className="text-xl sm:text-3xl font-black pr-6">
             Register for AAROHAN-2K27
           </h2>
-          <p className="text-xs sm:text-sm text-emerald-100 mt-1">
-            Enter team member details, scan PhonePe QR, upload payment receipt & 12-digit UTR.
+          <p className="text-[11px] sm:text-sm text-emerald-100 mt-1">
+            Enter team member details, scan PhonePe QR, upload payment receipt &amp; 12-digit UTR.
           </p>
         </div>
 
         {/* Scrollable Form Body */}
-        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-6 text-emerald-950 text-sm">
+        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-4 sm:p-7 space-y-5 sm:space-y-6 text-emerald-950 text-sm">
           {errorMsg && (
             <div className="p-3.5 rounded-xl bg-red-50 border border-red-300 text-red-700 text-xs flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" />
@@ -341,14 +341,14 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
             </div>
 
             {/* Fee summary pill */}
-            <div className="p-3 rounded-xl bg-[#edf7ef] border border-[#cbe9d0] flex items-center justify-between text-xs">
+            <div className="p-3 rounded-xl bg-[#edf7ef] border border-[#cbe9d0] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 text-xs">
               <div>
                 <span className="font-bold text-emerald-950">{currentEvent.name}</span>
                 <span className="text-emerald-800/80 ml-2">
                   ({memberCount} {memberCount === 1 ? 'Participant' : 'Team Members'})
                 </span>
               </div>
-              <div className="text-right">
+              <div className="sm:text-right">
                 <span className="text-[10px] text-emerald-700 uppercase font-bold mr-1">Entrance Fee (₹{currentEvent.fee}/person):</span>
                 <span className="text-base font-black text-emerald-950">₹{dynamicFee}/-</span>
               </div>
@@ -600,13 +600,13 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
             </div>
 
             {/* Scanner Image Box */}
-            <div className="p-4 rounded-2xl bg-[#f4fbf5] border border-[#cbe9d0] flex flex-col md:flex-row items-center gap-6">
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-[#f4fbf5] border border-[#cbe9d0] flex flex-col md:flex-row items-center gap-4 sm:gap-6">
               <div className="flex flex-col items-center">
                 <div className="p-2 bg-white rounded-2xl border-2 border-emerald-600 shadow-md">
                   <img
                     src="/payment-scanner.png"
                     alt="PhonePe UPI Payment Scanner"
-                    className="w-48 h-48 sm:w-52 sm:h-52 object-contain rounded-xl"
+                    className="w-44 h-44 sm:w-52 sm:h-52 object-contain rounded-xl"
                   />
                 </div>
                 <span className="text-[11px] font-bold text-emerald-800 mt-2 text-center">

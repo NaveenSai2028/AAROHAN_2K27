@@ -30,7 +30,7 @@ export const EventModal: React.FC<EventModalProps> = ({
   if (!event) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 overflow-y-auto">
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-emerald-950/50 backdrop-blur-sm transition-opacity"
@@ -38,17 +38,17 @@ export const EventModal: React.FC<EventModalProps> = ({
       />
 
       {/* Modal Dialog */}
-      <div className="relative w-full max-w-2xl max-h-[90vh] flex flex-col rounded-3xl bg-white border border-[#cbe9d0] shadow-2xl overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-2xl max-h-[94vh] sm:max-h-[90vh] flex flex-col rounded-2xl sm:rounded-3xl bg-white border border-[#cbe9d0] shadow-2xl overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-200">
         {/* Header with Emerald banner */}
-        <div className="p-6 sm:p-7 bg-gradient-to-r from-emerald-800 to-green-700 text-white relative">
+        <div className="p-4 sm:p-7 bg-gradient-to-r from-emerald-800 to-green-700 text-white relative">
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 rounded-full bg-black/20 hover:bg-black/30 text-white transition-colors"
+            className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 p-2 rounded-full bg-black/20 hover:bg-black/30 text-white transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
 
-          <div className="flex items-center gap-2 mb-2">
+          <div className="flex flex-wrap items-center gap-2 mb-2 pr-8">
             <span className="px-3 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/20">
               {event.category.toUpperCase()} EVENT
             </span>
@@ -59,25 +59,25 @@ export const EventModal: React.FC<EventModalProps> = ({
             )}
           </div>
 
-          <h2 className="text-2xl sm:text-3xl font-black">{event.name}</h2>
+          <h2 className="text-xl sm:text-3xl font-black pr-6">{event.name}</h2>
           <p className="text-xs sm:text-sm text-emerald-100 font-medium mt-1">{event.tagline}</p>
         </div>
 
         {/* Scrollable Body */}
-        <div className="flex-1 overflow-y-auto p-6 sm:p-7 space-y-6 text-emerald-950 text-sm">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-7 space-y-5 sm:space-y-6 text-emerald-950 text-sm">
           {/* Quick Metrics Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 rounded-2xl bg-[#edf7ef] border border-[#cbe9d0]">
-            <div className="flex items-center gap-2">
-              <Users className="w-4 h-4 text-emerald-700" />
-              <div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 p-3 sm:p-3.5 rounded-2xl bg-[#edf7ef] border border-[#cbe9d0]">
+            <div className="flex items-start gap-2">
+              <Users className="w-4 h-4 text-emerald-700 flex-shrink-0 mt-0.5" />
+              <div className="min-w-0">
                 <div className="text-[10px] text-emerald-800 font-medium">Team Size</div>
-                <div className="font-bold text-xs text-emerald-950">{event.teamSize.description}</div>
+                <div className="font-bold text-xs text-emerald-950 leading-tight">{event.teamSize.description}</div>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <IndianRupee className="w-4 h-4 text-emerald-700" />
-              <div>
+            <div className="flex items-start gap-2">
+              <IndianRupee className="w-4 h-4 text-emerald-700 flex-shrink-0 mt-0.5" />
+              <div className="min-w-0">
                 <div className="text-[10px] text-emerald-800 font-medium">Entrance Fee</div>
                 <div className="font-extrabold text-xs text-emerald-950">
                   ₹{event.fee} / Person
@@ -85,19 +85,19 @@ export const EventModal: React.FC<EventModalProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-emerald-700" />
-              <div>
+            <div className="flex items-start gap-2">
+              <Clock className="w-4 h-4 text-emerald-700 flex-shrink-0 mt-0.5" />
+              <div className="min-w-0">
                 <div className="text-[10px] text-emerald-800 font-medium">Timing</div>
-                <div className="font-bold text-xs text-emerald-950">{event.time}</div>
+                <div className="font-bold text-xs text-emerald-950 leading-tight">{event.time}</div>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-emerald-700" />
-              <div>
+            <div className="flex items-start gap-2">
+              <MapPin className="w-4 h-4 text-emerald-700 flex-shrink-0 mt-0.5" />
+              <div className="min-w-0">
                 <div className="text-[10px] text-emerald-800 font-medium">Venue</div>
-                <div className="font-bold text-xs text-emerald-950 truncate">{event.venue}</div>
+                <div className="font-bold text-xs text-emerald-950 leading-tight break-words">{event.venue}</div>
               </div>
             </div>
           </div>

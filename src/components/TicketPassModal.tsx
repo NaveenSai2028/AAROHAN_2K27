@@ -41,7 +41,7 @@ export const TicketPassModal: React.FC<TicketPassModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 overflow-y-auto">
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-emerald-950/50 backdrop-blur-sm transition-opacity"
@@ -49,11 +49,11 @@ export const TicketPassModal: React.FC<TicketPassModalProps> = ({
       />
 
       {/* Pass Container */}
-      <div className="relative w-full max-w-xl flex flex-col rounded-3xl bg-white border border-[#cbe9d0] shadow-2xl overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-xl max-h-[94vh] flex flex-col rounded-2xl sm:rounded-3xl bg-white border border-[#cbe9d0] shadow-2xl overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-200">
         {/* Top Action Bar */}
-        <div className="p-4 bg-[#edf7ef] border-b border-[#cbe9d0] flex items-center justify-between">
+        <div className="p-3.5 sm:p-4 bg-[#edf7ef] border-b border-[#cbe9d0] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <CheckCircle className="w-5 h-5 text-emerald-600" />
+            <CheckCircle className="w-5 h-5 text-emerald-600 flex-shrink-0" />
             <span className="text-xs font-bold text-emerald-900">
               Registration Recorded Successfully!
             </span>
@@ -68,23 +68,23 @@ export const TicketPassModal: React.FC<TicketPassModalProps> = ({
         </div>
 
         {/* PRINTABLE PASS AREA */}
-        <div id="ticket-pass-area" className="p-6 sm:p-7 space-y-5 bg-white text-emerald-950">
+        <div id="ticket-pass-area" className="flex-1 overflow-y-auto p-4 sm:p-7 space-y-4 sm:space-y-5 bg-white text-emerald-950">
           {/* Header */}
-          <div className="flex items-start justify-between border-b border-[#d6eed9] pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-[#d6eed9] pb-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-white border border-[#cbe9d0] p-1 flex items-center justify-center flex-shrink-0">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white border border-[#cbe9d0] p-1 flex items-center justify-center flex-shrink-0">
                 <img src="/college-logo.png" alt="MTIEAT Logo" className="w-full h-full object-contain" />
               </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-xl font-black text-emerald-950">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-lg sm:text-xl font-black text-emerald-950">
                     AAROHAN<span className="text-emerald-600">-2K27</span>
                   </span>
                   <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
                     E-PASS
                   </span>
                 </div>
-                <p className="text-xs text-emerald-900 font-bold mt-0.5">
+                <p className="text-[11px] sm:text-xs text-emerald-900 font-bold mt-0.5 leading-snug">
                   Mother Theresa Institute of Engineering and Technology (UGC-Autonomous)
                 </p>
                 <p className="text-[11px] text-emerald-800/80">
@@ -93,18 +93,18 @@ export const TicketPassModal: React.FC<TicketPassModalProps> = ({
               </div>
             </div>
 
-            <div className="text-right">
+            <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 pt-1 sm:pt-0">
               <div className="text-[10px] text-emerald-800 uppercase tracking-widest font-bold">
                 Pass ID
               </div>
-              <div className="font-mono text-base font-black text-emerald-950 bg-[#edf7ef] px-2.5 py-1 rounded-lg border border-[#cbe9d0]">
+              <div className="font-mono text-sm sm:text-base font-black text-emerald-950 bg-[#edf7ef] px-2.5 py-1 rounded-lg border border-[#cbe9d0]">
                 {registration.id}
               </div>
             </div>
           </div>
 
           {/* Event Info */}
-          <div className="p-4 rounded-2xl bg-[#edf7ef] border border-[#cbe9d0] flex items-center justify-between">
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#edf7ef] border border-[#cbe9d0] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 block">
                 Registered Event
@@ -116,14 +116,14 @@ export const TicketPassModal: React.FC<TicketPassModalProps> = ({
               </p>
             </div>
 
-            <div className="text-right">
+            <div className="sm:text-right">
               <span className="text-[10px] text-emerald-700 uppercase font-bold block">Entrance Fee</span>
               <span className="text-lg font-black text-emerald-950">₹{registration.amount}/-</span>
             </div>
           </div>
 
           {/* Candidate Profile Details */}
-          <div className="grid grid-cols-2 gap-3 text-xs bg-[#f4fbf5] p-4 rounded-2xl border border-[#cbe9d0]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 text-xs bg-[#f4fbf5] p-3.5 sm:p-4 rounded-2xl border border-[#cbe9d0]">
             <div>
               <span className="text-[10px] text-emerald-700 block font-semibold">Participant Name</span>
               <span className="font-bold text-emerald-950">{registration.name}</span>
@@ -144,12 +144,12 @@ export const TicketPassModal: React.FC<TicketPassModalProps> = ({
               <span className="font-bold text-emerald-950">{registration.department} ({registration.year})</span>
             </div>
 
-            <div className="col-span-2">
+            <div className="sm:col-span-2">
               <span className="text-[10px] text-emerald-700 block font-semibold">Institution</span>
-              <span className="font-bold text-emerald-950 truncate block">{registration.college}</span>
+              <span className="font-bold text-emerald-950 break-words block">{registration.college}</span>
             </div>
 
-            <div className="col-span-2 pt-2 border-t border-[#cbe9d0]">
+            <div className="sm:col-span-2 pt-2 border-t border-[#cbe9d0]">
               <span className="text-[10px] text-emerald-700 block font-semibold">12-Digit UTR Number</span>
               <span className="font-mono font-bold text-emerald-950">{registration.utrNumber}</span>
             </div>

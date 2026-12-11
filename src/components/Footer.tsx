@@ -12,9 +12,9 @@ import {
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="relative bg-[#edf7ef] border-t border-[#c8e6cb] pt-14 pb-10 text-emerald-950 text-xs">
+    <footer className="relative bg-[#edf7ef] border-t border-[#c8e6cb] pt-10 pb-8 sm:pt-14 sm:pb-10 text-emerald-950 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-8 sm:mb-10">
           {/* Col 1 */}
           <div className="space-y-3">
             <div className="flex items-center gap-2.5">
@@ -119,7 +119,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar - College Name Only */}
-        <div className="border-t border-[#c8e6cb] pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-emerald-800 text-[11px]">
+        <div className="border-t border-[#c8e6cb] pt-5 sm:pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 text-emerald-800 text-[11px] text-center sm:text-left">
           <div>
             © 2027 <strong>Mother Theresa Institute of Engineering and Technology</strong>. All rights reserved.
           </div>

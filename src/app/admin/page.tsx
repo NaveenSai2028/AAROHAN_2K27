@@ -421,11 +421,11 @@ export default function AdminPage() {
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 text-xs">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 text-xs">
             <select
               value={filterCategory}
               onChange={(e) => setFilterCategory(e.target.value)}
-              className="bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3 py-2 text-emerald-950 font-medium focus:outline-none focus:border-emerald-500"
+              className="w-full sm:w-auto bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3 py-2 text-emerald-950 font-medium focus:outline-none focus:border-emerald-500"
             >
               <option value="all">All Categories</option>
               <option value="technical">Technical</option>
@@ -435,7 +435,7 @@ export default function AdminPage() {
             <select
               value={filterEvent}
               onChange={(e) => setFilterEvent(e.target.value)}
-              className="bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3 py-2 text-emerald-950 font-medium focus:outline-none focus:border-emerald-500 max-w-xs"
+              className="w-full sm:w-auto bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3 py-2 text-emerald-950 font-medium focus:outline-none focus:border-emerald-500 sm:max-w-xs"
             >
               <option value="all">All Events</option>
               {EVENTS.map((e) => (
@@ -448,7 +448,7 @@ export default function AdminPage() {
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3 py-2 text-emerald-950 font-medium focus:outline-none focus:border-emerald-500"
+              className="w-full sm:w-auto bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3 py-2 text-emerald-950 font-medium focus:outline-none focus:border-emerald-500"
             >
               <option value="all">All Statuses</option>
               <option value="verified">Verified</option>
@@ -460,11 +460,11 @@ export default function AdminPage() {
 
         {/* REGISTRATIONS TABLE */}
         <div className="rounded-2xl bg-white border border-[#cbe9d0] overflow-hidden shadow-sm">
-          <div className="p-3.5 bg-[#edf7ef] border-b border-[#cbe9d0] flex items-center justify-between">
+          <div className="p-3.5 bg-[#edf7ef] border-b border-[#cbe9d0] flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <span className="text-xs font-bold text-emerald-950">
               Registrations List ({filteredRegistrations.length} entries)
             </span>
-            <span className="text-xs text-emerald-800 font-bold">
+            <span className="text-[11px] sm:text-xs text-emerald-800 font-bold">
               Mother Theresa Institute of Engineering and Technology
             </span>
           </div>

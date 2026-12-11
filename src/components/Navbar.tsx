@@ -31,15 +31,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRegister }) => {
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#edf7ef]/95 backdrop-blur-md border-b border-[#c8e6cb] shadow-sm py-2.5'
-          : 'bg-[#edf7ef]/85 backdrop-blur-sm border-b border-[#d6eed9]/70 py-3'
+          ? 'bg-[#edf7ef]/95 backdrop-blur-md border-b border-[#c8e6cb] shadow-sm py-2 sm:py-2.5'
+          : 'bg-[#edf7ef]/90 backdrop-blur-sm border-b border-[#d6eed9]/70 py-2.5 sm:py-3'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-2.5 sm:gap-4">
           {/* Logo & Official College Header Details */}
-          <a href="#" className="flex items-center gap-3 group max-w-2xl">
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white border border-[#cbe9d0] p-1 flex items-center justify-center transition-transform group-hover:scale-105 shadow-sm flex-shrink-0">
+          <a href="#" className="flex items-center gap-2.5 sm:gap-3 group max-w-2xl min-w-0">
+            <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl bg-white border border-[#cbe9d0] p-1 flex items-center justify-center transition-transform group-hover:scale-105 shadow-sm flex-shrink-0">
               <img
                 src="/college-logo.png"
                 alt="Mother Theresa Institute Logo"
@@ -47,15 +47,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRegister }) => {
               />
             </div>
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 leading-tight">
-                <span className="text-xs sm:text-sm lg:text-[15px] font-black tracking-tight text-emerald-950 uppercase">
+              <div className="flex flex-wrap items-center gap-x-1.5 sm:gap-x-2 gap-y-0.5 leading-tight">
+                <span className="text-[11px] sm:text-sm lg:text-[15px] font-black tracking-tight text-emerald-950 uppercase leading-tight">
                   Mother Theresa Institute of Engineering and Technology
                 </span>
-                <span className="text-[9px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-700 text-white tracking-wider uppercase flex-shrink-0">
+                <span className="text-[8px] sm:text-[10px] font-extrabold px-1.5 sm:px-2 py-0.5 rounded-full bg-emerald-700 text-white tracking-wider uppercase flex-shrink-0">
                   UGC-Autonomous
                 </span>
               </div>
-              <p className="text-[10px] sm:text-[11px] text-emerald-800 font-bold leading-snug mt-0.5">
+              <p className="text-[9.5px] sm:text-[11px] text-emerald-800 font-bold leading-snug mt-0.5">
                 Melumoi (Post), Palamaner-517408, Chittoor dist., A.P.
               </p>
               <p className="text-[9.5px] sm:text-[10px] text-emerald-900/85 font-semibold leading-snug hidden sm:block">

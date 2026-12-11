@@ -63,32 +63,32 @@ export default function HomePage() {
       <Hero onOpenRegister={handleOpenRegister} />
 
       {/* ================= ABOUT FEST ================= */}
-      <section id="about" className="py-16 md:py-20 relative bg-[#e2f3e5] border-y border-[#c8e6cb]">
+      <section id="about" className="py-12 sm:py-16 md:py-20 relative bg-[#e2f3e5] border-y border-[#c8e6cb]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl sm:text-4xl font-black text-emerald-950 mb-4">
+          <h2 className="text-2xl sm:text-4xl font-black text-emerald-950 mb-3 sm:mb-4">
             About AAROHAN-2K27
           </h2>
 
-          <p className="text-sm sm:text-base text-emerald-900/90 leading-relaxed max-w-3xl mx-auto mb-10 font-normal">
+          <p className="text-xs sm:text-base text-emerald-900/90 leading-relaxed max-w-3xl mx-auto mb-8 sm:mb-10 font-normal">
             <strong>Mother Theresa Institute of Engineering and Technology (UGC-Autonomous)</strong> is organizing the Technical and Cultural Fest <strong>AAROHAN-2K27</strong> on <strong>21st &amp; 22nd January, 2027</strong> at our campus in Melumoi (Post), Palamaner-517408, Chittoor District, Andhra Pradesh. This fest unites collegiate visionaries, coders, research scholars, creative artists, and gaming enthusiasts for two days of competition and brilliance.
           </p>
 
           {/* Clean Metric Cards - NO CASH PRIZE */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto mb-4">
-            <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
-              <div className="text-2xl font-black text-emerald-800 mb-1">Awards &amp; Certifications</div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-4xl mx-auto mb-2 sm:mb-4">
+            <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
+              <div className="text-xl sm:text-2xl font-black text-emerald-800 mb-1">Awards &amp; Certifications</div>
               <div className="text-xs font-bold text-emerald-950">Recognition &amp; Merit</div>
               <p className="text-[11px] text-emerald-800/80 mt-1">Official awards &amp; merit certificates for participants</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
-              <div className="text-2xl font-black text-emerald-800 mb-1">Entrance Fee</div>
+            <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
+              <div className="text-xl sm:text-2xl font-black text-emerald-800 mb-1">Entrance Fee</div>
               <div className="text-xs font-bold text-emerald-950">₹100/- &amp; ₹50/-</div>
               <p className="text-[11px] text-emerald-800/80 mt-1">₹100/person for Events • ₹50/person for AR/VR Hub</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
-              <div className="text-2xl font-black text-emerald-800 mb-1">Food Provided</div>
+            <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
+              <div className="text-xl sm:text-2xl font-black text-emerald-800 mb-1">Food Provided</div>
               <div className="text-xs font-bold text-emerald-950">Hospitality &amp; Refreshments</div>
               <p className="text-[11px] text-emerald-800/80 mt-1">(Food will be provided for all participants)</p>
             </div>
@@ -97,13 +97,13 @@ export default function HomePage() {
       </section>
 
       {/* ================= EVENTS SHOWCASE ================= */}
-      <section id="events" className="py-20 relative bg-[#edf7ef]">
+      <section id="events" className="py-14 sm:py-20 relative bg-[#edf7ef]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-widest text-emerald-700 mb-2 block">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-emerald-700 mb-2 block">
               {EVENTS.length} TECHNICAL &amp; NON-TECHNICAL EVENTS
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-emerald-950 mb-3">
+            <h2 className="text-2xl sm:text-4xl font-black text-emerald-950 mb-2.5 sm:mb-3">
               Explore Events
             </h2>
             <p className="text-xs sm:text-sm text-emerald-900/80">
@@ -112,9 +112,9 @@ export default function HomePage() {
           </div>
 
           {/* Filter Bar & Search */}
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8 pb-4 border-b border-[#c8e6cb]">
+          <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 sm:gap-4 mb-6 sm:mb-8 pb-4 border-b border-[#c8e6cb]">
             {/* Filter Tabs */}
-            <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full md:w-auto">
               {[
                 { id: 'all', label: `All Events (${EVENTS.length})` },
                 { id: 'technical', label: `Technical (${EVENTS.filter((e) => e.category === 'technical').length})` },
@@ -124,7 +124,7 @@ export default function HomePage() {
                 <button
                   key={tab.id}
                   onClick={() => setSelectedCategory(tab.id)}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                  className={`px-3 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-bold transition-all text-center whitespace-nowrap ${
                     selectedCategory === tab.id
                       ? 'bg-emerald-600 text-white shadow-sm'
                       : 'bg-white text-emerald-900 border border-[#cbe9d0] hover:bg-emerald-50'
@@ -178,23 +178,23 @@ export default function HomePage() {
       </section>
 
       {/* ================= SCHEDULE ================= */}
-      <section id="schedule" className="py-16 md:py-20 relative bg-[#e2f3e5] border-y border-[#c8e6cb]">
+      <section id="schedule" className="py-12 sm:py-16 md:py-20 relative bg-[#e2f3e5] border-y border-[#c8e6cb]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-xl mx-auto mb-10">
+          <div className="text-center max-w-xl mx-auto mb-8 sm:mb-10">
             <span className="text-xs font-bold uppercase tracking-widest text-emerald-700 mb-2 block">
               SCHEDULE &amp; TIMINGS
             </span>
-            <h2 className="text-3xl font-black text-emerald-950">
+            <h2 className="text-2xl sm:text-3xl font-black text-emerald-950">
               Event Timeline
             </h2>
             <p className="text-xs text-emerald-900/80 mt-1">
               Scheduled on 21st &amp; 22nd January, 2027.
             </p>
 
-            <div className="inline-flex p-1 rounded-xl bg-white border border-[#c2e2c6] mt-4 shadow-sm">
+            <div className="flex sm:inline-flex w-full sm:w-auto p-1 rounded-xl bg-white border border-[#c2e2c6] mt-4 shadow-sm">
               <button
                 onClick={() => setScheduleDay(1)}
-                className={`px-5 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                className={`flex-1 sm:flex-initial px-3 sm:px-5 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all whitespace-nowrap ${
                   scheduleDay === 1
                     ? 'bg-emerald-600 text-white'
                     : 'text-emerald-900 hover:bg-emerald-50'
@@ -204,7 +204,7 @@ export default function HomePage() {
               </button>
               <button
                 onClick={() => setScheduleDay(2)}
-                className={`px-5 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                className={`flex-1 sm:flex-initial px-3 sm:px-5 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all whitespace-nowrap ${
                   scheduleDay === 2
                     ? 'bg-emerald-600 text-white'
                     : 'text-emerald-900 hover:bg-emerald-50'

@@ -56,10 +56,10 @@ export const EventCard: React.FC<EventCardProps> = ({
   const isTechnical = event.category === 'technical';
 
   return (
-    <div className="group relative flex flex-col justify-between rounded-2xl bg-white p-6 border border-[#cbe9d0] hover:border-emerald-500 shadow-sm hover:shadow-md transition-all duration-200">
+    <div className="group relative flex flex-col justify-between rounded-2xl bg-white p-4 sm:p-6 border border-[#cbe9d0] hover:border-emerald-500 shadow-sm hover:shadow-md transition-all duration-200">
       <div>
         {/* Category & Subcategory Header */}
-        <div className="flex items-center justify-between gap-2 mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5 sm:mb-4">
           <span
             className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
               isTechnical
@@ -101,20 +101,20 @@ export const EventCard: React.FC<EventCardProps> = ({
         </p>
 
         {/* Info Grid */}
-        <div className="grid grid-cols-2 gap-2 text-xs mb-5 bg-[#f4fbf5] p-3 rounded-xl border border-[#d6eed9]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-4 sm:mb-5 bg-[#f4fbf5] p-3 rounded-xl border border-[#d6eed9]">
           <div className="flex items-center gap-1.5 text-emerald-900">
-            <Users className="w-3.5 h-3.5 text-emerald-700" />
-            <span className="truncate font-medium">{event.teamSize.description}</span>
+            <Users className="w-3.5 h-3.5 text-emerald-700 flex-shrink-0" />
+            <span className="font-medium leading-tight">{event.teamSize.description}</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <IndianRupee className="w-3.5 h-3.5 text-emerald-700" />
+            <IndianRupee className="w-3.5 h-3.5 text-emerald-700 flex-shrink-0" />
             <span className="font-extrabold text-emerald-800">
               ₹{event.fee} / Person
             </span>
           </div>
-          <div className="flex items-center gap-1.5 col-span-2 text-emerald-900/90">
-            <Calendar className="w-3.5 h-3.5 text-emerald-700" />
-            <span className="text-[11px] font-medium truncate">{event.date}</span>
+          <div className="flex items-center gap-1.5 sm:col-span-2 text-emerald-900/90">
+            <Calendar className="w-3.5 h-3.5 text-emerald-700 flex-shrink-0" />
+            <span className="text-[11px] font-medium leading-tight">{event.date}</span>
           </div>
         </div>
       </div>
@@ -123,18 +123,18 @@ export const EventCard: React.FC<EventCardProps> = ({
       <div className="flex items-center gap-2 pt-2 border-t border-[#e2f3e5]">
         <button
           onClick={() => onViewDetails(event)}
-          className="flex-1 py-2 px-3 rounded-xl text-xs font-bold text-emerald-900 bg-[#edf7ef] hover:bg-emerald-100 border border-[#cbe9d0] transition-colors flex items-center justify-center gap-1.5"
+          className="flex-1 py-2.5 sm:py-2 px-2.5 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold text-emerald-900 bg-[#edf7ef] hover:bg-emerald-100 border border-[#cbe9d0] transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap"
         >
-          <Info className="w-3.5 h-3.5 text-emerald-700" />
+          <Info className="w-3.5 h-3.5 text-emerald-700 flex-shrink-0" />
           Details &amp; Rules
         </button>
 
         <button
           onClick={() => onRegister(event.id)}
-          className="flex-1 py-2 px-3 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors shadow-sm flex items-center justify-center gap-1"
+          className="flex-1 py-2.5 sm:py-2 px-2.5 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors shadow-sm flex items-center justify-center gap-1 whitespace-nowrap"
         >
           <span>Register</span>
-          <ChevronRight className="w-3.5 h-3.5" />
+          <ChevronRight className="w-3.5 h-3.5 flex-shrink-0" />
         </button>
       </div>
     </div>

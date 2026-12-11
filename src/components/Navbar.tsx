@@ -59,7 +59,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRegister }) => {
                 Melumoi (Post), Palamaner-517408, Chittoor dist., A.P.
               </p>
               <p className="text-[9.5px] sm:text-[10px] text-emerald-900/85 font-semibold leading-snug hidden sm:block">
-                Approved by AICTE &amp; Affiliated to JNTUA, Anantapuramu • Accredited by NBA (ECE &amp; CSE) &amp; NAAC with A+ Grade • An ISO 9001:2015 Certified Institute
+                Approved by AICTE &amp; Affiliated to JNTUA, Anantapuramu • Accredited by NBA (ECE &amp; CSE) &amp; NAAC with A+ Grade
+                <span className="block whitespace-nowrap">An ISO 9001:2015 Certified Institute</span>
               </p>
             </div>
           </a>
@@ -104,7 +105,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRegister }) => {
         {mobileMenuOpen && (
           <div className="lg:hidden mt-3 pb-4 pt-2 border-t border-[#c8e6cb] bg-white rounded-2xl px-4 shadow-xl">
             <p className="text-[10px] text-emerald-900 font-semibold pb-2 mb-1 border-b border-emerald-100 sm:hidden">
-              Approved by AICTE &amp; Affiliated to JNTUA, Anantapuramu • Accredited by NBA (ECE &amp; CSE) &amp; NAAC with A+ Grade • An ISO 9001:2015 Certified Institute
+              Approved by AICTE &amp; Affiliated to JNTUA, Anantapuramu • Accredited by NBA (ECE &amp; CSE) &amp; NAAC with A+ Grade
+              <span className="block whitespace-nowrap">An ISO 9001:2015 Certified Institute</span>
             </p>
             <div className="flex flex-col gap-2 py-2">
               {navLinks.map((link) => (

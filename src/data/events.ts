@@ -22,7 +22,6 @@ export const FEST_DETAILS = {
   expectedFootfall: '1,500+',
   facultyCoordinator: {
     name: 'Dr. D. R. Srinivas',
-    designation: 'Prof & HOD of ECE and IQAC Coordinator',
     phone: '+91 94945 55001',
     role: 'Faculty Coordinator',
   },

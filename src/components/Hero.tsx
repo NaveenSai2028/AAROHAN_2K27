@@ -183,7 +183,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister }) => {
             <div className="text-[11px] text-emerald-900/80 font-semibold mt-0.5">Tech, Non-Tech &amp; AR/VR Gaming</div>
           </div>
           <div className="p-3.5 bg-white rounded-2xl border border-[#cce8d0] shadow-sm">
-            <div className="text-xl sm:text-2xl font-black text-emerald-800">Trophies &amp; Shields</div>
+            <div className="text-xl sm:text-2xl font-black text-emerald-800">Awards &amp; Certifications</div>
             <div className="text-[11px] text-emerald-900/80 font-semibold mt-0.5">Merit Certificates for Winners</div>
           </div>
           <div className="p-3.5 bg-white rounded-2xl border border-[#cce8d0] shadow-sm">

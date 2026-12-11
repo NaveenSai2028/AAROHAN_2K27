@@ -107,9 +107,6 @@ export const Footer: React.FC = () => {
               <p className="text-sm font-black text-emerald-950 leading-snug">
                 Dr. D. R. Srinivas
               </p>
-              <p className="text-xs font-bold text-emerald-900 leading-snug">
-                Prof &amp; HOD of ECE and IQAC Coordinator
-              </p>
               <a
                 href="tel:+919494555001"
                 className="inline-flex items-center gap-1.5 text-emerald-800 hover:text-emerald-950 font-black text-xs pt-0.5"

@@ -76,9 +76,9 @@ export default function HomePage() {
           {/* Clean Metric Cards - NO CASH PRIZE */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto mb-4">
             <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
-              <div className="text-2xl font-black text-emerald-800 mb-1">Trophies &amp; Shields</div>
-              <div className="text-xs font-bold text-emerald-950">Awards &amp; Recognition</div>
-              <p className="text-[11px] text-emerald-800/80 mt-1">Champion trophies, shields &amp; merit certificates</p>
+              <div className="text-2xl font-black text-emerald-800 mb-1">Awards &amp; Certifications</div>
+              <div className="text-xs font-bold text-emerald-950">Recognition &amp; Merit</div>
+              <p className="text-[11px] text-emerald-800/80 mt-1">Official awards &amp; merit certificates for participants</p>
             </div>
 
             <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
@@ -303,7 +303,7 @@ export default function HomePage() {
                       05:00 PM - 07:00 PM
                     </span>
                     <h4 className="font-bold text-emerald-950 text-sm mt-1">Valedictory Ceremony &amp; Prize Distribution</h4>
-                    <p className="text-xs text-emerald-900/70">APJ Block Auditorium • Trophies, Shields &amp; Merit Certificates</p>
+                    <p className="text-xs text-emerald-900/70">APJ Block Auditorium • Awards &amp; Certifications</p>
                   </div>
                   <span className="text-xs font-bold text-emerald-800">Prize Ceremony</span>
                 </div>
@@ -362,7 +362,7 @@ export default function HomePage() {
                 Certificates &amp; Awards
               </h3>
               <p className="text-xs text-emerald-900/80 leading-relaxed">
-                Trophies, shields, and Merit Certificates will be awarded to 1st and 2nd rankers. All participants will receive authenticated Participation Certificates.
+                Awards and Merit Certificates will be awarded to 1st and 2nd rankers. All participants will receive authenticated Participation Certificates.
               </p>
             </div>
           </div>

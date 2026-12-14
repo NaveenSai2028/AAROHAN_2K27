@@ -85,3 +85,15 @@ export interface AdminStats {
     revenue: number;
   }[];
 }
+
+export interface ChatMessage {
+  id: string;
+  channelId: string; // 'announcements' or event.id
+  senderName: string;
+  senderRole: 'ADMIN' | 'SPOC';
+  content: string;
+  imageData?: string; // Base64 image data URL
+  attachmentName?: string;
+  isPinned?: boolean;
+  createdAt: string;
+}

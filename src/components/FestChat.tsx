@@ -1,0 +1,846 @@
+'use client';
+
+import React, { useState, useEffect, useRef } from 'react';
+import {
+  MessageSquare,
+  Search,
+  Megaphone,
+  ShieldCheck,
+  Info,
+  Paperclip,
+  Send,
+  Pin,
+  Trash2,
+  ArrowLeft,
+  X,
+  Lock,
+  Phone,
+  Calendar,
+  MapPin,
+  Users,
+  IndianRupee,
+  Code,
+  FileText,
+  PenTool,
+  HelpCircle,
+  Lightbulb,
+  Sparkles,
+  Camera,
+  Compass,
+  Smile,
+  Eye,
+  Film,
+  Flame,
+  Crosshair,
+  Gamepad2,
+} from 'lucide-react';
+import { EVENTS, FEST_DETAILS } from '@/data/events';
+import { ChatMessage, EventItem } from '@/lib/types';
+
+interface FestChatProps {
+  /** When embedded inside /admin Console, pass true to enable composer immediately */
+  forceAdminMode?: boolean;
+  /** Optional height class override (e.g. full viewport on /chat, fixed height when embedded) */
+  heightClass?: string;
+}
+
+const EVENT_ICON_MAP: Record<string, React.ElementType> = {
+  Code,
+  HelpCircle,
+  FileText,
+  PenTool,
+  Lightbulb,
+  Sparkles,
+  Camera,
+  Compass,
+  Smile,
+  Eye,
+  Film,
+  Flame,
+  Crosshair,
+  Gamepad2,
+};
+
+export const FestChat: React.FC<FestChatProps> = ({
+  forceAdminMode = false,
+  heightClass = 'h-[660px]',
+}) => {
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [activeChannelId, setActiveChannelId] = useState<string>('announcements');
+  const [activeTab, setActiveTab] = useState<'all' | 'announcements' | 'groups'>('all');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+
+  // Mobile master/detail switch (false = show list on mobile, true = show chat pane on mobile)
+  const [mobileShowChat, setMobileShowChat] = useState<boolean>(false);
+
+  // Info drawer & Image Lightbox
+  const [showInfoPanel, setShowInfoPanel] = useState<boolean>(false);
+  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+
+  // Admin auth state
+  const [isAdmin, setIsAdmin] = useState<boolean>(forceAdminMode);
+  const [showAdminPrompt, setShowAdminPrompt] = useState<boolean>(false);
+  const [adminPassInput, setAdminPassInput] = useState<string>('');
+  const [adminAuthError, setAdminAuthError] = useState<string | null>(null);
+
+  // Composer state
+  const [draftText, setDraftText] = useState<string>('');
+  const [draftImage, setDraftImage] = useState<string | null>(null);
+  const [draftAttachmentName, setDraftAttachmentName] = useState<string>('');
+  const [draftPinned, setDraftPinned] = useState<boolean>(false);
+  const [sending, setSending] = useState<boolean>(false);
+  const [postError, setPostError] = useState<string | null>(null);
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (forceAdminMode) {
+      setIsAdmin(true);
+    } else if (typeof window !== 'undefined') {
+      const saved = sessionStorage.getItem('aarohan_admin_logged');
+      if (saved === 'true') {
+        setIsAdmin(true);
+      }
+    }
+  }, [forceAdminMode]);
+
+  const fetchMessages = async () => {
+    try {
+      const res = await fetch('/api/chat', { cache: 'no-store' });
+      const data = await res.json();
+      if (data.success && Array.isArray(data.messages)) {
+        setMessages(data.messages);
+      }
+    } catch (err) {
+      console.error('Failed to fetch chat messages:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchMessages();
+  }, []);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [activeChannelId, messages.length]);
+
+  const activeEvent: EventItem | undefined =
+    activeChannelId === 'announcements'
+      ? undefined
+      : EVENTS.find((e) => e.id === activeChannelId);
+
+  const channelMessages = messages.filter((m) => m.channelId === activeChannelId);
+
+  // Filter Event Groups for sidebar
+  const filteredGroups = EVENTS.filter(
+    (ev) =>
+      ev.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (ev.subCategory || '').toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const showAnnouncementRow =
+    (activeTab === 'all' || activeTab === 'announcements') &&
+    ('official announcements aarohan 2k27 updates'.includes(searchQuery.toLowerCase()) ||
+      searchQuery.trim() === '');
+
+  const showGroupsSection = activeTab === 'all' || activeTab === 'groups';
+
+  const getLatestMessage = (channelId: string) => {
+    const list = messages.filter((m) => m.channelId === channelId);
+    return list.length > 0 ? list[list.length - 1] : null;
+  };
+
+  const handleSelectChannel = (channelId: string) => {
+    setActiveChannelId(channelId);
+    setMobileShowChat(true);
+    setShowInfoPanel(false);
+    setPostError(null);
+  };
+
+  const handleAdminUnlock = (e: React.FormEvent) => {
+    e.preventDefault();
+    setAdminAuthError(null);
+    const valid = ['aarohan2027', 'aarohan@2027', '2027', 'aarohan2026', 'aarohan@2026', '2026'];
+    if (valid.includes(adminPassInput.trim())) {
+      setIsAdmin(true);
+      sessionStorage.setItem('aarohan_admin_logged', 'true');
+      sessionStorage.setItem('aarohan_admin_token', adminPassInput.trim());
+      setShowAdminPrompt(false);
+      setAdminPassInput('');
+    } else {
+      setAdminAuthError('Incorrect Admin Password.');
+    }
+  };
+
+  const getAdminHeaderToken = () => {
+    if (typeof window !== 'undefined') {
+      const stored = sessionStorage.getItem('aarohan_admin_token');
+      if (stored) return stored;
+    }
+    return 'aarohan-admin-session';
+  };
+
+  const handleImagePick = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 4 * 1024 * 1024) {
+      setPostError('Attachment image must be under 4MB.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setDraftImage(reader.result as string);
+      setDraftAttachmentName(file.name);
+      setPostError(null);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleSendMessage = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (!isAdmin) return;
+    if (!draftText.trim() && !draftImage) return;
+
+    setSending(true);
+    setPostError(null);
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-auth': getAdminHeaderToken(),
+        },
+        body: JSON.stringify({
+          channelId: activeChannelId,
+          content: draftText,
+          imageData: draftImage,
+          attachmentName: draftAttachmentName || undefined,
+          isPinned: draftPinned,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Failed to publish update');
+      }
+
+      setMessages((prev) => [...prev, data.message]);
+      setDraftText('');
+      setDraftImage(null);
+      setDraftAttachmentName('');
+      setDraftPinned(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    } catch (err: any) {
+      setPostError(err.message || 'Could not post message.');
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const handleDeleteMessage = async (id: string) => {
+    if (!isAdmin) return;
+    if (!window.confirm('Delete this post from the channel?')) return;
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-auth': getAdminHeaderToken(),
+        },
+        body: JSON.stringify({ id }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setMessages((prev) => prev.filter((m) => m.id !== id));
+      }
+    } catch (err) {
+      console.error('Delete message failed:', err);
+    }
+  };
+
+  const formatTime = (iso: string) => {
+    try {
+      return new Date(iso).toLocaleString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    } catch {
+      return '';
+    }
+  };
+
+  return (
+    <div
+      className={`w-full ${heightClass} rounded-2xl sm:rounded-3xl bg-white border border-[#cbe9d0] shadow-xl overflow-hidden flex flex-col md:flex-row relative`}
+    >
+      {/* ================= LEFT SIDEBAR (GROUPS & ANNOUNCEMENTS ONLY) ================= */}
+      <aside
+        className={`w-full md:w-80 lg:w-96 border-r border-[#cbe9d0] bg-white flex flex-col h-full flex-shrink-0 ${
+          mobileShowChat ? 'hidden md:flex' : 'flex'
+        }`}
+      >
+        {/* Top Sidebar Header */}
+        <div className="p-3.5 sm:p-4 border-b border-[#e2f3e5] flex items-center justify-between gap-2 bg-[#f4fbf5]">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-xl bg-emerald-100 border border-[#cbe9d0] flex items-center justify-center flex-shrink-0">
+              <MessageSquare className="w-4 h-4 text-emerald-700" />
+            </div>
+            <div className="min-w-0">
+              <h2 className="text-sm sm:text-base font-black text-emerald-950 truncate">
+                AAROHAN-2K27 Chat
+              </h2>
+            </div>
+          </div>
+
+          <span className="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-bold whitespace-nowrap shadow-sm">
+            {EVENTS.length + 1} Channels
+          </span>
+        </div>
+
+        {/* Search + Scope Bar */}
+        <div className="p-3 space-y-2.5 border-b border-[#e2f3e5]">
+          <div className="relative">
+            <Search className="w-4 h-4 text-emerald-600 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              placeholder="Search event groups, announcements..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl pl-9 pr-3 py-2 text-xs text-emerald-950 placeholder-emerald-800/50 focus:outline-none focus:border-emerald-500"
+            />
+          </div>
+
+          <div className="px-3 py-1.5 rounded-xl bg-[#edf7ef] border border-[#cbe9d0] flex items-center justify-between gap-2 text-[11px]">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0" />
+              <span className="text-emerald-900 font-semibold truncate">
+                Scope: <strong className="text-emerald-800">AAROHAN-2K27 Official Hub</strong>
+              </span>
+            </div>
+            <span className="px-2 py-0.5 rounded-full bg-white text-emerald-800 border border-[#cbe9d0] text-[10px] font-bold flex-shrink-0">
+              {EVENTS.length} Groups
+            </span>
+          </div>
+
+          {/* 3 Filter Tabs ONLY: All | Announce | Groups (NO Direct / Individuals) */}
+          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#f4fbf5] border border-[#cbe9d0]">
+            {[
+              { id: 'all', label: 'All' },
+              { id: 'announcements', label: 'Announce' },
+              { id: 'groups', label: 'Groups' },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id as 'all' | 'announcements' | 'groups')}
+                className={`py-1.5 px-2 rounded-lg text-xs font-bold transition-all ${
+                  activeTab === tab.id
+                    ? 'bg-white text-emerald-950 shadow-sm border border-[#cbe9d0]'
+                    : 'text-emerald-800/80 hover:text-emerald-950'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Scrollable Channel List */}
+        <div className="flex-1 overflow-y-auto p-2.5 space-y-3">
+          {/* Official Announcements Section */}
+          {showAnnouncementRow && (
+            <div className="space-y-1.5">
+              <div className="px-2 flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">
+                <span className="flex items-center gap-1">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  Official Announcements (1)
+                </span>
+                <span className="text-emerald-600">Pinned</span>
+              </div>
+
+              <button
+                onClick={() => handleSelectChannel('announcements')}
+                className={`w-full text-left p-2.5 rounded-xl border transition-all flex items-center gap-3 ${
+                  activeChannelId === 'announcements'
+                    ? 'bg-[#e2f3e5] border-emerald-500 shadow-sm'
+                    : 'bg-white border-transparent hover:bg-[#f4fbf5] hover:border-[#cbe9d0]'
+                }`}
+              >
+                <div className="w-10 h-10 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center flex-shrink-0">
+                  <Megaphone className="w-5 h-5 text-emerald-700" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="text-xs font-black text-emerald-950 truncate">
+                      AAROHAN-2K27 Announcements
+                    </span>
+                    <span className="px-1.5 py-0.5 rounded bg-emerald-200/80 text-emerald-900 text-[9px] font-black uppercase flex-shrink-0">
+                      OFFICIAL
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-emerald-800/80 truncate mt-0.5">
+                    {getLatestMessage('announcements')?.content || 'Fest schedules & official notices'}
+                  </p>
+                </div>
+              </button>
+            </div>
+          )}
+
+          {/* Event Groups Section */}
+          {showGroupsSection && (
+            <div className="space-y-1.5">
+              <div className="px-2 flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">
+                <span>Event Groups ({filteredGroups.length})</span>
+                <span className="text-emerald-700 font-semibold">Admin Updates</span>
+              </div>
+
+              <div className="space-y-1">
+                {filteredGroups.map((ev) => {
+                  const IconComp = EVENT_ICON_MAP[ev.iconName] || Sparkles;
+                  const latest = getLatestMessage(ev.id);
+                  const msgCount = messages.filter((m) => m.channelId === ev.id).length;
+                  const isActive = activeChannelId === ev.id;
+
+                  return (
+                    <button
+                      key={ev.id}
+                      onClick={() => handleSelectChannel(ev.id)}
+                      className={`w-full text-left p-2.5 rounded-xl border transition-all flex items-center gap-2.5 ${
+                        isActive
+                          ? 'bg-[#e2f3e5] border-emerald-500 shadow-sm'
+                          : 'bg-white border-transparent hover:bg-[#f4fbf5] hover:border-[#cbe9d0]'
+                      }`}
+                    >
+                      <div
+                        className={`w-9 h-9 rounded-xl bg-gradient-to-br ${ev.gradient} text-white flex items-center justify-center flex-shrink-0 shadow-sm`}
+                      >
+                        <IconComp className="w-4 h-4" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between gap-1.5">
+                          <span className="text-xs font-bold text-emerald-950 truncate">
+                            {ev.name}
+                          </span>
+                          <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-bold uppercase flex-shrink-0">
+                            {ev.id === 'arvr-gaming-hub'
+                              ? '₹50'
+                              : ev.category === 'technical'
+                              ? 'TECH'
+                              : 'NON-TECH'}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between gap-1 mt-0.5">
+                          <p className="text-[11px] text-emerald-800/75 truncate">
+                            {latest
+                              ? latest.imageData && !latest.content
+                                ? `📎 ${latest.attachmentName || 'Image Attachment'}`
+                                : latest.content
+                              : ev.venue}
+                          </p>
+                          {msgCount > 0 && (
+                            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-600 text-white flex-shrink-0">
+                              {msgCount}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+      </aside>
+
+      {/* ================= RIGHT CHAT WORKSPACE ================= */}
+      <section
+        className={`flex-1 flex flex-col h-full min-w-0 bg-[#f4fbf5] ${
+          mobileShowChat ? 'flex' : 'hidden md:flex'
+        }`}
+      >
+        {/* Chat Header */}
+        <div className="p-3 sm:p-4 bg-white border-b border-[#cbe9d0] flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            {/* Mobile Back Button */}
+            <button
+              onClick={() => setMobileShowChat(false)}
+              className="md:hidden p-1.5 rounded-lg bg-[#edf7ef] text-emerald-900 border border-[#cbe9d0] flex-shrink-0"
+              aria-label="Back to groups"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </button>
+
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-100 border border-emerald-300 flex items-center justify-center flex-shrink-0">
+              {activeChannelId === 'announcements' ? (
+                <Megaphone className="w-5 h-5 text-emerald-700" />
+              ) : (
+                (() => {
+                  const ActiveIcon = activeEvent
+                    ? EVENT_ICON_MAP[activeEvent.iconName] || Sparkles
+                    : Sparkles;
+                  return <ActiveIcon className="w-5 h-5 text-emerald-700" />;
+                })()
+              )}
+            </div>
+
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <h3 className="text-sm sm:text-base font-black text-emerald-950 truncate">
+                  {activeEvent ? activeEvent.name : 'AAROHAN-2K27 Official Announcements'}
+                </h3>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-[9px] sm:text-[10px] font-black uppercase tracking-wider flex-shrink-0">
+                  {activeEvent ? 'EVENT GROUP' : 'OFFICIAL GROUP'}
+                </span>
+              </div>
+              <p className="text-[11px] text-emerald-800 font-medium truncate">
+                {activeEvent
+                  ? `${activeEvent.date} • ${activeEvent.time} • ${activeEvent.venue}`
+                  : `• ${FEST_DETAILS.dates} • ${FEST_DETAILS.college}`}
+              </p>
+            </div>
+          </div>
+
+          <button
+            onClick={() => setShowInfoPanel(!showInfoPanel)}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors flex-shrink-0 ${
+              showInfoPanel
+                ? 'bg-emerald-600 text-white border-emerald-600'
+                : 'bg-white text-emerald-800 border-[#cbe9d0] hover:bg-[#edf7ef]'
+            }`}
+          >
+            <Info className="w-3.5 h-3.5" />
+            <span>Info</span>
+          </button>
+        </div>
+
+        {/* Optional Group Info Drawer */}
+        {showInfoPanel && (
+          <div className="p-3.5 sm:p-4 bg-[#edf7ef] border-b border-[#cbe9d0] text-xs space-y-2 animate-in fade-in duration-150">
+            <div className="flex items-center justify-between">
+              <span className="font-black text-emerald-950 uppercase tracking-wider text-[11px]">
+                {activeEvent ? `${activeEvent.name} — Quick Group Info` : 'AAROHAN-2K27 Official Desk'}
+              </span>
+              <button
+                onClick={() => setShowInfoPanel(false)}
+                className="text-emerald-800 hover:text-emerald-950"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            {activeEvent ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-[11px]">
+                <div className="p-2 rounded-xl bg-white border border-[#cbe9d0] flex items-center gap-2">
+                  <Calendar className="w-3.5 h-3.5 text-emerald-700 flex-shrink-0" />
+                  <span className="font-semibold text-emerald-950">{activeEvent.date}</span>
+                </div>
+                <div className="p-2 rounded-xl bg-white border border-[#cbe9d0] flex items-center gap-2">
+                  <MapPin className="w-3.5 h-3.5 text-emerald-700 flex-shrink-0" />
+                  <span className="font-semibold text-emerald-950 truncate">{activeEvent.venue}</span>
+                </div>
+                <div className="p-2 rounded-xl bg-white border border-[#cbe9d0] flex items-center gap-2">
+                  <Users className="w-3.5 h-3.5 text-emerald-700 flex-shrink-0" />
+                  <span className="font-semibold text-emerald-950">{activeEvent.teamSize.description}</span>
+                </div>
+                <div className="p-2 rounded-xl bg-white border border-[#cbe9d0] flex items-center gap-2">
+                  <IndianRupee className="w-3.5 h-3.5 text-emerald-700 flex-shrink-0" />
+                  <span className="font-bold text-emerald-800">₹{activeEvent.fee} / Person</span>
+                </div>
+                <div className="sm:col-span-2 lg:col-span-4 p-2 rounded-xl bg-white border border-[#cbe9d0] flex flex-wrap items-center gap-3">
+                  <span className="font-bold text-emerald-800 uppercase text-[10px]">SPOC Contacts:</span>
+                  {activeEvent.coordinators.map((c, idx) => (
+                    <a
+                      key={idx}
+                      href={`tel:${c.phone}`}
+                      className="inline-flex items-center gap-1 font-bold text-emerald-950 hover:text-emerald-700"
+                    >
+                      <Phone className="w-3 h-3 text-emerald-600" />
+                      {c.name}: {c.phone}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <p className="text-[11px] text-emerald-900">
+                Faculty Coordinator: <strong>{FEST_DETAILS.facultyCoordinator.name}</strong> ({FEST_DETAILS.facultyCoordinator.phone}) • Email: {FEST_DETAILS.email}
+              </p>
+            )}
+          </div>
+        )}
+
+        {/* Messages Feed Area (Deep emerald wallpaper behind crisp white bubbles, matching reference contrast) */}
+        <div className="flex-1 overflow-y-auto p-3.5 sm:p-5 space-y-4 bg-[#0d2417] relative">
+          <div
+            className="pointer-events-none absolute inset-0 opacity-15"
+            style={{
+              backgroundImage:
+                'radial-gradient(circle at 20% 25%, #34d399 0%, transparent 45%), radial-gradient(circle at 80% 75%, #10b981 0%, transparent 45%)',
+            }}
+          />
+
+          <div className="relative z-10 space-y-4 max-w-3xl">
+            {loading ? (
+              <div className="text-center py-10 text-emerald-200 text-xs font-semibold">
+                Loading group messages...
+              </div>
+            ) : channelMessages.length === 0 ? (
+              <div className="text-center py-10 text-emerald-100/80 text-xs bg-white/10 rounded-2xl p-6 border border-white/10">
+                No announcements posted in this group yet. Admin updates will appear here.
+              </div>
+            ) : (
+              channelMessages.map((msg) => (
+                <div key={msg.id} className="flex items-start gap-2.5 sm:gap-3 group">
+                  {/* Admin Avatar */}
+                  <div className="w-8 h-8 rounded-full bg-white border-2 border-emerald-400 p-0.5 flex items-center justify-center flex-shrink-0 shadow-sm mt-1">
+                    <img
+                      src="/college-logo.png"
+                      alt="Admin"
+                      className="w-full h-full object-contain rounded-full"
+                    />
+                  </div>
+
+                  {/* Crisp White Message Bubble */}
+                  <div className="bg-white rounded-2xl rounded-tl-sm p-3.5 sm:p-4 shadow-lg border border-[#cbe9d0] max-w-xl w-full relative">
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-xs font-black text-emerald-800">
+                          {msg.senderName}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-black uppercase tracking-wider border border-emerald-200">
+                          {msg.senderRole}
+                        </span>
+                        {msg.isPinned && (
+                          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[9px] font-bold">
+                            <Pin className="w-2.5 h-2.5" />
+                            Pinned
+                          </span>
+                        )}
+                      </div>
+
+                      {isAdmin && (
+                        <button
+                          onClick={() => handleDeleteMessage(msg.id)}
+                          className="p-1 rounded-lg text-red-500 hover:bg-red-50 transition-colors"
+                          title="Delete post"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Optional Uploaded Schedule / Notice Image */}
+                    {msg.imageData && (
+                      <div
+                        onClick={() => setLightboxImage(msg.imageData!)}
+                        className="mb-2.5 rounded-xl overflow-hidden border border-[#cbe9d0] bg-[#f4fbf5] cursor-pointer hover:opacity-95 transition-opacity"
+                      >
+                        <img
+                          src={msg.imageData}
+                          alt={msg.attachmentName || 'Uploaded notice'}
+                          className="w-full max-h-96 object-contain bg-white"
+                        />
+                        {msg.attachmentName && (
+                          <div className="px-2.5 py-1 bg-[#edf7ef] border-t border-[#cbe9d0] text-[10px] text-emerald-800 font-semibold truncate">
+                            📎 {msg.attachmentName} (Click to zoom)
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Message Text */}
+                    {msg.content && (
+                      <p className="text-xs sm:text-[13px] text-emerald-950 whitespace-pre-line leading-relaxed font-medium">
+                        {msg.content}
+                      </p>
+                    )}
+
+                    <div className="mt-2 text-right text-[10px] text-emerald-700/70 font-semibold">
+                      {formatTime(msg.createdAt)}
+                    </div>
+                  </div>
+                </div>
+              ))
+            )}
+            <div ref={messagesEndRef} />
+          </div>
+        </div>
+
+        {/* Bottom Composer (Admin) OR Official Read-Only Bar (Visitors) */}
+        <div className="p-3 sm:p-3.5 bg-white border-t border-[#cbe9d0]">
+          {postError && (
+            <div className="mb-2 px-3 py-1.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
+              {postError}
+            </div>
+          )}
+
+          {isAdmin ? (
+            <form onSubmit={handleSendMessage} className="space-y-2">
+              {draftImage && (
+                <div className="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#edf7ef] border border-[#cbe9d0]">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <img
+                      src={draftImage}
+                      alt="Preview"
+                      className="w-10 h-10 rounded-lg object-cover border border-emerald-400"
+                    />
+                    <span className="text-xs font-bold text-emerald-900 truncate">
+                      {draftAttachmentName || 'Attached image ready'}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDraftImage(null);
+                      setDraftAttachmentName('');
+                    }}
+                    className="p-1 text-red-600 hover:bg-red-50 rounded-lg"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+
+              <div className="flex items-end gap-2">
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImagePick}
+                  className="hidden"
+                />
+
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="p-2.5 rounded-xl bg-[#f4fbf5] hover:bg-emerald-100 text-emerald-700 border border-[#cbe9d0] transition-colors flex-shrink-0"
+                  title="Upload schedule / detail image"
+                >
+                  <Paperclip className="w-4 h-4" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setDraftPinned(!draftPinned)}
+                  className={`p-2.5 rounded-xl border transition-colors flex-shrink-0 ${
+                    draftPinned
+                      ? 'bg-amber-100 text-amber-800 border-amber-300'
+                      : 'bg-[#f4fbf5] text-emerald-700 border-[#cbe9d0] hover:bg-emerald-50'
+                  }`}
+                  title="Pin announcement"
+                >
+                  <Pin className="w-4 h-4" />
+                </button>
+
+                <textarea
+                  rows={1}
+                  placeholder={`Post update in ${activeEvent ? activeEvent.name : 'Official Announcements'}... (Enter to send)`}
+                  value={draftText}
+                  onChange={(e) => setDraftText(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                      e.preventDefault();
+                      handleSendMessage();
+                    }
+                  }}
+                  className="flex-1 bg-[#f4fbf5] border border-[#cbe9d0] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm text-emerald-950 placeholder-emerald-800/50 focus:outline-none focus:border-emerald-500 resize-none"
+                />
+
+                <button
+                  type="submit"
+                  disabled={sending || (!draftText.trim() && !draftImage)}
+                  className="p-2.5 sm:px-4 sm:py-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-700 hover:to-green-700 text-white font-bold shadow-sm disabled:opacity-50 transition-all flex items-center gap-1.5 flex-shrink-0"
+                >
+                  <Send className="w-4 h-4" />
+                  <span className="hidden sm:inline text-xs">{sending ? 'Sending...' : 'Send'}</span>
+                </button>
+              </div>
+            </form>
+          ) : (
+            <div className="space-y-2">
+              {showAdminPrompt ? (
+                <form
+                  onSubmit={handleAdminUnlock}
+                  className="flex flex-wrap items-center gap-2 bg-[#f4fbf5] p-2.5 rounded-xl border border-[#cbe9d0]"
+                >
+                  <input
+                    type="password"
+                    placeholder="Enter Admin Password to post..."
+                    value={adminPassInput}
+                    onChange={(e) => setAdminPassInput(e.target.value)}
+                    className="flex-1 min-w-[180px] bg-white border border-[#cbe9d0] rounded-lg px-3 py-1.5 text-xs text-emerald-950 focus:outline-none focus:border-emerald-500"
+                  />
+                  <button
+                    type="submit"
+                    className="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700"
+                  >
+                    Unlock Admin Post
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowAdminPrompt(false);
+                      setAdminAuthError(null);
+                    }}
+                    className="px-2 py-1.5 text-xs font-bold text-emerald-800"
+                  >
+                    Cancel
+                  </button>
+                  {adminAuthError && (
+                    <span className="w-full text-[11px] text-red-600 font-semibold">
+                      {adminAuthError}
+                    </span>
+                  )}
+                </form>
+              ) : (
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                  <div className="flex items-center gap-2 text-emerald-800">
+                    <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                    <span className="font-semibold">
+                      Official AAROHAN-2K27 Channel • Only Admin posts announcements &amp; event group details.
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowAdminPrompt(true)}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#edf7ef] hover:bg-emerald-100 text-emerald-800 border border-[#cbe9d0] text-[11px] font-bold self-start sm:self-auto flex-shrink-0"
+                  >
+                    <Lock className="w-3 h-3" />
+                    <span>Admin Post</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Lightbox for Enlarging Uploaded Chat Images */}
+      {lightboxImage && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+          onClick={() => setLightboxImage(null)}
+        >
+          <div className="relative max-w-3xl max-h-[90vh] bg-white rounded-2xl p-2 shadow-2xl">
+            <button
+              onClick={() => setLightboxImage(null)}
+              className="absolute -top-3 -right-3 p-1.5 rounded-full bg-red-600 text-white shadow-lg"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <img
+              src={lightboxImage}
+              alt="Enlarged attachment"
+              className="max-w-full max-h-[85vh] object-contain rounded-xl"
+            />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

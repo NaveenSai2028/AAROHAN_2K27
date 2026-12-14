@@ -22,6 +22,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRegister }) => {
   const navLinks = [
     { label: 'About', href: '#about' },
     { label: 'Events', href: '#events' },
+    { label: 'Chat', href: '#chat' },
     { label: 'Schedule', href: '#schedule' },
     { label: 'Guidelines', href: '#guidelines' },
     { label: 'Contact', href: '#contact' },

@@ -17,12 +17,15 @@ import {
   X,
   ExternalLink,
   ImageIcon,
+  MessageSquare,
 } from 'lucide-react';
 import { Registration, AdminStats } from '@/lib/types';
 import { EVENTS } from '@/data/events';
+import { FestChat } from '@/components/FestChat';
 
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [adminTab, setAdminTab] = useState<'registrations' | 'chat'>('registrations');
   const [adminUser, setAdminUser] = useState<string>('');
   const [adminPassword, setAdminPassword] = useState<string>('');
   const [authError, setAuthError] = useState<string | null>(null);
@@ -76,6 +79,7 @@ export default function AdminPage() {
     ) {
       setIsAuthenticated(true);
       sessionStorage.setItem('aarohan_admin_logged', 'true');
+      sessionStorage.setItem('aarohan_admin_token', adminPassword);
       fetchAdminData();
     } else {
       setAuthError('Invalid credentials. Please enter username and password.');
@@ -85,6 +89,7 @@ export default function AdminPage() {
   const handleLogout = () => {
     setIsAuthenticated(false);
     sessionStorage.removeItem('aarohan_admin_logged');
+    sessionStorage.removeItem('aarohan_admin_token');
   };
 
   const fetchAdminData = async () => {
@@ -321,6 +326,58 @@ export default function AdminPage() {
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+        {/* ADMIN CONSOLE SECTION SWITCHER */}
+        <div className="flex flex-wrap items-center gap-2 bg-white p-1.5 rounded-2xl border border-[#cbe9d0] shadow-sm w-full sm:w-fit">
+          <button
+            onClick={() => setAdminTab('registrations')}
+            className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+              adminTab === 'registrations'
+                ? 'bg-emerald-600 text-white shadow-sm'
+                : 'text-emerald-900 hover:bg-emerald-50'
+            }`}
+          >
+            <Users className="w-4 h-4" />
+            <span>Registrations &amp; Payments</span>
+          </button>
+
+          <button
+            onClick={() => setAdminTab('chat')}
+            className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+              adminTab === 'chat'
+                ? 'bg-emerald-600 text-white shadow-sm'
+                : 'text-emerald-900 hover:bg-emerald-50'
+            }`}
+          >
+            <MessageSquare className="w-4 h-4" />
+            <span>Groups &amp; Announcements Chat</span>
+          </button>
+        </div>
+
+        {adminTab === 'chat' ? (
+          <div className="space-y-3">
+            <div className="p-3.5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <div>
+                <span className="font-black text-emerald-950 block">
+                  Official Announcements &amp; Event Groups Upload Desk
+                </span>
+                <span className="text-emerald-800/80">
+                  Select Official Announcements or any Event Group on the left, attach schedule images or type notices, and publish directly to the website chat.
+                </span>
+              </div>
+              <a
+                href="/chat"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#edf7ef] text-emerald-800 font-bold border border-[#cbe9d0] hover:bg-emerald-100 self-start sm:self-auto flex-shrink-0"
+              >
+                <span>View Public Chat</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+            <FestChat forceAdminMode={true} heightClass="h-[660px]" />
+          </div>
+        ) : (
+          <>
         {/* STATS METRIC CARDS */}
         {stats && (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
@@ -601,6 +658,8 @@ export default function AdminPage() {
             </table>
           </div>
         </div>
+          </>
+        )}
       </main>
 
       {/* DETAIL MODAL WITH PAYMENT PHOTO */}

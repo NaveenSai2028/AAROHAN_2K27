@@ -1,9 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import {
   Search,
   CheckCircle2,
+  ExternalLink,
+  MessageSquare,
 } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
@@ -11,6 +14,7 @@ import { EventCard } from '@/components/EventCard';
 import { EventModal } from '@/components/EventModal';
 import { RegistrationModal } from '@/components/RegistrationModal';
 import { TicketPassModal } from '@/components/TicketPassModal';
+import { FestChat } from '@/components/FestChat';
 import { Footer } from '@/components/Footer';
 import { EVENTS } from '@/data/events';
 import { EventItem, Registration } from '@/lib/types';
@@ -174,6 +178,36 @@ export default function HomePage() {
               ))}
             </div>
           )}
+        </div>
+      </section>
+
+      {/* ================= EVENT GROUPS & ANNOUNCEMENTS CHAT ================= */}
+      <section id="chat" className="py-12 sm:py-16 md:py-20 relative bg-[#e2f3e5] border-t border-[#c8e6cb]">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-emerald-700 mb-1.5 flex items-center gap-1.5">
+                <MessageSquare className="w-3.5 h-3.5" />
+                LIVE EVENT CHANNELS &amp; ANNOUNCEMENTS
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-black text-emerald-950">
+                Official Announcements &amp; Event Groups
+              </h2>
+              <p className="text-xs sm:text-sm text-emerald-900/80 mt-1">
+                Select Announcements or any Event Group to view official schedules, hall updates, and coordinator uploads.
+              </p>
+            </div>
+
+            <Link
+              href="/chat"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 border border-[#cbe9d0] text-xs font-bold shadow-sm self-start sm:self-auto flex-shrink-0 transition-colors"
+            >
+              <span>Open Fullscreen Chat</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <FestChat heightClass="h-[600px] sm:h-[650px]" />
         </div>
       </section>
 

@@ -1,11 +1,17 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, MessageSquare } from 'lucide-react';
 import { FestChat } from '@/components/FestChat';
+import { RegistrationModal } from '@/components/RegistrationModal';
+import { TicketPassModal } from '@/components/TicketPassModal';
+import { Registration } from '@/lib/types';
 
 export default function ChatPage() {
+  const [registerOpen, setRegisterOpen] = useState(false);
+  const [confirmedReg, setConfirmedReg] = useState<Registration | null>(null);
+
   return (
     <div className="min-h-screen bg-[#edf7ef] text-emerald-950 flex flex-col">
       {/* Compact Top Navigation Bar */}
@@ -44,8 +50,22 @@ export default function ChatPage() {
 
       {/* Main Split Chat Container */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-2.5 sm:p-4 lg:p-6">
-        <FestChat heightClass="h-[calc(100vh-5.5rem)] min-h-[540px]" />
+        <FestChat
+          heightClass="h-[calc(100vh-5.5rem)] min-h-[560px]"
+          onOpenRegister={() => setRegisterOpen(true)}
+        />
       </main>
+
+      <RegistrationModal
+        isOpen={registerOpen}
+        onClose={() => setRegisterOpen(false)}
+        onSuccess={(reg) => setConfirmedReg(reg)}
+      />
+
+      <TicketPassModal
+        registration={confirmedReg}
+        onClose={() => setConfirmedReg(null)}
+      />
     </div>
   );
 }

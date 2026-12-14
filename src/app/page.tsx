@@ -207,7 +207,10 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <FestChat heightClass="h-[600px] sm:h-[650px]" />
+          <FestChat
+            heightClass="h-[600px] sm:h-[650px]"
+            onOpenRegister={() => handleOpenRegister()}
+          />
         </div>
       </section>
 

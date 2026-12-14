@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getChatMessages, createChatMessage, deleteChatMessage } from '@/lib/chatDb';
+import { verifyRegistrationPin } from '@/lib/db';
 import { EVENTS } from '@/data/events';
 
 export const dynamic = 'force-dynamic';
@@ -21,6 +22,17 @@ function isAuthorizedAdmin(request: NextRequest): boolean {
 
 export async function GET(request: NextRequest) {
   try {
+    const chatPin = request.headers.get('x-chat-pin') || '';
+    const isAdmin = isAuthorizedAdmin(request);
+    const verifiedUser = !isAdmin && chatPin ? await verifyRegistrationPin(chatPin) : null;
+
+    if (!isAdmin && !verifiedUser) {
+      return NextResponse.json(
+        { success: false, error: 'Chat locked. Please enter your 6-digit registration PIN.' },
+        { status: 401 }
+      );
+    }
+
     const { searchParams } = new URL(request.url);
     const channelId = searchParams.get('channelId') || undefined;
     const messages = await getChatMessages(channelId);

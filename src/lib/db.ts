@@ -294,3 +294,43 @@ export async function getAdminStats(): Promise<AdminStats> {
     eventBreakdown,
   };
 }
+
+export async function verifyRegistrationPin(pin: string): Promise<{
+  id: string;
+  name: string;
+  eventId: string;
+  eventName: string;
+} | null> {
+  const cleanPin = (pin || '').trim().toUpperCase();
+  if (cleanPin.length !== 6) return null;
+
+  const regs = await getRegistrations();
+
+  for (const reg of regs) {
+    const cleanUtr = (reg.utrNumber || '').replace(/\s+/g, '').toUpperCase();
+    const utrLast6 = cleanUtr.length >= 6 && cleanUtr !== 'NOT-PROVIDED' ? cleanUtr.slice(-6) : '';
+
+    const cleanPhone = (reg.phone || '').replace(/\D/g, '');
+    const phoneLast6 = cleanPhone.length >= 6 ? cleanPhone.slice(-6) : '';
+
+    const teammateMatch = (reg.teamMembers || []).some((m) => {
+      const mPhone = (m.phone || '').replace(/\D/g, '');
+      return mPhone.length >= 6 && mPhone.slice(-6) === cleanPin;
+    });
+
+    if (
+      (utrLast6 && utrLast6 === cleanPin) ||
+      (phoneLast6 && phoneLast6 === cleanPin) ||
+      teammateMatch
+    ) {
+      return {
+        id: reg.id,
+        name: reg.name,
+        eventId: reg.eventId,
+        eventName: reg.eventName,
+      };
+    }
+  }
+
+  return null;
+}

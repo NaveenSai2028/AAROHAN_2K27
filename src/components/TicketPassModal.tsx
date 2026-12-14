@@ -149,9 +149,25 @@ export const TicketPassModal: React.FC<TicketPassModalProps> = ({
               <span className="font-bold text-emerald-950 break-words block">{registration.college}</span>
             </div>
 
-            <div className="sm:col-span-2 pt-2 border-t border-[#cbe9d0]">
-              <span className="text-[10px] text-emerald-700 block font-semibold">12-Digit UTR Number</span>
-              <span className="font-mono font-bold text-emerald-950">{registration.utrNumber}</span>
+            <div className="sm:col-span-2 pt-2 border-t border-[#cbe9d0] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span className="text-[10px] text-emerald-700 block font-semibold">12-Digit UTR Number</span>
+                <span className="font-mono font-bold text-emerald-950">{registration.utrNumber}</span>
+              </div>
+              <div className="px-3 py-1.5 rounded-xl bg-emerald-100/80 border border-emerald-300">
+                <span className="text-[10px] text-emerald-800 block font-bold uppercase tracking-wider">
+                  6-Digit Chat Unlock PIN
+                </span>
+                <span className="font-mono font-black text-sm text-emerald-950 tracking-widest">
+                  {(registration.utrNumber && registration.utrNumber.length >= 6 && registration.utrNumber !== 'NOT-PROVIDED'
+                    ? registration.utrNumber.slice(-6)
+                    : registration.phone.slice(-6)
+                  ).toUpperCase()}
+                </span>
+                <span className="text-[9px] text-emerald-800/80 block">
+                  (Or last 6 digits of phone: {registration.phone.slice(-6)})
+                </span>
+              </div>
             </div>
           </div>
 

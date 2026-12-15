@@ -107,12 +107,7 @@ export const FestChat: React.FC<FestChatProps> = ({
   const [justUnlockedAnim, setJustUnlockedAnim] = useState<boolean>(false);
   const pinInputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
-  // Admin inline login prompt
-  const [showAdminPrompt, setShowAdminPrompt] = useState<boolean>(false);
-  const [adminPassInput, setAdminPassInput] = useState<string>('');
-  const [adminAuthError, setAdminAuthError] = useState<string | null>(null);
-
-  // Composer state (Admin only)
+  // Composer state (Admin only, when forceAdminMode is enabled in /admin)
   const [draftText, setDraftText] = useState<string>('');
   const [draftImage, setDraftImage] = useState<string | null>(null);
   const [draftAttachmentName, setDraftAttachmentName] = useState<string>('');
@@ -182,13 +177,6 @@ export const FestChat: React.FC<FestChatProps> = ({
     }
 
     if (typeof window !== 'undefined') {
-      const savedAdmin = sessionStorage.getItem('aarohan_admin_logged') === 'true';
-      if (savedAdmin) {
-        setIsAdmin(true);
-        fetchMessages(undefined, true);
-        return;
-      }
-
       const savedPin = sessionStorage.getItem('aarohan_chat_pin');
       const savedUserRaw = sessionStorage.getItem('aarohan_chat_user');
       if (savedPin && savedUserRaw) {
@@ -419,22 +407,6 @@ export const FestChat: React.FC<FestChatProps> = ({
     sessionStorage.removeItem('aarohan_chat_user');
   };
 
-  const handleAdminUnlock = (e: React.FormEvent) => {
-    e.preventDefault();
-    setAdminAuthError(null);
-    const valid = ['aarohan2027', 'aarohan@2027', '2027', 'aarohan2026', 'aarohan@2026', '2026'];
-    if (valid.includes(adminPassInput.trim())) {
-      setIsAdmin(true);
-      sessionStorage.setItem('aarohan_admin_logged', 'true');
-      sessionStorage.setItem('aarohan_admin_token', adminPassInput.trim());
-      setShowAdminPrompt(false);
-      setAdminPassInput('');
-      fetchMessages(undefined, true);
-    } else {
-      setAdminAuthError('Incorrect Admin Password.');
-    }
-  };
-
   const handleImagePick = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -649,7 +621,7 @@ export const FestChat: React.FC<FestChatProps> = ({
           <p className="text-xs text-emerald-900/80 mt-1.5 leading-relaxed">
             {justUnlockedAnim
               ? 'Loading Official Announcements & Event Groups...'
-              : 'Enter your 6-digit Chat PIN (last 6 digits of your 12-digit UTR or Registered Phone Number) to access Official Announcements & all 15 Event Groups.'}
+              : `Enter your 6-digit Chat PIN (last 6 digits of your 12-digit UTR or Registered Phone Number) to access Official Announcements & all ${EVENTS.length} Event Groups.`}
           </p>
 
           {/* 6-Digit PIN Boxes Form */}
@@ -714,8 +686,8 @@ export const FestChat: React.FC<FestChatProps> = ({
             </button>
           </form>
 
-          {/* Footer Helpers: Register Now & Admin Login */}
-          <div className="mt-5 pt-4 border-t border-[#e2f3e5] space-y-2.5">
+          {/* Footer Helper: Register Now */}
+          <div className="mt-5 pt-4 border-t border-[#e2f3e5]">
             {onOpenRegister ? (
               <button
                 type="button"
@@ -733,52 +705,6 @@ export const FestChat: React.FC<FestChatProps> = ({
                 <UserPlus className="w-4 h-4 text-emerald-700" />
                 <span>Not registered yet? Register to get your PIN</span>
               </a>
-            )}
-
-            {/* Discreet Admin Sign-In Option */}
-            {showAdminPrompt ? (
-              <form
-                onSubmit={handleAdminUnlock}
-                className="flex flex-wrap items-center gap-1.5 bg-[#f4fbf5] p-2 rounded-xl border border-[#cbe9d0]"
-              >
-                <input
-                  type="password"
-                  placeholder="Admin Password"
-                  value={adminPassInput}
-                  onChange={(e) => setAdminPassInput(e.target.value)}
-                  className="flex-1 min-w-[120px] bg-white border border-[#cbe9d0] rounded-lg px-2.5 py-1.5 text-xs text-emerald-950 focus:outline-none focus:border-emerald-500"
-                />
-                <button
-                  type="submit"
-                  className="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-[11px] font-bold hover:bg-emerald-800"
-                >
-                  Sign In
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowAdminPrompt(false);
-                    setAdminAuthError(null);
-                  }}
-                  className="px-2 py-1 text-[11px] font-bold text-emerald-800"
-                >
-                  Cancel
-                </button>
-                {adminAuthError && (
-                  <span className="w-full text-[10px] text-red-600 font-semibold text-left">
-                    {adminAuthError}
-                  </span>
-                )}
-              </form>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setShowAdminPrompt(true)}
-                className="inline-flex items-center gap-1 text-[11px] text-emerald-700 hover:text-emerald-950 font-bold"
-              >
-                <Lock className="w-3 h-3" />
-                <span>Organizer / Admin Login</span>
-              </button>
             )}
           </div>
         </div>

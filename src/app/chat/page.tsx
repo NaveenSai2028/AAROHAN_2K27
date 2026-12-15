@@ -39,12 +39,13 @@ export default function ChatPage() {
             </div>
           </div>
 
-          <Link
-            href="/admin"
-            className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors flex-shrink-0 shadow-sm"
+          <button
+            type="button"
+            onClick={() => setRegisterOpen(true)}
+            className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors flex-shrink-0 shadow-sm"
           >
-            Admin Panel
-          </Link>
+            Register
+          </button>
         </div>
       </header>
 

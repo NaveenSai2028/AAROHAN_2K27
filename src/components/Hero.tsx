@@ -47,9 +47,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onViewEvent }) => {
           {/* Left Column (Desktop): ROBO RACE Vertical Banner */}
           <div className="lg:col-span-3 order-2 lg:order-1 flex">
             <div className="relative w-full min-h-[330px] sm:min-h-[370px] lg:min-h-[430px] rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-[#a5d8ac] shadow-xl group flex flex-col justify-between p-4 sm:p-5 text-left bg-[#1f120b]">
-              {/* Robo Race Poster Image */}
+              {/* Custom Robo Race Vector Artwork */}
               <img
-                src="/robo-race-banner.jpg"
+                src="/robo-race-banner.svg"
                 alt="Robo Race - Speed. Strategy. Synergy."
                 className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
               />

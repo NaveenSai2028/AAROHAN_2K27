@@ -18,8 +18,25 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-weight: 500;
   overflow-x: hidden;
   max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 900;
+  letter-spacing: -0.015em;
+}
+
+.font-black {
+  font-weight: 900 !important;
+}
+
+.font-extrabold {
+  font-weight: 800 !important;
 }
 
 button,

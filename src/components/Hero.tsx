@@ -53,8 +53,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onViewEvent }) => {
                 alt="Robo Race - Speed. Strategy. Synergy."
                 className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
               />
-              {/* Dark Scrim for High Readability */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/55" />
+              {/* Light upper scrim so robots in center-upper area shine clearly, rich bottom scrim for legible white text */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/25" />
 
               {/* Top Badges */}
               <div className="relative z-10 flex flex-wrap items-center justify-between gap-1.5">
@@ -68,7 +68,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onViewEvent }) => {
               </div>
 
               {/* Bottom Info + Details & Register Buttons */}
-              <div className="relative z-10 space-y-2.5 mt-auto pt-16 lg:pt-20">
+              <div className="relative z-10 space-y-2.5 mt-auto pt-24 sm:pt-28">
                 <div>
                   <span className="text-[10px] font-extrabold uppercase tracking-wider text-orange-300 block mb-0.5">
                     Vishveshwarya Block • Room 302

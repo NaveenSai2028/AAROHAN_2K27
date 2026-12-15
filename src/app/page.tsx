@@ -64,7 +64,13 @@ export default function HomePage() {
       <Navbar onOpenRegister={handleOpenRegister} />
 
       {/* Hero Section */}
-      <Hero onOpenRegister={handleOpenRegister} />
+      <Hero
+        onOpenRegister={handleOpenRegister}
+        onViewEvent={(eventId) => {
+          const ev = EVENTS.find((e) => e.id === eventId);
+          if (ev) setSelectedEventForModal(ev);
+        }}
+      />
 
       {/* ================= ABOUT FEST ================= */}
       <section id="about" className="py-12 sm:py-16 md:py-20 relative bg-[#e2f3e5] border-y border-[#c8e6cb]">
@@ -74,7 +80,7 @@ export default function HomePage() {
           </h2>
 
           <p className="text-xs sm:text-base text-emerald-900/90 leading-relaxed max-w-3xl mx-auto mb-8 sm:mb-10 font-normal">
-            <strong>Mother Theresa Institute of Engineering and Technology (UGC-Autonomous)</strong> is organizing the Technical and Cultural Fest <strong>AAROHAN-2K27</strong> on <strong>21st &amp; 22nd January, 2027</strong> at our campus in Melumoi (Post), Palamaner-517408, Chittoor District, Andhra Pradesh. This fest unites collegiate visionaries, coders, research scholars, creative artists, and gaming enthusiasts for two days of competition and brilliance.
+            <strong>Mother Theresa Institute of Engineering and Technology (UGC-Autonomous)</strong> is organizing the Technical and Cultural Fest <strong>AAROHAN-2K27</strong> on <strong>22nd &amp; 23rd January, 2027</strong> at our campus in Melumoi (Post), Palamaner-517408, Chittoor District, Andhra Pradesh. This fest unites collegiate visionaries, coders, research scholars, creative artists, and gaming enthusiasts for two days of competition and brilliance.
           </p>
 
           {/* Clean Metric Cards - NO CASH PRIZE */}
@@ -225,7 +231,7 @@ export default function HomePage() {
               Event Timeline
             </h2>
             <p className="text-xs text-emerald-900/80 mt-1">
-              Scheduled on 21st &amp; 22nd January, 2027.
+              Scheduled on 22nd &amp; 23rd January, 2027.
             </p>
 
             <div className="flex sm:inline-flex w-full sm:w-auto p-1 rounded-xl bg-white border border-[#c2e2c6] mt-4 shadow-sm">
@@ -237,7 +243,7 @@ export default function HomePage() {
                     : 'text-emerald-900 hover:bg-emerald-50'
                 }`}
               >
-                Day 1 • 21st Jan 2027
+                Day 1 • 22nd Jan 2027
               </button>
               <button
                 onClick={() => setScheduleDay(2)}
@@ -247,7 +253,7 @@ export default function HomePage() {
                     : 'text-emerald-900 hover:bg-emerald-50'
                 }`}
               >
-                Day 2 • 22nd Jan 2027
+                Day 2 • 23rd Jan 2027
               </button>
             </div>
           </div>
@@ -261,7 +267,7 @@ export default function HomePage() {
                       08:30 AM - 10:00 AM
                     </span>
                     <h4 className="font-bold text-emerald-950 text-sm mt-1">Central Registration &amp; Inauguration</h4>
-                    <p className="text-xs text-emerald-900/70">APJ Block Auditorium • Lamp Lighting &amp; Keynote</p>
+                    <p className="text-xs text-emerald-900/75 font-medium">APJ Block - Auditorium • Lamp Lighting &amp; Keynote</p>
                   </div>
                   <span className="text-xs font-bold text-emerald-800">All Participants</span>
                 </div>
@@ -272,7 +278,7 @@ export default function HomePage() {
                       10:00 AM - 05:00 PM
                     </span>
                     <h4 className="font-bold text-emerald-950 text-sm mt-1">AR/VR Gaming Hub (Day 1 &amp; Day 2)</h4>
-                    <p className="text-xs text-emerald-900/70">AR/VR Experience Zone (Visweswaraya Block) • ₹50/- per person</p>
+                    <p className="text-xs text-emerald-900/75 font-medium">Vishveshwarya Block - Room 314 • ₹50/- Solo Only</p>
                   </div>
                   <span className="text-xs font-bold text-emerald-800">AR/VR &amp; Gaming</span>
                 </div>
@@ -280,12 +286,23 @@ export default function HomePage() {
                 <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
                   <div>
                     <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
-                      10:30 AM - 01:00 PM
+                      10:30 AM - 01:30 PM
                     </span>
-                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Paper Presentation, Web Designing &amp; Logo Designing</h4>
-                    <p className="text-xs text-emerald-900/70">Visweswaraya Block Seminar Hall • 11 Domain Tracks &amp; Coding Lab</p>
+                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Paper Presentation, Web Designing, Logo Designing &amp; Logo Identification</h4>
+                    <p className="text-xs text-emerald-900/75 font-medium">Vishveshwarya Block (Rooms 302, 303, 304, 305, 314) &amp; APJ Block (Room 211)</p>
                   </div>
-                  <span className="text-xs font-bold text-emerald-800">Technical Events</span>
+                  <span className="text-xs font-bold text-emerald-800">Morning Sessions</span>
+                </div>
+
+                <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+                  <div>
+                    <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                      11:00 AM - 04:00 PM
+                    </span>
+                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Robo Race (Technical Day Arena)</h4>
+                    <p className="text-xs text-emerald-900/75 font-medium">Vishveshwarya Block - Room 302 &amp; Arena Track • Speed, Strategy, Synergy</p>
+                  </div>
+                  <span className="text-xs font-bold text-emerald-800">Technical Event</span>
                 </div>
 
                 <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
@@ -293,8 +310,8 @@ export default function HomePage() {
                     <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
                       02:00 PM - 05:00 PM
                     </span>
-                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Technical Quiz, Act and Guess, Free Fire</h4>
-                    <p className="text-xs text-emerald-900/70">Seminar Hall • Quiz, Charades &amp; Esports Battles</p>
+                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Technical Quiz, AI Visual Generation, Act and Guess &amp; Free Fire</h4>
+                    <p className="text-xs text-emerald-900/75 font-medium">APJ Block (Rooms 110, 111, 210, 311) &amp; Vishveshwarya Block (Room 314)</p>
                   </div>
                   <span className="text-xs font-bold text-emerald-800">Afternoon Sessions</span>
                 </div>
@@ -307,7 +324,7 @@ export default function HomePage() {
                       09:30 AM - 01:00 PM
                     </span>
                     <h4 className="font-bold text-emerald-950 text-sm mt-1">Poster Presentations &amp; Project Expo</h4>
-                    <p className="text-xs text-emerald-900/70">Visweswaraya Block Seminar Hall • Concept Displays &amp; Working Models</p>
+                    <p className="text-xs text-emerald-900/75 font-medium">Vishveshwarya Block - Rooms 302, 303, 304 &amp; 305</p>
                   </div>
                   <span className="text-xs font-bold text-emerald-800">Technical Symposium</span>
                 </div>
@@ -318,7 +335,7 @@ export default function HomePage() {
                       10:00 AM - 05:00 PM
                     </span>
                     <h4 className="font-bold text-emerald-950 text-sm mt-1">AR/VR Gaming Hub (Day 1 &amp; Day 2)</h4>
-                    <p className="text-xs text-emerald-900/70">AR/VR Experience Zone (Visweswaraya Block) • ₹50/- per person</p>
+                    <p className="text-xs text-emerald-900/75 font-medium">Vishveshwarya Block - Room 314 • ₹50/- Solo Only</p>
                   </div>
                   <span className="text-xs font-bold text-emerald-800">AR/VR &amp; Gaming</span>
                 </div>
@@ -326,10 +343,10 @@ export default function HomePage() {
                 <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
                   <div>
                     <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
-                      01:30 PM - 04:30 PM
+                      11:00 AM - 04:30 PM
                     </span>
-                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Campus Treasure Hunt, Cinema Quiz &amp; BGMI Finals</h4>
-                    <p className="text-xs text-emerald-900/70">College Quadrangle &amp; Seminar Hall</p>
+                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Cinema Quiz, Campus Treasure Hunt &amp; BGMI Finals</h4>
+                    <p className="text-xs text-emerald-900/75 font-medium">APJ Block - Rooms 111, 310, 311 &amp; College Central Quadrangle</p>
                   </div>
                   <span className="text-xs font-bold text-emerald-800">Grand Finals</span>
                 </div>
@@ -340,12 +357,45 @@ export default function HomePage() {
                       05:00 PM - 07:00 PM
                     </span>
                     <h4 className="font-bold text-emerald-950 text-sm mt-1">Valedictory Ceremony &amp; Prize Distribution</h4>
-                    <p className="text-xs text-emerald-900/70">APJ Block Auditorium • Awards &amp; Certifications</p>
+                    <p className="text-xs text-emerald-900/75 font-medium">APJ Block - Auditorium • Awards &amp; Certifications</p>
                   </div>
                   <span className="text-xs font-bold text-emerald-800">Prize Ceremony</span>
                 </div>
               </>
             )}
+          </div>
+
+          {/* Campus Block & Room Numbers Guide */}
+          <div className="mt-8 p-4 sm:p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm">
+            <h3 className="text-xs font-black uppercase tracking-wider text-emerald-800 mb-3 text-center sm:text-left">
+              Campus Blocks &amp; Event Room Directory
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div className="p-3 rounded-xl bg-[#f4fbf5] border border-[#d6eed9]">
+                <span className="text-[11px] font-black text-emerald-800 block">
+                  APJ Block - Auditorium
+                </span>
+                <p className="text-[11px] text-emerald-950 font-semibold mt-1">
+                  Central Registration, Inauguration &amp; Valedictory Ceremony
+                </p>
+              </div>
+              <div className="p-3 rounded-xl bg-[#f4fbf5] border border-[#d6eed9]">
+                <span className="text-[11px] font-black text-emerald-800 block">
+                  Vishveshwarya Block
+                </span>
+                <p className="text-[11px] text-emerald-950 font-semibold mt-1">
+                  Rooms: 302, 303, 304, 305, 314
+                </p>
+              </div>
+              <div className="p-3 rounded-xl bg-[#f4fbf5] border border-[#d6eed9]">
+                <span className="text-[11px] font-black text-emerald-800 block">
+                  APJ Block
+                </span>
+                <p className="text-[11px] text-emerald-950 font-semibold mt-1">
+                  Rooms: 110, 111, 210, 211, 310, 311
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

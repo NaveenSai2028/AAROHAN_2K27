@@ -35,7 +35,7 @@ export const Footer: React.FC = () => {
             </p>
             <div className="flex items-center gap-2 text-emerald-800 font-bold text-xs pt-1">
               <Calendar className="w-4 h-4 text-emerald-600" />
-              <span>21st &amp; 22nd January, 2027</span>
+              <span>22nd &amp; 23rd January, 2027</span>
             </div>
           </div>
 
@@ -74,7 +74,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-1.5 text-emerald-900/90 font-medium">
               <li>• Technical: Paper Presentation &amp; Poster Presentations</li>
               <li>• Technical: Technical Quiz &amp; Web Designing</li>
-              <li>• Technical: Project Expo, Logo Designing &amp; AI Visual</li>
+              <li>• Technical: Project Expo, Robo Race, Logo Designing &amp; AI Visual</li>
               <li>• Non-Tech: Photography &amp; Treasure Hunt</li>
               <li>• Non-Tech: Act and Guess (Dumb Charades)</li>
               <li>• Non-Tech: Logo Identification &amp; Cinema Quiz</li>

@@ -16,8 +16,10 @@ import {
   Flame,
   Crosshair,
   Gamepad2,
+  Bot,
   Users,
   Calendar,
+  MapPin,
   IndianRupee,
   ChevronRight,
   Info,
@@ -45,6 +47,7 @@ const ICON_MAP: Record<string, React.ElementType> = {
   Flame,
   Crosshair,
   Gamepad2,
+  Bot,
 };
 
 export const EventCard: React.FC<EventCardProps> = ({
@@ -115,6 +118,10 @@ export const EventCard: React.FC<EventCardProps> = ({
           <div className="flex items-center gap-1.5 sm:col-span-2 text-emerald-900/90">
             <Calendar className="w-3.5 h-3.5 text-emerald-700 flex-shrink-0" />
             <span className="text-[11px] font-medium leading-tight">{event.date}</span>
+          </div>
+          <div className="flex items-center gap-1.5 sm:col-span-2 text-emerald-900/90">
+            <MapPin className="w-3.5 h-3.5 text-emerald-700 flex-shrink-0" />
+            <span className="text-[11px] font-semibold leading-tight">{event.venue}</span>
           </div>
         </div>
       </div>

@@ -37,6 +37,7 @@ import {
   Flame,
   Crosshair,
   Gamepad2,
+  Bot,
 } from 'lucide-react';
 import { EVENTS, FEST_DETAILS } from '@/data/events';
 import { ChatMessage, EventItem } from '@/lib/types';
@@ -72,6 +73,7 @@ const EVENT_ICON_MAP: Record<string, React.ElementType> = {
   Flame,
   Crosshair,
   Gamepad2,
+  Bot,
 };
 
 export const FestChat: React.FC<FestChatProps> = ({
@@ -120,6 +122,7 @@ export const FestChat: React.FC<FestChatProps> = ({
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [liveConnected, setLiveConnected] = useState<boolean>(false);
 
   const getAdminHeaderToken = () => {
     if (typeof window !== 'undefined') {
@@ -129,12 +132,12 @@ export const FestChat: React.FC<FestChatProps> = ({
     return 'aarohan-admin-session';
   };
 
-  const fetchMessages = async (pinOverride?: string, adminOverride?: boolean) => {
+  const fetchMessages = async (pinOverride?: string, adminOverride?: boolean, silent = false) => {
     const activeAdmin = adminOverride ?? isAdmin;
     const activePin = pinOverride ?? chatPin;
     if (!activeAdmin && !activePin) return;
 
-    setLoading(true);
+    if (!silent) setLoading(true);
     try {
       const headers: Record<string, string> = {};
       if (activeAdmin) {
@@ -146,7 +149,16 @@ export const FestChat: React.FC<FestChatProps> = ({
       const res = await fetch('/api/chat', { headers, cache: 'no-store' });
       const data = await res.json();
       if (res.ok && data.success && Array.isArray(data.messages)) {
-        setMessages(data.messages);
+        setMessages((prev) => {
+          // Only trigger re-render if message list actually changed
+          if (
+            prev.length === data.messages.length &&
+            prev.every((m, idx) => m.id === data.messages[idx]?.id)
+          ) {
+            return prev;
+          }
+          return data.messages;
+        });
       } else if (res.status === 401 && !activeAdmin) {
         // Stored PIN no longer valid
         setUnlockedParticipant(null);
@@ -155,9 +167,9 @@ export const FestChat: React.FC<FestChatProps> = ({
         sessionStorage.removeItem('aarohan_chat_user');
       }
     } catch (err) {
-      console.error('Failed to fetch chat messages:', err);
+      if (!silent) console.error('Failed to fetch chat messages:', err);
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   };
 
@@ -198,6 +210,79 @@ export const FestChat: React.FC<FestChatProps> = ({
   }, [activeChannelId, messages.length]);
 
   const isUnlocked = isAdmin || Boolean(unlockedParticipant);
+
+  // Instant Live Sync: SSE stream + BroadcastChannel + silent 2.5s background poll fallback
+  useEffect(() => {
+    if (!isUnlocked) {
+      setLiveConnected(false);
+      return;
+    }
+
+    const applyCreated = (incoming: ChatMessage) => {
+      setMessages((prev) => (prev.some((m) => m.id === incoming.id) ? prev : [...prev, incoming]));
+    };
+    const applyDeleted = (deletedId: string) => {
+      setMessages((prev) => prev.filter((m) => m.id !== deletedId));
+    };
+
+    // 1. Server-Sent Events (SSE) for zero-refresh live delivery
+    const streamParam = isAdmin
+      ? `admin=${encodeURIComponent(getAdminHeaderToken())}`
+      : `pin=${encodeURIComponent(chatPin)}`;
+    const es = new EventSource(`/api/chat/stream?${streamParam}`);
+
+    es.onopen = () => setLiveConnected(true);
+    es.onmessage = (event) => {
+      try {
+        const payload = JSON.parse(event.data);
+        if (payload.type === 'connected') {
+          setLiveConnected(true);
+        } else if (payload.type === 'created' && payload.message) {
+          applyCreated(payload.message);
+        } else if (payload.type === 'deleted' && payload.id) {
+          applyDeleted(payload.id);
+        }
+      } catch {
+        // Ignore malformed event
+      }
+    };
+    es.onerror = () => {
+      setLiveConnected(false);
+    };
+
+    // 2. Cross-tab BroadcastChannel for instant multi-tab sync
+    let bc: BroadcastChannel | null = null;
+    if (typeof window !== 'undefined' && 'BroadcastChannel' in window) {
+      bc = new BroadcastChannel('aarohan_chat_sync');
+      bc.onmessage = (e) => {
+        const payload = e.data;
+        if (payload?.type === 'created' && payload.message) {
+          applyCreated(payload.message);
+        } else if (payload?.type === 'deleted' && payload.id) {
+          applyDeleted(payload.id);
+        }
+      };
+    }
+
+    // 3. Resilient fast background poll + focus sync (covers serverless multi-instance deployment)
+    const intervalId = setInterval(() => {
+      fetchMessages(chatPin, isAdmin, true);
+    }, 2500);
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        fetchMessages(chatPin, isAdmin, true);
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      es.close();
+      bc?.close();
+      clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, [isUnlocked, isAdmin, chatPin]);
 
   // Trigger shake feedback cleanly
   const triggerPinShake = (message: string) => {
@@ -394,7 +479,14 @@ export const FestChat: React.FC<FestChatProps> = ({
         throw new Error(data.error || 'Failed to publish update');
       }
 
-      setMessages((prev) => [...prev, data.message]);
+      setMessages((prev) =>
+        prev.some((m) => m.id === data.message.id) ? prev : [...prev, data.message]
+      );
+      if (typeof window !== 'undefined' && 'BroadcastChannel' in window) {
+        const bc = new BroadcastChannel('aarohan_chat_sync');
+        bc.postMessage({ type: 'created', message: data.message });
+        bc.close();
+      }
       setDraftText('');
       setDraftImage(null);
       setDraftAttachmentName('');
@@ -423,6 +515,11 @@ export const FestChat: React.FC<FestChatProps> = ({
       const data = await res.json();
       if (data.success) {
         setMessages((prev) => prev.filter((m) => m.id !== id));
+        if (typeof window !== 'undefined' && 'BroadcastChannel' in window) {
+          const bc = new BroadcastChannel('aarohan_chat_sync');
+          bc.postMessage({ type: 'deleted', id });
+          bc.close();
+        }
       }
     } catch (err) {
       console.error('Delete message failed:', err);
@@ -939,17 +1036,31 @@ export const FestChat: React.FC<FestChatProps> = ({
             </div>
           </div>
 
-          <button
-            onClick={() => setShowInfoPanel(!showInfoPanel)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors flex-shrink-0 ${
-              showInfoPanel
-                ? 'bg-emerald-600 text-white border-emerald-600'
-                : 'bg-white text-emerald-800 border-[#cbe9d0] hover:bg-[#edf7ef]'
-            }`}
-          >
-            <Info className="w-3.5 h-3.5" />
-            <span>Info</span>
-          </button>
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <span
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-[#cbe9d0] text-[10px] font-bold text-emerald-800"
+              title="Real-time live updates active"
+            >
+              <span
+                className={`w-2 h-2 rounded-full ${
+                  liveConnected ? 'bg-emerald-500 animate-pulse' : 'bg-emerald-400'
+                }`}
+              />
+              Live
+            </span>
+
+            <button
+              onClick={() => setShowInfoPanel(!showInfoPanel)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors flex-shrink-0 ${
+                showInfoPanel
+                  ? 'bg-emerald-600 text-white border-emerald-600'
+                  : 'bg-white text-emerald-800 border-[#cbe9d0] hover:bg-[#edf7ef]'
+              }`}
+            >
+              <Info className="w-3.5 h-3.5" />
+              <span>Info</span>
+            </button>
+          </div>
         </div>
 
         {/* Optional Group Info Drawer */}

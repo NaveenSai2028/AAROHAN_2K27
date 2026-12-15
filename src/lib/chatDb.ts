@@ -3,7 +3,20 @@ import path from 'path';
 import { ChatMessage } from './types';
 import { EVENTS } from '@/data/events';
 
-let memoryMessages: ChatMessage[] | null = null;
+export type ChatStreamEvent =
+  | { type: 'created'; message: ChatMessage }
+  | { type: 'deleted'; id: string };
+
+type ChatListener = (event: ChatStreamEvent) => void;
+
+const globalForChat = globalThis as unknown as {
+  __aarohanChatMessages?: ChatMessage[] | null;
+  __aarohanChatListeners?: Set<ChatListener>;
+};
+
+if (!globalForChat.__aarohanChatListeners) {
+  globalForChat.__aarohanChatListeners = new Set<ChatListener>();
+}
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 const CHAT_FILE = path.join(DATA_DIR, 'chat_messages.json');
@@ -19,7 +32,7 @@ function buildInitialMessages(): ChatMessage[] {
       senderRole: 'ADMIN',
       isPinned: true,
       content:
-        'Welcome to the Official AAROHAN-2K27 Announcements & Event Groups Hub!\n\nDates: 21st & 22nd January, 2027\nVenue: Mother Theresa Institute of Engineering and Technology (UGC-Autonomous), Melumoi (Post), Palamaner-517408.\n\nAll official schedule updates, room allotments, reporting times, and result notices will be posted here by the Fest Organizing Committee.',
+        'Welcome to the Official AAROHAN-2K27 Announcements & Event Groups Hub!\n\nDates: 22nd & 23rd January, 2027\nCentral Registration & Inauguration: APJ Block - Auditorium\nEvent Blocks: Vishveshwarya Block (Rooms 302, 303, 304, 305, 314) & APJ Block (Rooms 110, 111, 210, 211, 310, 311)\n\nAll official schedule updates, room allotments, reporting times, and result notices will be posted here live by the Fest Organizing Committee.',
       createdAt: new Date(baseTime).toISOString(),
     },
     {
@@ -28,7 +41,7 @@ function buildInitialMessages(): ChatMessage[] {
       senderName: 'AAROHAN-2K27 Admin',
       senderRole: 'ADMIN',
       content:
-        'Special Attraction Alert: AR/VR Gaming Hub is open on BOTH Days (21st & 22nd Jan, 2027) at Visweswaraya Block! Registration fee is ₹50/- per person. Select the AR/VR Gaming Hub group on the left for slot details.',
+        'Special Attraction Alert: AR/VR Gaming Hub is open on BOTH Days (22nd & 23rd January, 2027) at Vishveshwarya Block - Room 314! Registration fee is ₹50/- per person (Solo Only). Check the AR/VR Gaming Hub group on the left for live updates.',
       createdAt: new Date(baseTime + 3600000).toISOString(),
     },
   ];
@@ -52,7 +65,7 @@ function buildInitialMessages(): ChatMessage[] {
         `Team Size: ${ev.teamSize.description}\n` +
         `Entrance Fee: ₹${ev.fee}/- per person\n` +
         `SPOC Contacts: ${spocText}\n\n` +
-        `Check this group regularly for batch schedules, hall numbers, and coordinator uploads.`,
+        `Check this group regularly for live room updates, batch schedules, and coordinator uploads.`,
       createdAt: new Date(baseTime + (idx + 2) * 60000).toISOString(),
     });
   });
@@ -87,10 +100,32 @@ function saveMessagesToFile(data: ChatMessage[]): void {
 }
 
 function getStore(): ChatMessage[] {
-  if (!memoryMessages) {
-    memoryMessages = loadMessagesFromFile();
+  if (!globalForChat.__aarohanChatMessages) {
+    globalForChat.__aarohanChatMessages = loadMessagesFromFile();
   }
-  return memoryMessages;
+  return globalForChat.__aarohanChatMessages;
+}
+
+function notifyChatListeners(event: ChatStreamEvent): void {
+  const listeners = globalForChat.__aarohanChatListeners;
+  if (!listeners) return;
+  listeners.forEach((listener) => {
+    try {
+      listener(event);
+    } catch {
+      // Ignore stale listener errors
+    }
+  });
+}
+
+export function subscribeChatUpdates(listener: ChatListener): () => void {
+  if (!globalForChat.__aarohanChatListeners) {
+    globalForChat.__aarohanChatListeners = new Set<ChatListener>();
+  }
+  globalForChat.__aarohanChatListeners.add(listener);
+  return () => {
+    globalForChat.__aarohanChatListeners?.delete(listener);
+  };
 }
 
 export async function getChatMessages(channelId?: string): Promise<ChatMessage[]> {
@@ -116,8 +151,9 @@ export async function createChatMessage(
   };
 
   store.push(newMsg);
-  memoryMessages = store;
+  globalForChat.__aarohanChatMessages = store;
   saveMessagesToFile(store);
+  notifyChatListeners({ type: 'created', message: newMsg });
 
   return newMsg;
 }
@@ -128,8 +164,9 @@ export async function deleteChatMessage(id: string): Promise<boolean> {
   if (idx === -1) return false;
 
   store.splice(idx, 1);
-  memoryMessages = store;
+  globalForChat.__aarohanChatMessages = store;
   saveMessagesToFile(store);
+  notifyChatListeners({ type: 'deleted', id });
 
   return true;
 }

@@ -75,6 +75,45 @@ export async function POST(request: NextRequest) {
     const memberCount = (teamMembers && teamMembers.length > 0) ? teamMembers.length : 1;
     const calculatedAmount = memberCount * event.fee;
 
+    // Validate & enforce unique 12-character UTR (admin desk spot payments bypass duplicate check)
+    const cleanUtr = typeof utrNumber === 'string' ? utrNumber.trim().toUpperCase() : '';
+    if (!cleanUtr || cleanUtr === 'NOT-PROVIDED') {
+      return NextResponse.json(
+        { success: false, error: 'Please enter the 12-digit UPI Transaction ID / UTR Number.' },
+        { status: 400 }
+      );
+    }
+
+    if (cleanUtr !== 'DESK-SPOT-PAY') {
+      if (!/^[A-Z0-9]{12}$/.test(cleanUtr)) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: `UTR number must be exactly 12 alphanumeric characters (got ${cleanUtr.length}).`,
+          },
+          { status: 400 }
+        );
+      }
+
+      const existingRegs = await getRegistrations();
+      const duplicateUtr = existingRegs.some(
+        (reg) =>
+          reg.paymentStatus !== 'rejected' &&
+          (reg.utrNumber || '').trim().toUpperCase() === cleanUtr
+      );
+
+      if (duplicateUtr) {
+        return NextResponse.json(
+          {
+            success: false,
+            error:
+              'This 12-digit UTR number has already been submitted for a registration. Same UTR cannot be reused.',
+          },
+          { status: 409 }
+        );
+      }
+    }
+
     const newReg = await createRegistration({
       name: name.trim(),
       email: email.trim().toLowerCase(),
@@ -90,7 +129,7 @@ export async function POST(request: NextRequest) {
       teamMembers: Array.isArray(teamMembers) ? teamMembers : [],
       amount: calculatedAmount,
       paymentStatus: 'pending',
-      utrNumber: utrNumber ? utrNumber.trim() : 'NOT-PROVIDED',
+      utrNumber: cleanUtr,
       paymentScreenshot: paymentScreenshot || undefined,
       notes: notes ? notes.trim() : undefined,
     });

@@ -14,6 +14,7 @@ import { EventCard } from '@/components/EventCard';
 import { EventModal } from '@/components/EventModal';
 import { RegistrationModal } from '@/components/RegistrationModal';
 import { TicketPassModal } from '@/components/TicketPassModal';
+import { ViewPassModal, saveRecentPassId } from '@/components/ViewPassModal';
 import { FestChat } from '@/components/FestChat';
 import { Footer } from '@/components/Footer';
 import { EVENTS } from '@/data/events';
@@ -26,6 +27,7 @@ export default function HomePage() {
   const [registerModalOpen, setRegisterModalOpen] = useState<boolean>(false);
   const [preselectedEventId, setPreselectedEventId] = useState<string | undefined>(undefined);
   const [confirmedRegistration, setConfirmedRegistration] = useState<Registration | null>(null);
+  const [viewPassOpen, setViewPassOpen] = useState<boolean>(false);
   const [scheduleDay, setScheduleDay] = useState<1 | 2>(1);
 
   const isGamingEvent = (subCategory?: string) =>
@@ -55,17 +57,22 @@ export default function HomePage() {
   };
 
   const handleRegistrationSuccess = (newReg: Registration) => {
+    saveRecentPassId(newReg.id);
     setConfirmedRegistration(newReg);
   };
 
   return (
     <div className="relative min-h-screen bg-[#edf7ef] text-emerald-950">
       {/* Top Navbar */}
-      <Navbar onOpenRegister={handleOpenRegister} />
+      <Navbar
+        onOpenRegister={handleOpenRegister}
+        onOpenViewPass={() => setViewPassOpen(true)}
+      />
 
       {/* Hero Section */}
       <Hero
         onOpenRegister={handleOpenRegister}
+        onOpenViewPass={() => setViewPassOpen(true)}
         onViewEvent={(eventId) => {
           const ev = EVENTS.find((e) => e.id === eventId);
           if (ev) setSelectedEventForModal(ev);
@@ -478,6 +485,17 @@ export default function HomePage() {
       <TicketPassModal
         registration={confirmedRegistration}
         onClose={() => setConfirmedRegistration(null)}
+        onOpenChat={() => {
+          const el = document.getElementById('chat');
+          el?.scrollIntoView({ behavior: 'smooth' });
+        }}
+      />
+
+      <ViewPassModal
+        isOpen={viewPassOpen}
+        onClose={() => setViewPassOpen(false)}
+        onFound={(reg) => setConfirmedRegistration(reg)}
+        onOpenRegister={() => handleOpenRegister()}
       />
     </div>
   );

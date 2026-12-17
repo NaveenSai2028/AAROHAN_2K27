@@ -1,13 +1,14 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Sparkles, Menu, X } from 'lucide-react';
+import { Sparkles, Menu, X, Ticket } from 'lucide-react';
 
 interface NavbarProps {
   onOpenRegister: (eventId?: string) => void;
+  onOpenViewPass?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenRegister }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenViewPass }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -79,8 +80,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRegister }) => {
             ))}
           </nav>
 
-          {/* Action Button */}
-          <div className="hidden lg:flex items-center gap-3 flex-shrink-0">
+          {/* Action Buttons */}
+          <div className="hidden lg:flex items-center gap-2.5 flex-shrink-0">
+            {onOpenViewPass && (
+              <button
+                onClick={onOpenViewPass}
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-extrabold text-emerald-900 bg-white hover:bg-emerald-50 border border-[#b8dfbd] rounded-full transition-all hover:scale-105 shadow-sm whitespace-nowrap"
+              >
+                <Ticket className="w-4 h-4 text-emerald-700" />
+                View Pass
+              </button>
+            )}
             <button
               onClick={() => onOpenRegister()}
               className="relative inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold text-white transition-all duration-200 bg-gradient-to-r from-emerald-600 to-green-600 rounded-full hover:shadow-md hover:scale-105 active:scale-95 group shadow-sm whitespace-nowrap"
@@ -120,13 +130,27 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRegister }) => {
                   {link.label}
                 </a>
               ))}
-              <div className="pt-2 border-t border-emerald-100">
+              <div className="pt-2 border-t border-emerald-100 grid grid-cols-2 gap-2">
+                {onOpenViewPass && (
+                  <button
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onOpenViewPass();
+                    }}
+                    className="w-full flex items-center justify-center gap-1.5 py-3 text-center text-sm font-extrabold text-emerald-950 bg-[#edf7ef] border border-[#b8dfbd] rounded-xl shadow-sm"
+                  >
+                    <Ticket className="w-4 h-4 text-emerald-700" />
+                    View Pass
+                  </button>
+                )}
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
                     onOpenRegister();
                   }}
-                  className="w-full flex items-center justify-center gap-2 py-3 text-center text-sm font-bold text-white bg-gradient-to-r from-emerald-600 to-green-600 rounded-xl shadow-md"
+                  className={`w-full flex items-center justify-center gap-2 py-3 text-center text-sm font-bold text-white bg-gradient-to-r from-emerald-600 to-green-600 rounded-xl shadow-md ${
+                    onOpenViewPass ? '' : 'col-span-2'
+                  }`}
                 >
                   <Sparkles className="w-4 h-4 text-yellow-200" />
                   Register

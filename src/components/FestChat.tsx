@@ -281,7 +281,7 @@ export const FestChat: React.FC<FestChatProps> = ({
   };
 
   const handleDigitChange = (index: number, value: string) => {
-    const clean = value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+    const clean = value.replace(/\D/g, '');
     if (!clean) {
       const updated = [...pinDigits];
       updated[index] = '';
@@ -333,8 +333,7 @@ export const FestChat: React.FC<FestChatProps> = ({
     e.preventDefault();
     const pasted = e.clipboardData
       .getData('text')
-      .replace(/[^a-zA-Z0-9]/g, '')
-      .toUpperCase()
+      .replace(/\D/g, '')
       .slice(0, 6);
     if (!pasted) return;
     const updated = ['', '', '', '', '', ''];
@@ -351,9 +350,9 @@ export const FestChat: React.FC<FestChatProps> = ({
   };
 
   const verifyAndUnlockPin = async (pinString: string) => {
-    const clean = pinString.trim().toUpperCase();
+    const clean = pinString.replace(/\D/g, '');
     if (clean.length !== 6) {
-      triggerPinShake('Please enter all 6 characters/digits of your PIN.');
+      triggerPinShake('Please enter all 6 digits of your registered mobile number.');
       return;
     }
 
@@ -621,7 +620,7 @@ export const FestChat: React.FC<FestChatProps> = ({
           <p className="text-xs text-emerald-900/80 mt-1.5 leading-relaxed">
             {justUnlockedAnim
               ? 'Loading Official Announcements & Event Groups...'
-              : `Enter your 6-digit Chat PIN (last 6 digits of your 12-digit UTR or Registered Phone Number) to access Official Announcements & all ${EVENTS.length} Event Groups.`}
+              : `Enter your 6-digit Chat PIN (last 6 digits of your registered Lead or Team Member Mobile Number) to access Official Announcements & all ${EVENTS.length} Event Groups.`}
           </p>
 
           {/* 6-Digit PIN Boxes Form */}
@@ -640,7 +639,7 @@ export const FestChat: React.FC<FestChatProps> = ({
                     pinInputRefs.current[idx] = el;
                   }}
                   type="text"
-                  inputMode="text"
+                  inputMode="numeric"
                   maxLength={6}
                   value={digit}
                   onChange={(e) => handleDigitChange(idx, e.target.value)}

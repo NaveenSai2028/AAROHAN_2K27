@@ -38,14 +38,7 @@ export const TicketPassModal: React.FC<TicketPassModalProps> = ({
 
   const eventMeta = EVENTS.find((e) => e.id === registration.eventId);
 
-  const chatPin = (
-    registration.utrNumber &&
-    registration.utrNumber.length >= 6 &&
-    registration.utrNumber !== 'NOT-PROVIDED' &&
-    registration.utrNumber !== 'DESK-SPOT-PAY'
-      ? registration.utrNumber.slice(-6)
-      : registration.phone.replace(/\D/g, '').slice(-6)
-  ).toUpperCase();
+  const chatPin = registration.phone.replace(/\D/g, '').slice(-6);
 
   // Generate deterministic decorative barcode bars from Pass ID
   const barcodeBars = (registration.id + (registration.utrNumber || 'AAROHAN'))
@@ -358,7 +351,7 @@ export const TicketPassModal: React.FC<TicketPassModalProps> = ({
                   </div>
 
                   <p className="text-[10px] text-emerald-100 leading-tight font-medium">
-                    Enter these 6 digits in <strong>Fest Chat</strong> to join event groups &amp; updates.
+                    Last 6 digits of Lead or Team Member mobile number unlocks <strong>Fest Chat</strong>.
                   </p>
                 </div>
               </div>

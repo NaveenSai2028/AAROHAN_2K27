@@ -97,10 +97,10 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     name: '',
     email: '',
     phone: '',
-    college: 'Mother Theresa Institute of Engineering and Technology',
+    college: '',
     customCollege: '',
-    department: DEPARTMENTS[0],
-    year: '3rd Year',
+    department: '',
+    year: '',
     rollNo: '',
     teamName: '',
     utrNumber: '',
@@ -252,15 +252,30 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
       return;
     }
 
+    if (!formData.college) {
+      setErrorMsg('Please select your College / Institution.');
+      return;
+    }
+
     if (formData.college === 'Other / External College' && !formData.customCollege.trim()) {
       setErrorMsg('Please enter your College / Institution name.');
       return;
     }
 
+    if (!formData.department) {
+      setErrorMsg('Please select your Department / Branch.');
+      return;
+    }
+
+    if (!formData.year) {
+      setErrorMsg('Please select your Year of Study.');
+      return;
+    }
+
     for (let i = 0; i < teamMembers.length; i++) {
       const m = teamMembers[i];
-      if (!m.name.trim() || !m.phone.trim()) {
-        setErrorMsg(`Please fill in Name and Phone number for Team Member #${i + 2}.`);
+      if (!m.name.trim() || m.phone.replace(/\D/g, '').length !== 10) {
+        setErrorMsg(`Please enter a valid Name and 10-digit Mobile Number for Team Member #${i + 2} (also unlocks Fest Chat).`);
         return;
       }
     }
@@ -559,7 +574,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   <input
                     type="text"
                     required
-                    placeholder="e.g. S. Harsha Vardhan"
+                    placeholder="Enter Name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-emerald-950 placeholder-gray-400 focus:outline-none focus:border-emerald-500"
@@ -574,7 +589,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     type="tel"
                     required
                     maxLength={10}
-                    placeholder="e.g. 9848012345"
+                    placeholder="Enter Phone Number"
                     value={formData.phone}
                     onChange={(e) =>
                       setFormData({ ...formData, phone: e.target.value.replace(/\D/g, '').slice(0, 10) })
@@ -590,7 +605,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   <input
                     type="text"
                     required
-                    placeholder="e.g. 23MT1A0501"
+                    placeholder="Enter Roll Number / Student ID"
                     value={formData.rollNo}
                     onChange={(e) => setFormData({ ...formData, rollNo: e.target.value })}
                     className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-emerald-950 placeholder-gray-400 focus:outline-none focus:border-emerald-500 uppercase"
@@ -604,7 +619,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   <input
                     type="email"
                     required
-                    placeholder="e.g. student@mtieat.org"
+                    placeholder="Enter Email Address"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-emerald-950 placeholder-gray-400 focus:outline-none focus:border-emerald-500"
@@ -616,12 +631,16 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     College / Institution Name <span className="text-red-500">*</span>
                   </label>
                   <select
+                    required
                     value={formData.college}
                     onChange={(e) => setFormData({ ...formData, college: e.target.value })}
-                    className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-emerald-950 font-medium focus:outline-none focus:border-emerald-500"
+                    className={`w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium focus:outline-none focus:border-emerald-500 ${
+                      formData.college ? 'text-emerald-950' : 'text-gray-400'
+                    }`}
                   >
+                    <option value="">Enter your College / Institution</option>
                     {COLLEGES_LIST.map((col) => (
-                      <option key={col} value={col}>
+                      <option key={col} value={col} className="text-emerald-950">
                         {col}
                       </option>
                     ))}
@@ -636,7 +655,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     <input
                       type="text"
                       required
-                      placeholder="e.g. S.V. University College of Engineering"
+                      placeholder="Enter your College / Institution Name"
                       value={formData.customCollege}
                       onChange={(e) => setFormData({ ...formData, customCollege: e.target.value })}
                       className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-emerald-950 placeholder-gray-400 focus:outline-none focus:border-emerald-500"
@@ -649,12 +668,16 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     Department / Branch <span className="text-red-500">*</span>
                   </label>
                   <select
+                    required
                     value={formData.department}
                     onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                    className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-emerald-950 font-medium focus:outline-none focus:border-emerald-500"
+                    className={`w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium focus:outline-none focus:border-emerald-500 ${
+                      formData.department ? 'text-emerald-950' : 'text-gray-400'
+                    }`}
                   >
+                    <option value="">Enter your Department</option>
                     {DEPARTMENTS.map((dept) => (
-                      <option key={dept} value={dept}>
+                      <option key={dept} value={dept} className="text-emerald-950">
                         {dept}
                       </option>
                     ))}
@@ -666,15 +689,19 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     Year of Study <span className="text-red-500">*</span>
                   </label>
                   <select
+                    required
                     value={formData.year}
                     onChange={(e) => setFormData({ ...formData, year: e.target.value })}
-                    className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-emerald-950 font-medium focus:outline-none focus:border-emerald-500"
+                    className={`w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium focus:outline-none focus:border-emerald-500 ${
+                      formData.year ? 'text-emerald-950' : 'text-gray-400'
+                    }`}
                   >
-                    <option value="1st Year">1st Year</option>
-                    <option value="2nd Year">2nd Year</option>
-                    <option value="3rd Year">3rd Year</option>
-                    <option value="4th Year">4th Year</option>
-                    <option value="Post Graduate (MCA / MBA / M.Tech)">Post Graduate (MCA / MBA / M.Tech)</option>
+                    <option value="">Enter Year of Study</option>
+                    <option value="1st Year" className="text-emerald-950">1st Year</option>
+                    <option value="2nd Year" className="text-emerald-950">2nd Year</option>
+                    <option value="3rd Year" className="text-emerald-950">3rd Year</option>
+                    <option value="4th Year" className="text-emerald-950">4th Year</option>
+                    <option value="Post Graduate (MCA / MBA / M.Tech)" className="text-emerald-950">Post Graduate (MCA / MBA / M.Tech)</option>
                   </select>
                 </div>
 
@@ -685,7 +712,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     </label>
                     <input
                       type="text"
-                      placeholder="e.g. Pixel Pioneers / Tech Titans"
+                      placeholder="Enter Team Name"
                       value={formData.teamName}
                       onChange={(e) => setFormData({ ...formData, teamName: e.target.value })}
                       className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-emerald-950 placeholder-gray-400 focus:outline-none focus:border-emerald-500"
@@ -731,7 +758,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                           <input
                             type="text"
                             required
-                            placeholder="Teammate Full Name"
+                            placeholder="Enter Member Name"
                             value={member.name}
                             onChange={(e) => handleMemberChange(idx, 'name', e.target.value)}
                             className="w-full bg-white border border-[#cbe9d0] rounded-xl px-3 py-1.5 text-xs text-emerald-950 placeholder-gray-400 focus:outline-none focus:border-emerald-500 font-medium"
@@ -746,9 +773,15 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                             type="tel"
                             required
                             maxLength={10}
-                            placeholder="Phone Number"
+                            placeholder="Enter Phone Number"
                             value={member.phone}
-                            onChange={(e) => handleMemberChange(idx, 'phone', e.target.value)}
+                            onChange={(e) =>
+                              handleMemberChange(
+                                idx,
+                                'phone',
+                                e.target.value.replace(/\D/g, '').slice(0, 10)
+                              )
+                            }
                             className="w-full bg-white border border-[#cbe9d0] rounded-xl px-3 py-1.5 text-xs text-emerald-950 placeholder-gray-400 focus:outline-none focus:border-emerald-500 font-medium"
                           />
                         </div>
@@ -759,7 +792,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                           </label>
                           <input
                             type="text"
-                            placeholder="Roll Number"
+                            placeholder="Enter Roll Number / ID"
                             value={member.rollNo || ''}
                             onChange={(e) => handleMemberChange(idx, 'rollNo', e.target.value)}
                             className="w-full bg-white border border-[#cbe9d0] rounded-xl px-3 py-1.5 text-xs text-emerald-950 placeholder-gray-400 focus:outline-none focus:border-emerald-500 uppercase font-medium"
@@ -931,7 +964,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                       type="text"
                       required
                       maxLength={12}
-                      placeholder="Enter unique 12-digit UTR (e.g. 412093847291)"
+                      placeholder="Enter 12-Digit UTR Number"
                       value={formData.utrNumber}
                       onChange={(e) => handleUtrInput(e.target.value)}
                       onPaste={(e) => {

@@ -6,13 +6,13 @@ export const dynamic = 'force-dynamic';
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const pin = String(body?.pin || '').trim();
+    const pin = String(body?.pin || '').replace(/\D/g, '');
 
     if (pin.length !== 6) {
       return NextResponse.json(
         {
           success: false,
-          error: 'Please enter a valid 6-digit PIN (last 6 digits of your UTR or registered phone number).',
+          error: 'Please enter a valid 6-digit PIN (last 6 digits of your registered mobile number).',
         },
         { status: 400 }
       );
@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: 'Invalid PIN. No registration found matching those last 6 digits. Please register first or verify your UTR/phone number.',
+          error: 'Invalid PIN. Enter the last 6 digits of a registered Lead or Team Member mobile number.',
         },
         { status: 401 }
       );

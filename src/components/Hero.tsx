@@ -1,16 +1,15 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Calendar, Sparkles, ArrowRight, Gamepad2, Bot, Info, Ticket } from 'lucide-react';
+import { Calendar, Sparkles, ArrowRight, Gamepad2, Bot, Info, MessageSquare } from 'lucide-react';
 import { EVENTS } from '@/data/events';
 
 interface HeroProps {
   onOpenRegister: (eventId?: string) => void;
   onViewEvent?: (eventId: string) => void;
-  onOpenViewPass?: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onViewEvent, onOpenViewPass }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onViewEvent }) => {
   const targetDate = new Date('2027-01-22T09:00:00+05:30').getTime();
 
   const [timeLeft, setTimeLeft] = useState({
@@ -171,7 +170,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onViewEvent, onOpenV
             </div>
 
             {/* Call to Actions */}
-            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
               <button
                 onClick={() => onOpenRegister()}
                 className="w-full sm:w-auto px-7 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-emerald-600 to-green-600 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 group"
@@ -181,21 +180,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onViewEvent, onOpenV
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
 
-              {onOpenViewPass && (
-                <button
-                  onClick={onOpenViewPass}
-                  className="w-full sm:w-auto px-6 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-emerald-950 font-black text-sm sm:text-base shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2"
-                >
-                  <Ticket className="w-4 h-4 text-emerald-950" />
-                  View Pass
-                </button>
-              )}
-
               <a
-                href="#events"
-                className="w-full sm:w-auto px-6 py-3 sm:py-3.5 rounded-full bg-white hover:bg-emerald-50 border border-[#b8dfbd] text-emerald-900 font-bold text-sm sm:text-base transition-all hover:scale-105 shadow-sm flex items-center justify-center gap-2"
+                href="#chat"
+                className="w-full sm:w-auto px-7 py-3 sm:py-3.5 rounded-full bg-white hover:bg-emerald-50 border border-[#b8dfbd] text-emerald-900 font-bold text-sm sm:text-base transition-all hover:scale-105 shadow-sm flex items-center justify-center gap-2"
               >
-                Explore All {EVENTS.length} Events
+                <MessageSquare className="w-4 h-4 text-emerald-700" />
+                View Chat
               </a>
             </div>
           </div>

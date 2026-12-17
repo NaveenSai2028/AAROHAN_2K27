@@ -301,31 +301,26 @@ export async function verifyRegistrationPin(pin: string): Promise<{
   eventId: string;
   eventName: string;
 } | null> {
-  const cleanPin = (pin || '').trim().toUpperCase();
+  const cleanPin = (pin || '').replace(/\D/g, '');
   if (cleanPin.length !== 6) return null;
 
   const regs = await getRegistrations();
 
   for (const reg of regs) {
-    const cleanUtr = (reg.utrNumber || '').replace(/\s+/g, '').toUpperCase();
-    const utrLast6 = cleanUtr.length >= 6 && cleanUtr !== 'NOT-PROVIDED' ? cleanUtr.slice(-6) : '';
+    if (reg.paymentStatus === 'rejected') continue;
 
     const cleanPhone = (reg.phone || '').replace(/\D/g, '');
-    const phoneLast6 = cleanPhone.length >= 6 ? cleanPhone.slice(-6) : '';
+    const leadMatch = cleanPhone.length >= 6 && cleanPhone.slice(-6) === cleanPin;
 
-    const teammateMatch = (reg.teamMembers || []).some((m) => {
+    const matchedMember = (reg.teamMembers || []).find((m) => {
       const mPhone = (m.phone || '').replace(/\D/g, '');
       return mPhone.length >= 6 && mPhone.slice(-6) === cleanPin;
     });
 
-    if (
-      (utrLast6 && utrLast6 === cleanPin) ||
-      (phoneLast6 && phoneLast6 === cleanPin) ||
-      teammateMatch
-    ) {
+    if (leadMatch || matchedMember) {
       return {
         id: reg.id,
-        name: reg.name,
+        name: leadMatch ? reg.name : (matchedMember?.name || reg.name),
         eventId: reg.eventId,
         eventName: reg.eventName,
       };

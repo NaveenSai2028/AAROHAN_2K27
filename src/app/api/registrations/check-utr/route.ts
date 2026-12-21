@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getRegistrations } from '@/lib/db';
+import { checkUtrExists } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,12 +12,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ success: true, exists: false });
     }
 
-    const registrations = await getRegistrations();
-    const exists = registrations.some(
-      (reg) =>
-        reg.paymentStatus !== 'rejected' &&
-        (reg.utrNumber || '').trim().toUpperCase() === rawUtr
-    );
+    const exists = await checkUtrExists(rawUtr);
 
     return NextResponse.json({ success: true, exists });
   } catch (err) {

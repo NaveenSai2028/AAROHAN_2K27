@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createRegistration, getRegistrations, getAdminStats } from '@/lib/db';
+import { createRegistration, getRegistrations, getAdminStats, checkUtrExists } from '@/lib/db';
 import { EVENTS } from '@/data/events';
 import { EventCategory } from '@/lib/types';
 
@@ -95,12 +95,7 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      const existingRegs = await getRegistrations();
-      const duplicateUtr = existingRegs.some(
-        (reg) =>
-          reg.paymentStatus !== 'rejected' &&
-          (reg.utrNumber || '').trim().toUpperCase() === cleanUtr
-      );
+      const duplicateUtr = await checkUtrExists(cleanUtr);
 
       if (duplicateUtr) {
         return NextResponse.json(
@@ -143,6 +138,16 @@ export async function POST(request: NextRequest) {
       { status: 201 }
     );
   } catch (error) {
+    if (error instanceof Error && error.message === 'DUPLICATE_UTR') {
+      return NextResponse.json(
+        {
+          success: false,
+          error:
+            'This 12-digit UTR number has already been submitted for a registration. Same UTR cannot be reused.',
+        },
+        { status: 409 }
+      );
+    }
     console.error('Error creating registration:', error);
     return NextResponse.json(
       { success: false, error: 'Failed to submit registration' },

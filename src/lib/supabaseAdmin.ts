@@ -1,0 +1,35 @@
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
+
+let cachedAdminClient: SupabaseClient | null = null;
+
+export function isSupabaseConfigured(): boolean {
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const secretKey =
+    process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  return Boolean(url && secretKey);
+}
+
+/**
+ * Server-side Supabase client using the Secret / Service Role key.
+ * NEVER import or expose this in Client Components.
+ */
+export function getSupabaseAdmin(): SupabaseClient | null {
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const secretKey =
+    process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (!url || !secretKey) {
+    return null;
+  }
+
+  if (!cachedAdminClient) {
+    cachedAdminClient = createClient(url, secretKey, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+      },
+    });
+  }
+
+  return cachedAdminClient;
+}

@@ -214,19 +214,58 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     setTeamMembers(updated);
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      if (file.size > 5 * 1024 * 1024) {
-        setErrorMsg('Payment screenshot size must be less than 5MB.');
-        return;
-      }
+  const compressReceiptImage = (file: File): Promise<string> =>
+    new Promise((resolve, reject) => {
       const reader = new FileReader();
-      reader.onloadend = () => {
-        setPaymentScreenshot(reader.result as string);
-        setErrorMsg(null);
+      reader.onerror = () => reject(new Error('Failed to read image file.'));
+      reader.onload = () => {
+        const resultStr = String(reader.result || '');
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 1080;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width >= height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            resolve(resultStr);
+            return;
+          }
+          ctx.drawImage(img, 0, 0, width, height);
+          const compressed = canvas.toDataURL('image/jpeg', 0.78);
+          resolve(compressed.length < resultStr.length ? compressed : resultStr);
+        };
+        img.onerror = () => resolve(resultStr);
+        img.src = resultStr;
       };
       reader.readAsDataURL(file);
+    });
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.size > 10 * 1024 * 1024) {
+      setErrorMsg('Payment screenshot size must be less than 10MB.');
+      return;
+    }
+
+    try {
+      const optimizedDataUrl = await compressReceiptImage(file);
+      setPaymentScreenshot(optimizedDataUrl);
+      setErrorMsg(null);
+    } catch {
+      setErrorMsg('Unable to process payment screenshot. Please try another image.');
     }
   };
 

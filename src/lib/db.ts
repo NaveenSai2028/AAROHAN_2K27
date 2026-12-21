@@ -1,16 +1,63 @@
 import fs from 'fs';
 import path from 'path';
-import { Registration, AdminStats, EventCategory } from './types';
+import { Registration, AdminStats, EventCategory, TeamMember } from './types';
 import { EVENTS } from '@/data/events';
+import { getSupabaseAdmin } from './supabaseAdmin';
 
-// In-memory store (shared across serverless requests in same instance)
+// In-memory store (fallback when Supabase env vars are not configured)
 let memoryRegistrations: Registration[] | null = null;
 
-// File path for local persistent storage
+// File path for local persistent fallback storage
 const DATA_DIR = path.join(process.cwd(), 'data');
 const DATA_FILE = path.join(DATA_DIR, 'registrations.json');
 
-// Initial seed data with realistic registrations from Mother Theresa Institute & surrounding engineering colleges
+interface SupabaseRegistrationRow {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  college: string;
+  department: string;
+  year: string;
+  roll_no: string;
+  event_id: string;
+  event_name: string;
+  event_category: EventCategory;
+  team_name: string | null;
+  team_members: TeamMember[] | null;
+  amount: number;
+  payment_status: 'pending' | 'verified' | 'rejected';
+  utr_number: string;
+  payment_screenshot: string | null;
+  notes: string | null;
+  created_at: string;
+}
+
+function rowToRegistration(row: SupabaseRegistrationRow): Registration {
+  return {
+    id: row.id,
+    name: row.name,
+    email: row.email,
+    phone: row.phone,
+    college: row.college,
+    department: row.department,
+    year: row.year,
+    rollNo: row.roll_no,
+    eventId: row.event_id,
+    eventName: row.event_name,
+    eventCategory: row.event_category,
+    teamName: row.team_name || undefined,
+    teamMembers: Array.isArray(row.team_members) ? row.team_members : [],
+    amount: row.amount,
+    paymentStatus: row.payment_status,
+    utrNumber: row.utr_number,
+    paymentScreenshot: row.payment_screenshot || undefined,
+    notes: row.notes || undefined,
+    createdAt: row.created_at,
+  };
+}
+
+// Initial seed data (used only in local fallback mode when no data file exists)
 const INITIAL_SEEDS: Registration[] = [
   {
     id: 'ARH-26-8012',
@@ -27,7 +74,7 @@ const INITIAL_SEEDS: Registration[] = [
     teamName: 'Pixel Pioneers',
     teamMembers: [
       { name: 'K. Sai Charan', phone: '9848011223', rollNo: '23MT1A0542' },
-      { name: 'V. Naveen Kumar', phone: '9848099887', rollNo: '23MT1A0556' }
+      { name: 'V. Naveen Kumar', phone: '9848099887', rollNo: '23MT1A0556' },
     ],
     amount: 100,
     paymentStatus: 'verified',
@@ -35,122 +82,8 @@ const INITIAL_SEEDS: Registration[] = [
     createdAt: new Date(Date.now() - 3600000 * 24 * 2).toISOString(),
     notes: 'Paid via PhonePe - Verified by Accounts desk',
   },
-  {
-    id: 'ARH-26-8045',
-    name: 'P. Bhavana Reddy',
-    email: 'bhavana.reddy@gmail.com',
-    phone: '9700144556',
-    college: 'Sreenivasa Institute of Technology and Management Studies (SITAMS)',
-    department: 'Artificial Intelligence & Data Science',
-    year: '4th Year',
-    rollNo: '21SIT0512',
-    eventId: 'ai-visual-generation',
-    eventName: 'AI Visual Generation',
-    eventCategory: 'technical',
-    teamMembers: [],
-    amount: 100,
-    paymentStatus: 'verified',
-    utrNumber: 'UTR412884729102',
-    createdAt: new Date(Date.now() - 3600000 * 18).toISOString(),
-    notes: 'Google Pay transaction confirmed',
-  },
-  {
-    id: 'ARH-26-8091',
-    name: 'D. Vinay Kumar',
-    email: 'vinaykumar.d@mtiet.edu.in',
-    phone: '9502033445',
-    college: 'Mother Theresa Institute of Engineering and Technology',
-    department: 'Electronics & Communication Engineering',
-    year: '2nd Year',
-    rollNo: '24MT1A0419',
-    eventId: 'treasure-hunt',
-    eventName: 'Treasure Hunt',
-    eventCategory: 'non-technical',
-    teamName: 'Shadow Hunters',
-    teamMembers: [
-      { name: 'D. Vinay Kumar', phone: '9502033445', rollNo: '24MT1A0419' },
-      { name: 'M. Harish', phone: '9502011223', rollNo: '24MT1A0433' },
-      { name: 'R. Gopi', phone: '9502088776', rollNo: '24MT1A0408' },
-      { name: 'S. Tharun', phone: '9502044551', rollNo: '24MT1A0452' }
-    ],
-    amount: 100,
-    paymentStatus: 'verified',
-    utrNumber: 'UTR413992817263',
-    createdAt: new Date(Date.now() - 3600000 * 12).toISOString(),
-  },
-  {
-    id: 'ARH-26-8114',
-    name: 'M. Shiva Shankar',
-    email: 'shivashankar@gmail.com',
-    phone: '8008033441',
-    college: 'Kuppam Engineering College (KEC)',
-    department: 'Mechanical Engineering',
-    year: '3rd Year',
-    rollNo: '23KEC0311',
-    eventId: 'free-fire',
-    eventName: 'Free Fire',
-    eventCategory: 'non-technical',
-    teamName: 'GodLike Squad',
-    teamMembers: [
-      { name: 'M. Shiva Shankar', phone: '8008033441', rollNo: '23KEC0311' },
-      { name: 'T. Charan', phone: '8008033442', rollNo: '23KEC0312' },
-      { name: 'K. Balaji', phone: '8008033443', rollNo: '23KEC0313' },
-      { name: 'P. Sanjay', phone: '8008033444', rollNo: '23KEC0314' }
-    ],
-    amount: 100,
-    paymentStatus: 'pending',
-    utrNumber: 'UTR414002938174',
-    createdAt: new Date(Date.now() - 3600000 * 4).toISOString(),
-    notes: 'Awaiting UTR payment confirmation',
-  },
-  {
-    id: 'ARH-26-8150',
-    name: 'G. Tharun Kumar',
-    email: 'tharun.g@mtiet.edu.in',
-    phone: '8919022334',
-    college: 'Mother Theresa Institute of Engineering and Technology',
-    department: 'Computer Science & Engineering',
-    year: '3rd Year',
-    rollNo: '23MT1A0518',
-    eventId: 'project-expo',
-    eventName: 'Project Expo',
-    eventCategory: 'technical',
-    teamName: 'AgroSense AI',
-    teamMembers: [
-      { name: 'G. Tharun Kumar', phone: '8919022334', rollNo: '23MT1A0518' },
-      { name: 'A. Divya', phone: '8919055443', rollNo: '23MT1A0504' },
-      { name: 'N. Rajesh', phone: '8919077665', rollNo: '23MT1A0539' }
-    ],
-    amount: 100,
-    paymentStatus: 'verified',
-    utrNumber: 'UTR414110928374',
-    createdAt: new Date(Date.now() - 3600000 * 2).toISOString(),
-  },
-  {
-    id: 'ARH-26-8188',
-    name: 'R. Pradeep',
-    email: 'pradeep.r@gmail.com',
-    phone: '8897044332',
-    college: 'Sri Venkateswara College of Engineering (SVCE Tirupati)',
-    department: 'Electronics & Communication Engineering',
-    year: '4th Year',
-    rollNo: '21SVC0432',
-    eventId: 'cinema-quiz',
-    eventName: 'Cinema Quiz',
-    eventCategory: 'non-technical',
-    teamName: 'Blockbuster Boys',
-    teamMembers: [
-      { name: 'R. Pradeep', phone: '8897044332', rollNo: '21SVC0432' },
-      { name: 'K. Mahesh', phone: '8897088990', rollNo: '21SVC0455' }
-    ],
-    amount: 100,
-    paymentStatus: 'verified',
-    utrNumber: 'UTR414229102938',
-    createdAt: new Date(Date.now() - 3600000 * 1).toISOString(),
-  }
 ];
 
-// Helper to ensure file exists
 function loadFromFile(): Registration[] {
   try {
     if (fs.existsSync(DATA_FILE)) {
@@ -177,7 +110,6 @@ function saveToFile(data: Registration[]): void {
   }
 }
 
-// Memory singleton initialized on first use
 function getStore(): Registration[] {
   if (!memoryRegistrations) {
     memoryRegistrations = loadFromFile();
@@ -186,12 +118,75 @@ function getStore(): Registration[] {
 }
 
 export async function getRegistrations(): Promise<Registration[]> {
+  const supabase = getSupabaseAdmin();
+  if (supabase) {
+    const { data, error } = await supabase
+      .from('registrations')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.error('Supabase getRegistrations error:', error);
+      throw new Error('Failed to fetch registrations from database');
+    }
+
+    return (data as SupabaseRegistrationRow[]).map(rowToRegistration);
+  }
+
   const store = getStore();
-  // Return descending by creation date
-  return [...store].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  return [...store].sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  );
+}
+
+export async function checkUtrExists(utr: string): Promise<boolean> {
+  const cleanUtr = (utr || '').trim().toUpperCase();
+  if (!cleanUtr || cleanUtr === 'DESK-SPOT-PAY' || cleanUtr === 'NOT-PROVIDED') {
+    return false;
+  }
+
+  const supabase = getSupabaseAdmin();
+  if (supabase) {
+    const { data, error } = await supabase
+      .from('registrations')
+      .select('id, utr_number, payment_status')
+      .neq('payment_status', 'rejected')
+      .ilike('utr_number', cleanUtr)
+      .limit(1);
+
+    if (error) {
+      console.error('Supabase checkUtrExists error:', error);
+      throw new Error('Failed to verify UTR uniqueness');
+    }
+
+    return Array.isArray(data) && data.length > 0;
+  }
+
+  const store = getStore();
+  return store.some(
+    (reg) =>
+      reg.paymentStatus !== 'rejected' &&
+      (reg.utrNumber || '').trim().toUpperCase() === cleanUtr
+  );
 }
 
 export async function getRegistrationById(id: string): Promise<Registration | null> {
+  const supabase = getSupabaseAdmin();
+  if (supabase) {
+    const { data, error } = await supabase
+      .from('registrations')
+      .select('*')
+      .eq('id', id)
+      .maybeSingle();
+
+    if (error) {
+      console.error('Supabase getRegistrationById error:', error);
+      throw new Error('Failed to fetch registration');
+    }
+
+    return data ? rowToRegistration(data as SupabaseRegistrationRow) : null;
+  }
+
   const store = getStore();
   return store.find((r) => r.id === id) || null;
 }
@@ -199,9 +194,6 @@ export async function getRegistrationById(id: string): Promise<Registration | nu
 export async function createRegistration(
   input: Omit<Registration, 'id' | 'createdAt'>
 ): Promise<Registration> {
-  const store = getStore();
-  
-  // Generate distinct ID like ARH-26-XXXX
   const randomSuffix = Math.floor(1000 + Math.random() * 9000);
   const newRegistration: Registration = {
     ...input,
@@ -209,6 +201,46 @@ export async function createRegistration(
     createdAt: new Date().toISOString(),
   };
 
+  const supabase = getSupabaseAdmin();
+  if (supabase) {
+    const { data, error } = await supabase
+      .from('registrations')
+      .insert({
+        id: newRegistration.id,
+        name: newRegistration.name,
+        email: newRegistration.email,
+        phone: newRegistration.phone,
+        college: newRegistration.college,
+        department: newRegistration.department,
+        year: newRegistration.year,
+        roll_no: newRegistration.rollNo,
+        event_id: newRegistration.eventId,
+        event_name: newRegistration.eventName,
+        event_category: newRegistration.eventCategory,
+        team_name: newRegistration.teamName || null,
+        team_members: newRegistration.teamMembers || [],
+        amount: newRegistration.amount,
+        payment_status: newRegistration.paymentStatus,
+        utr_number: newRegistration.utrNumber,
+        payment_screenshot: newRegistration.paymentScreenshot || null,
+        notes: newRegistration.notes || null,
+        created_at: newRegistration.createdAt,
+      })
+      .select('*')
+      .single();
+
+    if (error) {
+      if (error.code === '23505') {
+        throw new Error('DUPLICATE_UTR');
+      }
+      console.error('Supabase createRegistration error:', error);
+      throw new Error('Failed to save registration to database');
+    }
+
+    return rowToRegistration(data as SupabaseRegistrationRow);
+  }
+
+  const store = getStore();
   store.unshift(newRegistration);
   memoryRegistrations = store;
   saveToFile(store);
@@ -220,6 +252,23 @@ export async function updateRegistrationStatus(
   id: string,
   status: 'pending' | 'verified' | 'rejected'
 ): Promise<Registration | null> {
+  const supabase = getSupabaseAdmin();
+  if (supabase) {
+    const { data, error } = await supabase
+      .from('registrations')
+      .update({ payment_status: status })
+      .eq('id', id)
+      .select('*')
+      .maybeSingle();
+
+    if (error) {
+      console.error('Supabase updateRegistrationStatus error:', error);
+      throw new Error('Failed to update registration status');
+    }
+
+    return data ? rowToRegistration(data as SupabaseRegistrationRow) : null;
+  }
+
   const store = getStore();
   const index = store.findIndex((r) => r.id === id);
   if (index === -1) return null;
@@ -232,6 +281,22 @@ export async function updateRegistrationStatus(
 }
 
 export async function deleteRegistration(id: string): Promise<boolean> {
+  const supabase = getSupabaseAdmin();
+  if (supabase) {
+    const { data, error } = await supabase
+      .from('registrations')
+      .delete()
+      .eq('id', id)
+      .select('id');
+
+    if (error) {
+      console.error('Supabase deleteRegistration error:', error);
+      throw new Error('Failed to delete registration');
+    }
+
+    return Array.isArray(data) && data.length > 0;
+  }
+
   const store = getStore();
   const index = store.findIndex((r) => r.id === id);
   if (index === -1) return false;
@@ -247,8 +312,7 @@ export async function getAdminStats(): Promise<AdminStats> {
   const regs = await getRegistrations();
 
   const totalRegistrations = regs.length;
-  
-  // Total participants counts individual head counts (lead participant + team members)
+
   const totalParticipants = regs.reduce((sum, r) => {
     const teamCount = r.teamMembers && r.teamMembers.length > 0 ? r.teamMembers.length : 1;
     return sum + teamCount;
@@ -265,7 +329,6 @@ export async function getAdminStats(): Promise<AdminStats> {
   const technicalCount = regs.filter((r) => r.eventCategory === 'technical').length;
   const nonTechnicalCount = regs.filter((r) => r.eventCategory === 'non-technical').length;
 
-  // Breakdown per event
   const eventBreakdown = EVENTS.map((event) => {
     const eventRegs = regs.filter((r) => r.eventId === event.id);
     const count = eventRegs.length;
@@ -304,6 +367,50 @@ export async function verifyRegistrationPin(pin: string): Promise<{
   const cleanPin = (pin || '').replace(/\D/g, '');
   if (cleanPin.length !== 6) return null;
 
+  const supabase = getSupabaseAdmin();
+  if (supabase) {
+    // Select only minimal fields needed for PIN matching (skips heavy payment_screenshot)
+    const { data, error } = await supabase
+      .from('registrations')
+      .select('id, name, phone, event_id, event_name, team_members, payment_status')
+      .neq('payment_status', 'rejected')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.error('Supabase verifyRegistrationPin error:', error);
+      return null;
+    }
+
+    for (const row of (data || []) as Array<{
+      id: string;
+      name: string;
+      phone: string;
+      event_id: string;
+      event_name: string;
+      team_members: TeamMember[] | null;
+      payment_status: string;
+    }>) {
+      const cleanPhone = (row.phone || '').replace(/\D/g, '');
+      const leadMatch = cleanPhone.length >= 6 && cleanPhone.slice(-6) === cleanPin;
+
+      const matchedMember = (Array.isArray(row.team_members) ? row.team_members : []).find((m) => {
+        const mPhone = (m.phone || '').replace(/\D/g, '');
+        return mPhone.length >= 6 && mPhone.slice(-6) === cleanPin;
+      });
+
+      if (leadMatch || matchedMember) {
+        return {
+          id: row.id,
+          name: leadMatch ? row.name : matchedMember?.name || row.name,
+          eventId: row.event_id,
+          eventName: row.event_name,
+        };
+      }
+    }
+
+    return null;
+  }
+
   const regs = await getRegistrations();
 
   for (const reg of regs) {
@@ -320,7 +427,7 @@ export async function verifyRegistrationPin(pin: string): Promise<{
     if (leadMatch || matchedMember) {
       return {
         id: reg.id,
-        name: leadMatch ? reg.name : (matchedMember?.name || reg.name),
+        name: leadMatch ? reg.name : matchedMember?.name || reg.name,
         eventId: reg.eventId,
         eventName: reg.eventName,
       };

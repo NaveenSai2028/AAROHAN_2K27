@@ -2,6 +2,9 @@
 
 import React, { useState, useEffect } from 'react';
 import {
+  Mail,
+  Send,
+  Phone,
   Lock,
   LogOut,
   Users,
@@ -22,6 +25,10 @@ import {
 import { Registration, AdminStats } from '@/lib/types';
 import { EVENTS } from '@/data/events';
 import { FestChat } from '@/components/FestChat';
+import {
+  REJECTION_REASON_PRESETS,
+  RejectionReasonCode,
+} from '@/lib/emailPresets';
 
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
@@ -44,6 +51,20 @@ export default function AdminPage() {
   const [viewingRegistration, setViewingRegistration] = useState<Registration | null>(null);
   const [isManualModalOpen, setIsManualModalOpen] = useState<boolean>(false);
   const [expandedImage, setExpandedImage] = useState<string | null>(null);
+
+  // Status Decision + Reason + Brevo Email Modal State
+  const [statusModalTarget, setStatusModalTarget] = useState<{
+    reg: Registration;
+    status: 'verified' | 'rejected';
+  } | null>(null);
+  const [reasonCode, setReasonCode] = useState<RejectionReasonCode>('wrong_screenshot');
+  const [reasonText, setReasonText] = useState<string>('');
+  const [sendEmailOnUpdate, setSendEmailOnUpdate] = useState<boolean>(true);
+  const [statusUpdating, setStatusUpdating] = useState<boolean>(false);
+  const [toastBanner, setToastBanner] = useState<{
+    type: 'success' | 'warning';
+    text: string;
+  } | null>(null);
 
   // On-Spot Registration Form State
   const [manualForm, setManualForm] = useState({
@@ -108,12 +129,38 @@ export default function AdminPage() {
     }
   };
 
-  const handleUpdateStatus = async (id: string, newStatus: 'verified' | 'pending' | 'rejected') => {
+  const openStatusDecisionModal = (reg: Registration, targetStatus: 'verified' | 'rejected') => {
+    setStatusModalTarget({ reg, status: targetStatus });
+    setSendEmailOnUpdate(true);
+    if (targetStatus === 'verified') {
+      setReasonText('Payment verified & Digital VIP E-Pass confirmed.');
+    } else {
+      setReasonCode('wrong_screenshot');
+      setReasonText(REJECTION_REASON_PRESETS.wrong_screenshot.defaultText);
+    }
+  };
+
+  const handleUpdateStatus = async (
+    id: string,
+    newStatus: 'verified' | 'pending' | 'rejected',
+    options?: {
+      reasonCode?: RejectionReasonCode;
+      reasonText?: string;
+      sendEmail?: boolean;
+    }
+  ) => {
+    setStatusUpdating(true);
     try {
       const res = await fetch('/api/admin/status', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id, status: newStatus }),
+        body: JSON.stringify({
+          id,
+          status: newStatus,
+          reasonCode: options?.reasonCode,
+          reasonText: options?.reasonText,
+          sendEmail: options?.sendEmail ?? true,
+        }),
       });
       const data = await res.json();
       if (data.success) {
@@ -121,9 +168,37 @@ export default function AdminPage() {
         if (viewingRegistration && viewingRegistration.id === id) {
           setViewingRegistration(data.registration);
         }
+        setStatusModalTarget(null);
+
+        if (newStatus === 'verified' || newStatus === 'rejected') {
+          if (data.emailResult?.sent) {
+            setToastBanner({
+              type: 'success',
+              text: `Status set to ${newStatus.toUpperCase()} & automated Brevo email sent to ${data.registration.email}.`,
+            });
+          } else if (data.emailResult?.reason === 'BREVO_NOT_CONFIGURED') {
+            setToastBanner({
+              type: 'warning',
+              text: `Status & reason saved! Add BREVO_API_KEY and BREVO_SENDER_EMAIL to auto-send emails.`,
+            });
+          } else if (options?.sendEmail === false) {
+            setToastBanner({
+              type: 'success',
+              text: `Status updated to ${newStatus.toUpperCase()} (email not sent per checkbox).`,
+            });
+          } else {
+            setToastBanner({
+              type: 'warning',
+              text: `Status & reason saved, but email failed (${data.emailResult?.reason || 'error'}).`,
+            });
+          }
+          setTimeout(() => setToastBanner(null), 6500);
+        }
       }
     } catch (err) {
       console.error('Error updating status:', err);
+    } finally {
+      setStatusUpdating(false);
     }
   };
 
@@ -157,6 +232,7 @@ export default function AdminPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...manualForm,
+          skipInitialEmail: manualForm.paymentStatus === 'verified',
           teamMembers: [{ name: manualForm.name, phone: manualForm.phone, rollNo: manualForm.rollNo }],
         }),
       });
@@ -326,6 +402,27 @@ export default function AdminPage() {
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+        {toastBanner && (
+          <div
+            className={`p-3.5 rounded-2xl border text-xs font-bold flex items-center justify-between gap-3 shadow-sm ${
+              toastBanner.type === 'success'
+                ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                : 'bg-amber-50 border-amber-300 text-amber-900'
+            }`}
+          >
+            <div className="flex items-center gap-2">
+              <Mail className="w-4 h-4 flex-shrink-0" />
+              <span>{toastBanner.text}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setToastBanner(null)}
+              className="p-1 rounded-lg hover:bg-black/5"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
         {/* ADMIN CONSOLE SECTION SWITCHER */}
         <div className="flex flex-wrap items-center gap-2 bg-white p-1.5 rounded-2xl border border-[#cbe9d0] shadow-sm w-full sm:w-fit">
           <button
@@ -604,26 +701,40 @@ export default function AdminPage() {
                       </td>
 
                       <td className="py-3 px-3.5">
-                        <select
-                          value={r.paymentStatus}
-                          onChange={(e) =>
-                            handleUpdateStatus(
-                              r.id,
-                              e.target.value as 'verified' | 'pending' | 'rejected'
-                            )
-                          }
-                          className={`px-2 py-1 rounded-lg text-[10px] font-bold uppercase border focus:outline-none cursor-pointer ${
-                            r.paymentStatus === 'verified'
-                              ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                              : r.paymentStatus === 'pending'
-                              ? 'bg-amber-100 text-amber-800 border-amber-300'
-                              : 'bg-red-100 text-red-800 border-red-300'
-                          }`}
-                        >
-                          <option value="verified">Verified</option>
-                          <option value="pending">Pending</option>
-                          <option value="rejected">Rejected</option>
-                        </select>
+                        <div className="space-y-1 max-w-[200px]">
+                          <select
+                            value={r.paymentStatus}
+                            onChange={(e) => {
+                              const nextStatus = e.target.value as 'verified' | 'pending' | 'rejected';
+                              if (nextStatus === 'pending') {
+                                handleUpdateStatus(r.id, 'pending');
+                              } else {
+                                openStatusDecisionModal(r, nextStatus);
+                              }
+                            }}
+                            className={`px-2 py-1 rounded-lg text-[10px] font-bold uppercase border focus:outline-none cursor-pointer ${
+                              r.paymentStatus === 'verified'
+                                ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                                : r.paymentStatus === 'pending'
+                                ? 'bg-amber-100 text-amber-800 border-amber-300'
+                                : 'bg-red-100 text-red-800 border-red-300'
+                            }`}
+                          >
+                            <option value="verified">Verified</option>
+                            <option value="pending">Pending</option>
+                            <option value="rejected">Rejected</option>
+                          </select>
+                          {r.notes && (
+                            <p
+                              className={`text-[10px] leading-snug line-clamp-2 font-medium ${
+                                r.paymentStatus === 'rejected' ? 'text-red-700' : 'text-emerald-800/80'
+                              }`}
+                              title={r.notes}
+                            >
+                              {r.notes}
+                            </p>
+                          )}
+                        </div>
                       </td>
 
                       <td className="py-3 px-3.5 text-[11px] text-gray-500 whitespace-nowrap">
@@ -641,6 +752,18 @@ export default function AdminPage() {
                             title="View Full Details"
                           >
                             <Eye className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            onClick={() =>
+                              openStatusDecisionModal(
+                                r,
+                                r.paymentStatus === 'rejected' ? 'rejected' : 'verified'
+                              )
+                            }
+                            className="p-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100"
+                            title="Update Reason & Send Brevo Email"
+                          >
+                            <Mail className="w-3.5 h-3.5" />
                           </button>
                           <button
                             onClick={() => handleDeleteRegistration(r.id)}
@@ -733,19 +856,34 @@ export default function AdminPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <button
-                      onClick={() => handleUpdateStatus(viewingRegistration.id, 'verified')}
+                      onClick={() => openStatusDecisionModal(viewingRegistration, 'verified')}
                       className="px-3 py-1 rounded bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700"
                     >
-                      Mark Verified
+                      Verify &amp; Email
                     </button>
                     <button
-                      onClick={() => handleUpdateStatus(viewingRegistration.id, 'rejected')}
+                      onClick={() => openStatusDecisionModal(viewingRegistration, 'rejected')}
                       className="px-3 py-1 rounded bg-red-100 text-red-700 text-xs font-bold hover:bg-red-200"
                     >
-                      Reject
+                      Reject with Reason
                     </button>
                   </div>
                 </div>
+
+                {viewingRegistration.notes && (
+                  <div
+                    className={`p-2.5 rounded-xl border text-xs ${
+                      viewingRegistration.paymentStatus === 'rejected'
+                        ? 'bg-red-50 border-red-200 text-red-800'
+                        : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                    }`}
+                  >
+                    <span className="text-[10px] font-black uppercase tracking-wider block">
+                      Admin Verification / Rejection Reason:
+                    </span>
+                    <span className="font-semibold">{viewingRegistration.notes}</span>
+                  </div>
+                )}
 
                 {/* Uploaded Receipt Image */}
                 {viewingRegistration.paymentScreenshot && (
@@ -817,6 +955,164 @@ export default function AdminPage() {
           </div>
         </div>
       )}
+
+      {/* STATUS DECISION + REASON + BREVO EMAIL MODAL */}
+      {statusModalTarget && (() => {
+        const { reg, status } = statusModalTarget;
+        const ev = EVENTS.find((e) => e.id === reg.eventId);
+        const spocs = ev?.coordinators || [];
+
+        return (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+            <div className="w-full max-w-lg rounded-2xl bg-white border border-[#cbe9d0] overflow-hidden shadow-2xl">
+              <div
+                className={`p-4 sm:p-5 border-b flex items-center justify-between ${
+                  status === 'verified'
+                    ? 'bg-emerald-700 text-white border-emerald-800'
+                    : 'bg-red-700 text-white border-red-800'
+                }`}
+              >
+                <div>
+                  <span className="text-[10px] uppercase font-black tracking-wider opacity-85 block">
+                    {status === 'verified' ? 'Approve & Send VIP Confirmation' : 'Reject & Notify Issue'}
+                  </span>
+                  <h3 className="text-base sm:text-lg font-black">
+                    {reg.name} ({reg.id})
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setStatusModalTarget(null)}
+                  className="p-1.5 rounded-lg bg-black/20 hover:bg-black/30 text-white"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="p-5 space-y-4 text-xs text-emerald-950 max-h-[78vh] overflow-y-auto">
+                <div className="p-3 rounded-xl bg-[#f4fbf5] border border-[#cbe9d0] space-y-1">
+                  <div>
+                    <span className="font-bold text-emerald-800">Registered Email:</span>{' '}
+                    <span className="font-mono font-bold">{reg.email}</span>
+                  </div>
+                  <div>
+                    <span className="font-bold text-emerald-800">Event &amp; UTR:</span>{' '}
+                    <span className="font-bold">{reg.eventName}</span> •{' '}
+                    <span className="font-mono font-bold">{reg.utrNumber}</span>
+                  </div>
+                  {spocs.length > 0 && (
+                    <div className="pt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-emerald-900">
+                      <Phone className="w-3 h-3 text-emerald-700" />
+                      <span className="font-bold">Event SPOCs included in email:</span>
+                      <span>
+                        {spocs.map((c) => `${c.name} (${c.phone})`).join(', ')}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {status === 'rejected' && (
+                  <div className="space-y-2">
+                    <label className="text-xs font-black text-emerald-950 block">
+                      Select Rejection Reason (varies Brevo email template):
+                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      {(Object.keys(REJECTION_REASON_PRESETS) as RejectionReasonCode[]).map((code) => (
+                        <button
+                          key={code}
+                          type="button"
+                          onClick={() => {
+                            setReasonCode(code);
+                            if (REJECTION_REASON_PRESETS[code].defaultText) {
+                              setReasonText(REJECTION_REASON_PRESETS[code].defaultText);
+                            } else {
+                              setReasonText('');
+                            }
+                          }}
+                          className={`text-left px-3 py-2 rounded-xl border text-[11px] font-bold transition-all ${
+                            reasonCode === code
+                              ? 'bg-red-50 border-red-500 text-red-900 shadow-sm'
+                              : 'bg-white border-[#cbe9d0] text-emerald-900 hover:bg-emerald-50'
+                          }`}
+                        >
+                          {REJECTION_REASON_PRESETS[code].label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="space-y-1.5">
+                  <label className="text-xs font-black text-emerald-950 block">
+                    {status === 'verified'
+                      ? 'Confirmation Note (saved in Admin & included in email):'
+                      : 'Exact Reason Shown in Admin Panel & Email:'}
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={reasonText}
+                    onChange={(e) => setReasonText(e.target.value)}
+                    placeholder={
+                      status === 'verified'
+                        ? 'Enter confirmation note...'
+                        : 'Explain why this payment/UTR/screenshot failed verification...'
+                    }
+                    className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl p-3 text-xs text-emerald-950 focus:outline-none focus:border-emerald-600"
+                  />
+                </div>
+
+                <label className="flex items-center gap-2 p-3 rounded-xl bg-[#edf7ef] border border-[#cbe9d0] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={sendEmailOnUpdate}
+                    onChange={(e) => setSendEmailOnUpdate(e.target.checked)}
+                    className="w-4 h-4 text-emerald-600 rounded"
+                  />
+                  <span className="font-bold text-emerald-950">
+                    Auto-send Brevo email with Event SPOC contact details to {reg.email}
+                  </span>
+                </label>
+              </div>
+
+              <div className="p-4 bg-[#edf7ef] border-t border-[#cbe9d0] flex items-center justify-end gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setStatusModalTarget(null)}
+                  disabled={statusUpdating}
+                  className="px-4 py-2 rounded-xl bg-white border border-[#cbe9d0] text-emerald-900 font-bold text-xs"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  disabled={statusUpdating || (status === 'rejected' && !reasonText.trim())}
+                  onClick={() =>
+                    handleUpdateStatus(reg.id, status, {
+                      reasonCode: status === 'rejected' ? reasonCode : undefined,
+                      reasonText,
+                      sendEmail: sendEmailOnUpdate,
+                    })
+                  }
+                  className={`px-4 py-2 rounded-xl text-white font-black text-xs flex items-center gap-1.5 shadow-sm disabled:opacity-50 ${
+                    status === 'verified'
+                      ? 'bg-emerald-600 hover:bg-emerald-700'
+                      : 'bg-red-600 hover:bg-red-700'
+                  }`}
+                >
+                  <Send className="w-3.5 h-3.5" />
+                  <span>
+                    {statusUpdating
+                      ? 'Saving & Sending...'
+                      : status === 'verified'
+                      ? 'Verify & Send Email'
+                      : 'Reject & Send Reason Email'}
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* ON-SPOT MANUAL REGISTRATION MODAL */}
       {isManualModalOpen && (

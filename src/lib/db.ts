@@ -250,13 +250,21 @@ export async function createRegistration(
 
 export async function updateRegistrationStatus(
   id: string,
-  status: 'pending' | 'verified' | 'rejected'
+  status: 'pending' | 'verified' | 'rejected',
+  notes?: string
 ): Promise<Registration | null> {
   const supabase = getSupabaseAdmin();
   if (supabase) {
+    const updatePayload: { payment_status: 'pending' | 'verified' | 'rejected'; notes?: string | null } = {
+      payment_status: status,
+    };
+    if (notes !== undefined) {
+      updatePayload.notes = notes.trim() || null;
+    }
+
     const { data, error } = await supabase
       .from('registrations')
-      .update({ payment_status: status })
+      .update(updatePayload)
       .eq('id', id)
       .select('*')
       .maybeSingle();
@@ -274,6 +282,9 @@ export async function updateRegistrationStatus(
   if (index === -1) return null;
 
   store[index].paymentStatus = status;
+  if (notes !== undefined) {
+    store[index].notes = notes.trim() || undefined;
+  }
   memoryRegistrations = store;
   saveToFile(store);
 

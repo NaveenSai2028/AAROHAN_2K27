@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createRegistration, getRegistrations, getAdminStats, checkUtrExists } from '@/lib/db';
+import { sendRegistrationEmail, sendRegistrationEmailForRecord } from '@/lib/brevo';
 import { EVENTS } from '@/data/events';
 import { EventCategory } from '@/lib/types';
 
@@ -52,6 +53,7 @@ export async function POST(request: NextRequest) {
       utrNumber,
       paymentScreenshot,
       notes,
+      skipInitialEmail,
     } = body;
 
     // Basic validation
@@ -86,6 +88,18 @@ export async function POST(request: NextRequest) {
 
     if (cleanUtr !== 'DESK-SPOT-PAY') {
       if (!/^[A-Z0-9]{12}$/.test(cleanUtr)) {
+        await sendRegistrationEmail({
+          scenario: 'invalid_utr',
+          toEmail: email.trim().toLowerCase(),
+          toName: name.trim(),
+          eventId: event.id,
+          eventName: event.name,
+          amount: calculatedAmount,
+          utrNumber: cleanUtr,
+          phone: phone.trim(),
+          issueReason: `Your registration could not be submitted because the UTR code entered (${cleanUtr}) must be exactly 12 alphanumeric digits/characters (entered ${cleanUtr.length}).`,
+        });
+
         return NextResponse.json(
           {
             success: false,
@@ -98,6 +112,18 @@ export async function POST(request: NextRequest) {
       const duplicateUtr = await checkUtrExists(cleanUtr);
 
       if (duplicateUtr) {
+        await sendRegistrationEmail({
+          scenario: 'duplicate_upi',
+          toEmail: email.trim().toLowerCase(),
+          toName: name.trim(),
+          eventId: event.id,
+          eventName: event.name,
+          amount: calculatedAmount,
+          utrNumber: cleanUtr,
+          phone: phone.trim(),
+          issueReason: `Your submission was blocked because the 12-digit UTR number (${cleanUtr}) has already been used for another AAROHAN-2K27 registration.`,
+        });
+
         return NextResponse.json(
           {
             success: false,
@@ -129,10 +155,15 @@ export async function POST(request: NextRequest) {
       notes: notes ? notes.trim() : undefined,
     });
 
+    const emailResult = skipInitialEmail
+      ? { sent: false, reason: 'SKIPPED_BY_ADMIN_VERIFY' }
+      : await sendRegistrationEmailForRecord(newReg, 'registered_pending');
+
     return NextResponse.json(
       {
         success: true,
         registration: newReg,
+        emailResult,
         message: 'Registration created successfully',
       },
       { status: 201 }

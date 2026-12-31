@@ -29,6 +29,8 @@ interface SupabaseRegistrationRow {
   payment_status: 'pending' | 'verified' | 'rejected';
   utr_number: string;
   payment_screenshot: string | null;
+  scanner_id: string | null;
+  scanner_label: string | null;
   notes: string | null;
   created_at: string;
 }
@@ -52,6 +54,8 @@ function rowToRegistration(row: SupabaseRegistrationRow): Registration {
     paymentStatus: row.payment_status,
     utrNumber: row.utr_number,
     paymentScreenshot: row.payment_screenshot || undefined,
+    scannerId: row.scanner_id || undefined,
+    scannerLabel: row.scanner_label || undefined,
     notes: row.notes || undefined,
     createdAt: row.created_at,
   };
@@ -223,6 +227,8 @@ export async function createRegistration(
         payment_status: newRegistration.paymentStatus,
         utr_number: newRegistration.utrNumber,
         payment_screenshot: newRegistration.paymentScreenshot || null,
+        scanner_id: newRegistration.scannerId || null,
+        scanner_label: newRegistration.scannerLabel || null,
         notes: newRegistration.notes || null,
         created_at: newRegistration.createdAt,
       })

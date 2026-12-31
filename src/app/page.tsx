@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
   Search,
@@ -17,9 +17,14 @@ import { TicketPassModal } from '@/components/TicketPassModal';
 import { FestChat } from '@/components/FestChat';
 import { Footer } from '@/components/Footer';
 import { EVENTS } from '@/data/events';
-import { EventItem, Registration } from '@/lib/types';
+import { EventItem, FestConfig, Registration } from '@/lib/types';
+import {
+  getEffectiveFacultyCoordinator,
+  mergeEventsWithConfig,
+} from '@/lib/festConfigShared';
 
 export default function HomePage() {
+  const [festConfig, setFestConfig] = useState<FestConfig | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedEventForModal, setSelectedEventForModal] = useState<EventItem | null>(null);
@@ -28,10 +33,24 @@ export default function HomePage() {
   const [confirmedRegistration, setConfirmedRegistration] = useState<Registration | null>(null);
   const [scheduleDay, setScheduleDay] = useState<1 | 2>(1);
 
+  useEffect(() => {
+    fetch('/api/config')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.success && data.config) {
+          setFestConfig(data.config);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const dynamicEvents = mergeEventsWithConfig(EVENTS, festConfig);
+  const facultyCoordinator = getEffectiveFacultyCoordinator(festConfig);
+
   const isGamingEvent = (subCategory?: string) =>
     Boolean(subCategory?.includes('Esports') || subCategory?.includes('AR/VR'));
 
-  const filteredEvents = EVENTS.filter((event) => {
+  const filteredEvents = dynamicEvents.filter((event) => {
     const matchesCategory =
       selectedCategory === 'all'
         ? true
@@ -50,7 +69,7 @@ export default function HomePage() {
   });
 
   const handleOpenRegister = (eventId?: string) => {
-    setPreselectedEventId(eventId || EVENTS[0].id);
+    setPreselectedEventId(eventId || dynamicEvents[0].id);
     setRegisterModalOpen(true);
   };
 
@@ -65,9 +84,10 @@ export default function HomePage() {
 
       {/* Hero Section */}
       <Hero
+        events={dynamicEvents}
         onOpenRegister={handleOpenRegister}
         onViewEvent={(eventId) => {
-          const ev = EVENTS.find((e) => e.id === eventId);
+          const ev = dynamicEvents.find((e) => e.id === eventId);
           if (ev) setSelectedEventForModal(ev);
         }}
       />
@@ -458,7 +478,7 @@ export default function HomePage() {
 
       {/* Footer */}
       <div id="contact">
-        <Footer />
+        <Footer facultyCoordinator={facultyCoordinator} />
       </div>
 
       {/* Modals */}
@@ -473,11 +493,14 @@ export default function HomePage() {
         onClose={() => setRegisterModalOpen(false)}
         preselectedEventId={preselectedEventId}
         onSuccess={handleRegistrationSuccess}
+        events={dynamicEvents}
+        festConfig={festConfig}
       />
 
       <TicketPassModal
         registration={confirmedRegistration}
         onClose={() => setConfirmedRegistration(null)}
+        events={dynamicEvents}
         onOpenChat={() => {
           const el = document.getElementById('chat');
           el?.scrollIntoView({ behavior: 'smooth' });

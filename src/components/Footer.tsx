@@ -9,8 +9,17 @@ import {
   Globe,
   ExternalLink,
 } from 'lucide-react';
+import { FEST_DETAILS } from '@/data/events';
+import { FacultyCoordinatorConfig } from '@/lib/types';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  facultyCoordinator?: FacultyCoordinatorConfig;
+}
+
+export const Footer: React.FC<FooterProps> = ({ facultyCoordinator }) => {
+  const fc = facultyCoordinator?.name
+    ? facultyCoordinator
+    : FEST_DETAILS.facultyCoordinator;
   return (
     <footer className="relative bg-[#edf7ef] border-t border-[#c8e6cb] pt-10 pb-8 sm:pt-14 sm:pb-10 text-emerald-950 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -102,17 +111,17 @@ export const Footer: React.FC = () => {
             {/* Faculty Coordinator - Bold with larger font, no box */}
             <div className="pt-2 space-y-1">
               <span className="text-[11px] font-black uppercase tracking-wider text-emerald-800 block">
-                Faculty Coordinator:
+                {fc.role || 'Faculty Coordinator'}:
               </span>
               <p className="text-sm font-black text-emerald-950 leading-snug">
-                Dr. D. R. Srinivas
+                {fc.name}
               </p>
               <a
-                href="tel:+919494555001"
+                href={`tel:${fc.phone.replace(/\s+/g, '')}`}
                 className="inline-flex items-center gap-1.5 text-emerald-800 hover:text-emerald-950 font-black text-xs pt-0.5"
               >
                 <Phone className="w-3.5 h-3.5 text-emerald-600" />
-                <span>+91 94945 55001</span>
+                <span>{fc.phone}</span>
               </a>
             </div>
           </div>

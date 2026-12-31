@@ -17,13 +17,16 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { EVENTS } from '@/data/events';
-import { Registration, TeamMember } from '@/lib/types';
+import { EventItem, FestConfig, Registration, TeamMember } from '@/lib/types';
+import { getEffectiveEventScanner } from '@/lib/festConfigShared';
 
 interface RegistrationModalProps {
   isOpen: boolean;
   onClose: () => void;
   preselectedEventId?: string;
   onSuccess: (registration: Registration) => void;
+  events?: EventItem[];
+  festConfig?: FestConfig | null;
 }
 
 const COLLEGES_LIST = [
@@ -82,13 +85,16 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   onClose,
   preselectedEventId,
   onSuccess,
+  events = EVENTS,
+  festConfig,
 }) => {
   const [step, setStep] = useState<1 | 2>(1);
   const [selectedEventId, setSelectedEventId] = useState<string>(
-    preselectedEventId || EVENTS[0].id
+    preselectedEventId || events[0].id
   );
 
-  const currentEvent = EVENTS.find((e) => e.id === selectedEventId) || EVENTS[0];
+  const currentEvent = events.find((e) => e.id === selectedEventId) || events[0];
+  const activeScanner = getEffectiveEventScanner(festConfig, currentEvent.id);
 
   // Number of team members (default to event's minimum)
   const [memberCount, setMemberCount] = useState<number>(currentEvent.teamSize.min);
@@ -382,6 +388,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
           teamMembers: allMembersList,
           utrNumber: cleanUtr,
           paymentScreenshot: paymentScreenshot,
+          scannerId: activeScanner.scannerId,
+          scannerLabel: activeScanner.label,
         }),
       });
 
@@ -534,14 +542,14 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     className="w-full bg-[#f4fbf5] border border-[#cbe9d0] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-emerald-950 font-semibold focus:outline-none focus:border-emerald-500"
                   >
                     <optgroup label="Technical Events">
-                      {EVENTS.filter((e) => e.category === 'technical').map((e) => (
+                      {events.filter((e) => e.category === 'technical').map((e) => (
                         <option key={e.id} value={e.id}>
                           {e.name}
                         </option>
                       ))}
                     </optgroup>
                     <optgroup label="Non-Technical Events">
-                      {EVENTS.filter((e) => e.category === 'non-technical').map((e) => (
+                      {events.filter((e) => e.category === 'non-technical').map((e) => (
                         <option key={e.id} value={e.id}>
                           {e.name}
                         </option>
@@ -924,14 +932,18 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               <div className="flex flex-col items-center flex-shrink-0">
                 <div className="p-2.5 bg-white rounded-2xl border-2 border-emerald-600 shadow-md relative">
                   <img
-                    src="/payment-scanner.png"
-                    alt="PhonePe UPI Payment Scanner"
+                    src={activeScanner.imageData || '/payment-scanner.png'}
+                    alt={`${currentEvent.name} Payment Scanner`}
                     className="w-48 h-48 sm:w-52 sm:h-52 object-contain rounded-xl"
                   />
                 </div>
                 <span className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-black">
                   <QrCode className="w-3.5 h-3.5 text-emerald-700" />
                   Scan &amp; Pay ₹{dynamicFee}/-
+                </span>
+                <span className="mt-1 text-[10px] font-bold text-emerald-800 text-center">
+                  {activeScanner.label}
+                  {activeScanner.upiId ? ` • ${activeScanner.upiId}` : ''}
                 </span>
               </div>
 

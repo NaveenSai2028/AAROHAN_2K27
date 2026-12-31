@@ -1,5 +1,10 @@
 import { EVENTS, FEST_DETAILS } from '@/data/events';
 import { Registration } from '@/lib/types';
+import { getFestConfig } from '@/lib/configDb';
+import {
+  getEffectiveFacultyCoordinator,
+  mergeEventsWithConfig,
+} from '@/lib/festConfigShared';
 import {
   EmailScenario,
   RejectionReasonCode,
@@ -36,13 +41,17 @@ function escapeHtml(text: string): string {
     .replace(/"/g, '&quot;');
 }
 
-function buildScenarioContent(ctx: EmailContextInput) {
-  const event = EVENTS.find((e) => e.id === ctx.eventId);
+async function buildScenarioContent(ctx: EmailContextInput) {
+  const festConfig = await getFestConfig();
+  const mergedEvents = mergeEventsWithConfig(EVENTS, festConfig);
+  const faculty = getEffectiveFacultyCoordinator(festConfig);
+
+  const event = mergedEvents.find((e) => e.id === ctx.eventId);
   const spocs = event?.coordinators || [];
   const spocTextLines =
     spocs.length > 0
       ? spocs.map((c) => `${c.name} — ${c.phone}`).join(' | ')
-      : `${FEST_DETAILS.facultyCoordinator.name} — ${FEST_DETAILS.facultyCoordinator.phone}`;
+      : `${faculty.name} — ${faculty.phone}`;
 
   const spocHtmlList =
     spocs.length > 0
@@ -57,8 +66,8 @@ function buildScenarioContent(ctx: EmailContextInput) {
           )
           .join('')
       : `<li style="margin:4px 0;"><strong>${escapeHtml(
-          FEST_DETAILS.facultyCoordinator.name
-        )}</strong>: ${escapeHtml(FEST_DETAILS.facultyCoordinator.phone)}</li>`;
+          faculty.name
+        )}</strong>: ${escapeHtml(faculty.phone)}</li>`;
 
   const chatPin = ctx.phone ? ctx.phone.replace(/\D/g, '').slice(-6) : '';
   const venue = event?.venue || 'APJ / Vishveshwarya Block, MTIEAT';
@@ -218,8 +227,8 @@ function buildScenarioContent(ctx: EmailContextInput) {
           ${spocHtmlList}
         </ul>
         <p style="margin:8px 0 0;font-size:12px;color:#166534;">
-          Faculty Coordinator: ${escapeHtml(FEST_DETAILS.facultyCoordinator.name)} (${escapeHtml(
-    FEST_DETAILS.facultyCoordinator.phone
+          ${escapeHtml(faculty.role)}: ${escapeHtml(faculty.name)} (${escapeHtml(
+    faculty.phone
   )}) • Email: ${escapeHtml(FEST_DETAILS.email)}
         </p>
       </div>
@@ -243,7 +252,7 @@ function buildScenarioContent(ctx: EmailContextInput) {
     (ctx.utrNumber ? `UTR: ${ctx.utrNumber}\n` : '') +
     `Next Step: ${actionSteps}\n\n` +
     `${ctx.eventName} Event SPOC Contact(s): ${spocTextLines}\n` +
-    `Faculty Coordinator: ${FEST_DETAILS.facultyCoordinator.name} (${FEST_DETAILS.facultyCoordinator.phone})\n`;
+    `${faculty.role}: ${faculty.name} (${faculty.phone})\n`;
 
   return { subject, html, text };
 }
@@ -262,7 +271,7 @@ export async function sendRegistrationEmail(ctx: EmailContextInput): Promise<Bre
     return { sent: false, reason: 'BREVO_NOT_CONFIGURED' };
   }
 
-  const { subject, html, text } = buildScenarioContent(ctx);
+  const { subject, html, text } = await buildScenarioContent(ctx);
 
   try {
     const response = await fetch('https://api.brevo.com/v3/smtp/email', {

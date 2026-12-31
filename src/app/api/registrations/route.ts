@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createRegistration, getRegistrations, getAdminStats, checkUtrExists } from '@/lib/db';
+import { getFestConfig } from '@/lib/configDb';
+import { getEffectiveEventScanner } from '@/lib/festConfigShared';
 import { sendRegistrationEmail, sendRegistrationEmailForRecord } from '@/lib/brevo';
 import { EVENTS } from '@/data/events';
 import { EventCategory } from '@/lib/types';
@@ -52,6 +54,8 @@ export async function POST(request: NextRequest) {
       teamMembers,
       utrNumber,
       paymentScreenshot,
+      scannerId,
+      scannerLabel,
       notes,
       skipInitialEmail,
     } = body;
@@ -135,6 +139,9 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    const festConfig = await getFestConfig();
+    const activeScanner = getEffectiveEventScanner(festConfig, event.id);
+
     const newReg = await createRegistration({
       name: name.trim(),
       email: email.trim().toLowerCase(),
@@ -152,6 +159,14 @@ export async function POST(request: NextRequest) {
       paymentStatus: 'pending',
       utrNumber: cleanUtr,
       paymentScreenshot: paymentScreenshot || undefined,
+      scannerId:
+        typeof scannerId === 'string' && scannerId.trim()
+          ? scannerId.trim()
+          : activeScanner.scannerId,
+      scannerLabel:
+        typeof scannerLabel === 'string' && scannerLabel.trim()
+          ? scannerLabel.trim()
+          : activeScanner.label,
       notes: notes ? notes.trim() : undefined,
     });
 

@@ -3,13 +3,17 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, Sparkles, ArrowRight, Gamepad2, Bot, Info, MessageSquare } from 'lucide-react';
 import { EVENTS } from '@/data/events';
+import { EventItem } from '@/lib/types';
 
 interface HeroProps {
   onOpenRegister: (eventId?: string) => void;
   onViewEvent?: (eventId: string) => void;
+  events?: EventItem[];
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onViewEvent }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onViewEvent, events = EVENTS }) => {
+  const roboEvent = events.find((e) => e.id === 'robo-race');
+  const arvrEvent = events.find((e) => e.id === 'arvr-gaming-hub');
   const targetDate = new Date('2027-01-22T09:00:00+05:30').getTime();
 
   const [timeLeft, setTimeLeft] = useState({
@@ -71,7 +75,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onViewEvent }) => {
               <div className="relative z-10 space-y-2.5 mt-auto pt-24 sm:pt-28">
                 <div>
                   <span className="text-[10px] font-extrabold uppercase tracking-wider text-orange-300 block mb-0.5">
-                    Vishveshwarya Block • Room 302
+                    {roboEvent?.venue || 'Vishveshwarya Block • Room 302'}
                   </span>
                   <h2 className="text-xl sm:text-2xl font-black text-white leading-tight tracking-tight">
                     ROBO RACE
@@ -217,7 +221,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onViewEvent }) => {
               <div className="relative z-10 space-y-2.5 mt-auto pt-16 lg:pt-20">
                 <div>
                   <span className="text-[10px] font-extrabold uppercase tracking-wider text-cyan-300 block mb-0.5">
-                    Vishveshwarya Block • Room 314
+                    {arvrEvent?.venue || 'Vishveshwarya Block • Room 314'}
                   </span>
                   <h2 className="text-xl sm:text-2xl font-black text-white leading-tight tracking-tight">
                     AR/VR GAMING HUB

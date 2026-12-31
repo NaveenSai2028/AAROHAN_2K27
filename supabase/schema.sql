@@ -19,6 +19,8 @@ CREATE TABLE IF NOT EXISTS public.registrations (
   payment_status text NOT NULL DEFAULT 'pending' CHECK (payment_status IN ('pending', 'verified', 'rejected')),
   utr_number text NOT NULL,
   payment_screenshot text,
+  scanner_id text,
+  scanner_label text,
   notes text,
   created_at timestamptz NOT NULL DEFAULT now()
 );
@@ -56,3 +58,12 @@ ALTER TABLE public.chat_messages ENABLE ROW LEVEL SECURITY;
 
 REVOKE ALL ON public.registrations FROM anon, authenticated;
 REVOKE ALL ON public.chat_messages FROM anon, authenticated;
+
+CREATE TABLE IF NOT EXISTS public.fest_config (
+  id text PRIMARY KEY,
+  config jsonb NOT NULL DEFAULT '{}'::jsonb,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.fest_config ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.fest_config FROM anon, authenticated;

@@ -64,8 +64,43 @@ export interface Registration {
   paymentStatus: 'pending' | 'verified' | 'rejected';
   utrNumber: string;
   paymentScreenshot?: string; // Base64 data URL
+  scannerId?: string; // Scanner version ID active at time of payment
+  scannerLabel?: string; // Scanner name/label active at time of payment
   createdAt: string;
   notes?: string;
+}
+
+export interface EventCoordinator {
+  name: string;
+  phone: string;
+  role: string;
+}
+
+export interface EventScannerConfig {
+  scannerId: string;
+  label: string;
+  imageData: string; // Base64 image data URL or '/payment-scanner.png'
+  upiId?: string;
+  updatedAt: string;
+}
+
+export interface EventOverride {
+  eventId: string;
+  venue?: string;
+  coordinators?: EventCoordinator[];
+  scanner?: EventScannerConfig;
+}
+
+export interface FacultyCoordinatorConfig {
+  name: string;
+  phone: string;
+  role: string;
+}
+
+export interface FestConfig {
+  facultyCoordinator: FacultyCoordinatorConfig;
+  eventOverrides: Record<string, EventOverride>;
+  updatedAt: string;
 }
 
 export interface AdminStats {

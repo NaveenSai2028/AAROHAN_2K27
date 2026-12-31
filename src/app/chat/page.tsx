@@ -1,16 +1,32 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, MessageSquare } from 'lucide-react';
 import { FestChat } from '@/components/FestChat';
 import { RegistrationModal } from '@/components/RegistrationModal';
 import { TicketPassModal } from '@/components/TicketPassModal';
-import { Registration } from '@/lib/types';
+import { EVENTS } from '@/data/events';
+import { FestConfig, Registration } from '@/lib/types';
+import { mergeEventsWithConfig } from '@/lib/festConfigShared';
 
 export default function ChatPage() {
   const [registerOpen, setRegisterOpen] = useState(false);
   const [confirmedReg, setConfirmedReg] = useState<Registration | null>(null);
+  const [festConfig, setFestConfig] = useState<FestConfig | null>(null);
+
+  useEffect(() => {
+    fetch('/api/config')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.success && data.config) {
+          setFestConfig(data.config);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const dynamicEvents = mergeEventsWithConfig(EVENTS, festConfig);
 
   return (
     <div className="min-h-screen bg-[#edf7ef] text-emerald-950 flex flex-col">
@@ -61,11 +77,14 @@ export default function ChatPage() {
         isOpen={registerOpen}
         onClose={() => setRegisterOpen(false)}
         onSuccess={(reg) => setConfirmedReg(reg)}
+        events={dynamicEvents}
+        festConfig={festConfig}
       />
 
       <TicketPassModal
         registration={confirmedReg}
         onClose={() => setConfirmedReg(null)}
+        events={dynamicEvents}
       />
     </div>
   );

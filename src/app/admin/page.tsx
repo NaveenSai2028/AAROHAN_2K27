@@ -21,10 +21,12 @@ import {
   ExternalLink,
   ImageIcon,
   MessageSquare,
+  Sliders,
 } from 'lucide-react';
 import { Registration, AdminStats } from '@/lib/types';
 import { EVENTS } from '@/data/events';
 import { FestChat } from '@/components/FestChat';
+import { AdminConfigManager } from '@/components/AdminConfigManager';
 import {
   REJECTION_REASON_PRESETS,
   RejectionReasonCode,
@@ -32,7 +34,7 @@ import {
 
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
-  const [adminTab, setAdminTab] = useState<'registrations' | 'chat'>('registrations');
+  const [adminTab, setAdminTab] = useState<'registrations' | 'chat' | 'config'>('registrations');
   const [adminUser, setAdminUser] = useState<string>('');
   const [adminPassword, setAdminPassword] = useState<string>('');
   const [authError, setAuthError] = useState<string | null>(null);
@@ -448,9 +450,29 @@ export default function AdminPage() {
             <MessageSquare className="w-4 h-4" />
             <span>Groups &amp; Announcements Chat</span>
           </button>
+
+          <button
+            onClick={() => setAdminTab('config')}
+            className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+              adminTab === 'config'
+                ? 'bg-emerald-600 text-white shadow-sm'
+                : 'text-emerald-900 hover:bg-emerald-50'
+            }`}
+          >
+            <Sliders className="w-4 h-4" />
+            <span>SPOCs, Venues &amp; Scanners</span>
+          </button>
         </div>
 
-        {adminTab === 'chat' ? (
+        {adminTab === 'config' ? (
+          <AdminConfigManager
+            registrations={registrations}
+            onJumpToEventPayments={(eventId) => {
+              setFilterEvent(eventId);
+              setAdminTab('registrations');
+            }}
+          />
+        ) : adminTab === 'chat' ? (
           <div className="space-y-3">
             <div className="p-3.5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
               <div>
@@ -691,9 +713,14 @@ export default function AdminPage() {
 
                       {/* 12-Digit UTR */}
                       <td className="py-3 px-3.5">
-                        <span className="font-mono font-bold text-emerald-950 text-xs select-all">
+                        <span className="font-mono font-bold text-emerald-950 text-xs select-all block">
                           {r.utrNumber}
                         </span>
+                        {r.scannerLabel && (
+                          <span className="text-[10px] text-emerald-700 font-semibold block truncate max-w-[140px]" title={r.scannerLabel}>
+                            QR: {r.scannerLabel}
+                          </span>
+                        )}
                       </td>
 
                       <td className="py-3 px-3.5">

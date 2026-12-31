@@ -18,25 +18,27 @@ import {
   Users,
   Sparkles,
 } from 'lucide-react';
-import { Registration } from '@/lib/types';
+import { EventItem, Registration } from '@/lib/types';
 import { EVENTS } from '@/data/events';
 
 interface TicketPassModalProps {
   registration: Registration | null;
   onClose: () => void;
   onOpenChat?: () => void;
+  events?: EventItem[];
 }
 
 export const TicketPassModal: React.FC<TicketPassModalProps> = ({
   registration,
   onClose,
   onOpenChat,
+  events = EVENTS,
 }) => {
   const [copiedField, setCopiedField] = useState<'id' | 'pin' | null>(null);
 
   if (!registration) return null;
 
-  const eventMeta = EVENTS.find((e) => e.id === registration.eventId);
+  const eventMeta = events.find((e) => e.id === registration.eventId);
 
   const chatPin = registration.phone.replace(/\D/g, '').slice(-6);
 

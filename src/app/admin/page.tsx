@@ -54,7 +54,7 @@ export default function AdminPage() {
   const [isManualModalOpen, setIsManualModalOpen] = useState<boolean>(false);
   const [expandedImage, setExpandedImage] = useState<string | null>(null);
 
-  // Status Decision + Reason + Brevo Email Modal State
+  // Status Decision + Reason + Email Notification Modal State
   const [statusModalTarget, setStatusModalTarget] = useState<{
     reg: Registration;
     status: 'verified' | 'rejected';
@@ -176,12 +176,12 @@ export default function AdminPage() {
           if (data.emailResult?.sent) {
             setToastBanner({
               type: 'success',
-              text: `Status set to ${newStatus.toUpperCase()} & automated Brevo email sent to ${data.registration.email}.`,
+              text: `Status set to ${newStatus.toUpperCase()} & automated email sent to ${data.registration.email}.`,
             });
           } else if (data.emailResult?.reason === 'BREVO_NOT_CONFIGURED') {
             setToastBanner({
               type: 'warning',
-              text: `Status & reason saved! Add BREVO_API_KEY and BREVO_SENDER_EMAIL to auto-send emails.`,
+              text: `Status & reason saved! Configure email server credentials to auto-send notifications.`,
             });
           } else if (options?.sendEmail === false) {
             setToastBanner({
@@ -788,7 +788,7 @@ export default function AdminPage() {
                               )
                             }
                             className="p-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100"
-                            title="Update Reason & Send Brevo Email"
+                            title="Update Reason & Send Email"
                           >
                             <Mail className="w-3.5 h-3.5" />
                           </button>
@@ -983,7 +983,7 @@ export default function AdminPage() {
         </div>
       )}
 
-      {/* STATUS DECISION + REASON + BREVO EMAIL MODAL */}
+      {/* STATUS DECISION + REASON + EMAIL NOTIFICATION MODAL */}
       {statusModalTarget && (() => {
         const { reg, status } = statusModalTarget;
         const ev = EVENTS.find((e) => e.id === reg.eventId);
@@ -1041,7 +1041,7 @@ export default function AdminPage() {
                 {status === 'rejected' && (
                   <div className="space-y-2">
                     <label className="text-xs font-black text-emerald-950 block">
-                      Select Rejection Reason (varies Brevo email template):
+                      Select Rejection Reason (customizes email notification):
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                       {(Object.keys(REJECTION_REASON_PRESETS) as RejectionReasonCode[]).map((code) => (
@@ -1096,7 +1096,7 @@ export default function AdminPage() {
                     className="w-4 h-4 text-emerald-600 rounded"
                   />
                   <span className="font-bold text-emerald-950">
-                    Auto-send Brevo email with Event SPOC contact details to {reg.email}
+                    Auto-send notification email with Event SPOC contact details to {reg.email}
                   </span>
                 </label>
               </div>

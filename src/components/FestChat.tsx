@@ -39,6 +39,12 @@ import {
   Gamepad2,
   Bot,
   Music,
+  Cpu,
+  BrainCircuit,
+  Terminal,
+  Layout,
+  Clapperboard,
+  Briefcase,
 } from 'lucide-react';
 import { EVENTS, FEST_DETAILS } from '@/data/events';
 import { ChatMessage, EventItem } from '@/lib/types';
@@ -76,6 +82,12 @@ const EVENT_ICON_MAP: Record<string, React.ElementType> = {
   Gamepad2,
   Bot,
   Music,
+  Cpu,
+  BrainCircuit,
+  Terminal,
+  Layout,
+  Clapperboard,
+  Briefcase,
 };
 
 export const FestChat: React.FC<FestChatProps> = ({
@@ -875,9 +887,9 @@ export const FestChat: React.FC<FestChatProps> = ({
                       }`}
                     >
                       <div
-                        className={`w-9 h-9 rounded-xl bg-gradient-to-br ${ev.gradient} text-white flex items-center justify-center flex-shrink-0 shadow-sm`}
+                        className={`w-9 h-9 rounded-xl bg-emerald-700 bg-gradient-to-br ${ev.gradient} text-white flex items-center justify-center flex-shrink-0 shadow-sm`}
                       >
-                        <IconComp className="w-4 h-4" />
+                        <IconComp className="w-4 h-4 text-white stroke-[2.2]" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-1.5">

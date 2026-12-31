@@ -18,6 +18,12 @@ import {
   Gamepad2,
   Bot,
   Music,
+  Cpu,
+  BrainCircuit,
+  Terminal,
+  Layout,
+  Clapperboard,
+  Briefcase,
   Users,
   Calendar,
   MapPin,
@@ -50,6 +56,12 @@ const ICON_MAP: Record<string, React.ElementType> = {
   Gamepad2,
   Bot,
   Music,
+  Cpu,
+  BrainCircuit,
+  Terminal,
+  Layout,
+  Clapperboard,
+  Briefcase,
 };
 
 export const EventCard: React.FC<EventCardProps> = ({
@@ -86,9 +98,9 @@ export const EventCard: React.FC<EventCardProps> = ({
         {/* Title & Tagline */}
         <div className="flex items-start gap-3.5 mb-3">
           <div
-            className={`w-11 h-11 rounded-xl bg-gradient-to-br ${event.gradient} text-white flex items-center justify-center flex-shrink-0 shadow-sm`}
+            className={`w-11 h-11 rounded-xl bg-emerald-700 bg-gradient-to-br ${event.gradient} text-white flex items-center justify-center flex-shrink-0 shadow-md ring-1 ring-emerald-950/10`}
           >
-            <IconComponent className="w-5 h-5 text-white" />
+            <IconComponent className="w-5 h-5 text-white stroke-[2.2]" />
           </div>
           <div>
             <h3 className="text-lg font-black text-emerald-950 group-hover:text-emerald-700 transition-colors">

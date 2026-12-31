@@ -84,7 +84,7 @@ export const EVENTS: EventItem[] = [
       { name: 'M. Bharath', phone: '+91 94411 98765', role: 'SPOC' },
     ],
     iconName: 'FileText',
-    gradient: 'from-emerald-600 to-green-600',
+    gradient: 'from-emerald-600 to-green-700',
   },
   {
     id: 'poster-presentation',
@@ -139,7 +139,7 @@ export const EVENTS: EventItem[] = [
       { name: 'G. Tharun', phone: '+91 94408 77665', role: 'SPOC' },
     ],
     iconName: 'PenTool',
-    gradient: 'from-green-600 to-emerald-700',
+    gradient: 'from-teal-600 to-emerald-700',
   },
   {
     id: 'project-expo',
@@ -194,8 +194,8 @@ export const EVENTS: EventItem[] = [
       { name: 'N. Lokesh', phone: '+91 91210 99887', role: 'SPOC' },
       { name: 'T. Praveen', phone: '+91 98855 44332', role: 'SPOC' },
     ],
-    iconName: 'Lightbulb',
-    gradient: 'from-emerald-600 to-green-700',
+    iconName: 'Cpu',
+    gradient: 'from-emerald-700 to-green-600',
   },
   {
     id: 'robo-race',
@@ -302,8 +302,8 @@ export const EVENTS: EventItem[] = [
       { name: 'P. Bhavana', phone: '+91 97001 23456', role: 'SPOC' },
       { name: 'C. Hemant', phone: '+91 94902 34567', role: 'SPOC' },
     ],
-    iconName: 'HelpCircle',
-    gradient: 'from-emerald-600 to-green-700',
+    iconName: 'BrainCircuit',
+    gradient: 'from-green-600 to-emerald-700',
   },
   {
     id: 'coding-contest',
@@ -356,8 +356,8 @@ export const EVENTS: EventItem[] = [
       { name: 'S. Harsha Vardhan', phone: '+91 98480 12345', role: 'SPOC' },
       { name: 'K. Sai Charan', phone: '+91 98480 11223', role: 'SPOC' },
     ],
-    iconName: 'Code',
-    gradient: 'from-emerald-700 to-green-600',
+    iconName: 'Terminal',
+    gradient: 'from-emerald-700 to-teal-600',
   },
   {
     id: 'web-designing',
@@ -411,8 +411,8 @@ export const EVENTS: EventItem[] = [
       { name: 'S. Harsha Vardhan', phone: '+91 98480 12345', role: 'SPOC' },
       { name: 'K. Sai Charan', phone: '+91 98480 11223', role: 'SPOC' },
     ],
-    iconName: 'Code',
-    gradient: 'from-green-600 to-teal-700',
+    iconName: 'Layout',
+    gradient: 'from-teal-600 to-cyan-700',
   },
   {
     id: 'ai-visual-genius',
@@ -521,8 +521,8 @@ export const EVENTS: EventItem[] = [
       { name: 'B. Manoj', phone: '+91 96180 44556', role: 'SPOC' },
       { name: 'S. Rohith', phone: '+91 94911 33221', role: 'SPOC' },
     ],
-    iconName: 'Film',
-    gradient: 'from-green-700 to-emerald-700',
+    iconName: 'Clapperboard',
+    gradient: 'from-emerald-600 to-green-700',
   },
   {
     id: 'treasure-hunt',
@@ -624,8 +624,8 @@ export const EVENTS: EventItem[] = [
       { name: 'V. Kalyan', phone: '+91 91000 55667', role: 'SPOC' },
       { name: 'B. Charan', phone: '+91 94418 33211', role: 'SPOC' },
     ],
-    iconName: 'HelpCircle',
-    gradient: 'from-emerald-600 to-lime-700',
+    iconName: 'Briefcase',
+    gradient: 'from-emerald-700 to-teal-700',
   },
   {
     id: 'logo-identification',
@@ -676,7 +676,7 @@ export const EVENTS: EventItem[] = [
       { name: 'T. Naveen', phone: '+91 94405 66778', role: 'SPOC' },
     ],
     iconName: 'Eye',
-    gradient: 'from-green-600 to-emerald-700',
+    gradient: 'from-green-600 to-teal-700',
   },
   {
     id: 'dance-competition',
@@ -786,7 +786,7 @@ export const EVENTS: EventItem[] = [
       { name: 'T. Jagadeesh', phone: '+91 94940 12389', role: 'SPOC' },
     ],
     iconName: 'Flame',
-    gradient: 'from-green-700 to-emerald-800',
+    gradient: 'from-orange-600 to-amber-600',
   },
   {
     id: 'bgmi',

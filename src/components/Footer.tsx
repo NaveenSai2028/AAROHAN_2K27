@@ -81,13 +81,13 @@ export const Footer: React.FC<FooterProps> = ({ facultyCoordinator }) => {
               Fest Segments
             </h4>
             <ul className="space-y-1.5 text-emerald-900/90 font-medium">
-              <li>• Technical: Paper Presentation &amp; Poster Presentations</li>
-              <li>• Technical: Technical Quiz &amp; Web Designing</li>
-              <li>• Technical: Project Expo, Robo Race, Logo Designing &amp; AI Visual</li>
-              <li>• Non-Tech: Photography &amp; Treasure Hunt</li>
-              <li>• Non-Tech: Act and Guess (Dumb Charades)</li>
-              <li>• Non-Tech: Logo Identification &amp; Cinema Quiz</li>
-              <li>• Gaming &amp; Esports: AR/VR Gaming Hub, Free Fire &amp; BGMI</li>
+              <li>• Technical: Paper Presentation &amp; Poster Presentation</li>
+              <li>• Technical: Project Expo &amp; Robo Race</li>
+              <li>• Technical: Technical Quiz &amp; Coding Contest</li>
+              <li>• Technical: Web Designing &amp; AI Visual Genius</li>
+              <li>• Non-Tech: Video Contest &amp; Treasure Hunt</li>
+              <li>• Non-Tech: Business Quiz &amp; Logo Identification</li>
+              <li>• Special Attraction: AR/VR Gaming Hub (Solo)</li>
             </ul>
           </div>
 

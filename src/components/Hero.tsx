@@ -67,7 +67,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onViewEvent, events 
                   Technical Day
                 </span>
                 <span className="px-2.5 py-1 rounded-full bg-white/95 text-emerald-900 text-[10px] font-black uppercase tracking-wider shadow-sm">
-                  22nd Jan 2027
+                  Both Days • 22 &amp; 23 Jan
                 </span>
               </div>
 
@@ -89,14 +89,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onViewEvent, events 
                 <div className="p-2.5 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-between gap-2">
                   <div>
                     <span className="text-[9px] uppercase tracking-wider text-emerald-200 font-bold block">
-                      Entrance Fee
+                      Registration Fee
                     </span>
                     <span className="text-base sm:text-lg font-black text-white">
-                      ₹100/- <span className="text-[10px] font-bold text-emerald-200">/ person</span>
+                      ₹200/- <span className="text-[10px] font-bold text-emerald-200">/ team</span>
                     </span>
                   </div>
                   <span className="text-[10px] font-bold text-orange-200 bg-orange-950/70 border border-orange-400/30 px-2 py-1 rounded-lg flex-shrink-0">
-                    1–4 Members
+                    1–2 Members
                   </span>
                 </div>
 
@@ -238,7 +238,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onViewEvent, events 
                       Registration Fee
                     </span>
                     <span className="text-base sm:text-lg font-black text-white">
-                      ₹50/- <span className="text-[10px] font-bold text-emerald-200">/ person</span>
+                      ₹50/- <span className="text-[10px] font-bold text-emerald-200">Solo</span>
                     </span>
                   </div>
                   <span className="text-[10px] font-bold text-cyan-200 bg-cyan-950/60 border border-cyan-400/30 px-2 py-1 rounded-lg flex-shrink-0">

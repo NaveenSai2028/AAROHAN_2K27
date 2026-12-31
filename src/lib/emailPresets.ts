@@ -34,7 +34,7 @@ export const REJECTION_REASON_PRESETS: Record<
   incorrect_amount: {
     label: 'Incorrect Payment Amount',
     defaultText:
-      'The paid amount does not match the required per-person fee for your selected event and team size.',
+      'The paid amount does not match the required fixed registration fee for your selected event.',
   },
   rejected_custom: {
     label: 'Other Custom Reason',

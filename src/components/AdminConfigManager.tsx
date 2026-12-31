@@ -548,7 +548,7 @@ export const AdminConfigManager: React.FC<AdminConfigManagerProps> = ({
                       {ev.category}
                     </span>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#edf7ef] text-emerald-900 border border-[#cbe9d0]">
-                      ₹{ev.fee}/person
+                      ₹{ev.fee}/- {ev.teamSize.max === 1 ? 'Solo' : 'per team'}
                     </span>
                   </div>
                   <p className="text-[11px] text-emerald-800/80 mt-0.5">

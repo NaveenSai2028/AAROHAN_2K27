@@ -69,7 +69,7 @@ export function buildInitialMessages(): ChatMessage[] {
       senderName: 'AAROHAN-2K27 Admin',
       senderRole: 'ADMIN',
       content:
-        'Special Attraction Alert: AR/VR Gaming Hub is open on BOTH Days (22nd & 23rd January, 2027) at Vishveshwarya Block - Room 314! Registration fee is ₹50/- per person (Solo Only). Check the AR/VR Gaming Hub group on the left for live updates.',
+        'Special Attraction Alert: AR/VR Gaming Hub is open on BOTH Days (22nd & 23rd January, 2027) at Vishveshwarya Block - Room 314! Registration fee is ₹50/- (Solo Only). Check the AR/VR Gaming Hub group on the left for live updates.',
       createdAt: new Date(baseTime + 3600000).toISOString(),
     },
   ];
@@ -90,8 +90,8 @@ export function buildInitialMessages(): ChatMessage[] {
         `Date: ${ev.date}\n` +
         `Timing: ${ev.time}\n` +
         `Venue: ${ev.venue}\n` +
-        `Team Size: ${ev.teamSize.description}\n` +
-        `Entrance Fee: ₹${ev.fee}/- per person\n` +
+        `Team Limit: ${ev.teamSize.description}\n` +
+        `Registration Fee: ₹${ev.fee}/-${ev.teamSize.max === 1 ? ' (Solo)' : ' fixed per team'}\n` +
         `SPOC Contacts: ${spocText}\n\n` +
         `Check this group regularly for live room updates, batch schedules, and coordinator uploads.`,
       createdAt: new Date(baseTime + (idx + 2) * 60000).toISOString(),
@@ -160,26 +160,34 @@ async function ensureSupabaseChatSeeded() {
   const supabase = getSupabaseAdmin();
   if (!supabase || globalForChat.__aarohanChatSeeded) return;
 
-  const { count, error } = await supabase
+  const seeds = buildInitialMessages().map((msg) => ({
+    id: msg.id,
+    channel_id: msg.channelId,
+    sender_name: msg.senderName,
+    sender_role: msg.senderRole,
+    content: msg.content,
+    attachment_image: msg.imageData || null,
+    attachment_name: msg.attachmentName || null,
+    is_pinned: Boolean(msg.isPinned),
+    created_at: msg.createdAt,
+  }));
+
+  await supabase
     .from('chat_messages')
-    .select('id', { count: 'exact', head: true });
+    .upsert(seeds, { onConflict: 'id', ignoreDuplicates: false });
 
-  if (!error && count === 0) {
-    const seeds = buildInitialMessages().map((msg) => ({
-      id: msg.id,
-      channel_id: msg.channelId,
-      sender_name: msg.senderName,
-      sender_role: msg.senderRole,
-      content: msg.content,
-      attachment_image: msg.imageData || null,
-      attachment_name: msg.attachmentName || null,
-      is_pinned: Boolean(msg.isPinned),
-      created_at: msg.createdAt,
-    }));
+  const activeGroupIds = new Set(seeds.map((s) => s.id));
+  const { data: existingGroupRows } = await supabase
+    .from('chat_messages')
+    .select('id')
+    .like('id', 'MSG-GRP-%');
 
-    await supabase
-      .from('chat_messages')
-      .upsert(seeds, { onConflict: 'id', ignoreDuplicates: true });
+  const staleIds = (existingGroupRows || [])
+    .map((r: { id: string }) => r.id)
+    .filter((id: string) => !activeGroupIds.has(id));
+
+  if (staleIds.length > 0) {
+    await supabase.from('chat_messages').delete().in('id', staleIds);
   }
 
   globalForChat.__aarohanChatSeeded = true;

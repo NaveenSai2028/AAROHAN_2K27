@@ -77,9 +77,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Entrance fee per person based on selected event (e.g. ₹100 or ₹50 for AR/VR Gaming Hub)
+    // Fixed team fee (remains same even for fewer members) or per-person fee
     const memberCount = (teamMembers && teamMembers.length > 0) ? teamMembers.length : 1;
-    const calculatedAmount = memberCount * event.fee;
+    const calculatedAmount =
+      event.feeType === 'per_team' ? event.fee : memberCount * event.fee;
 
     // Validate & enforce unique 12-character UTR (admin desk spot payments bypass duplicate check)
     const cleanUtr = typeof utrNumber === 'string' ? utrNumber.trim().toUpperCase() : '';

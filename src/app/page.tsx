@@ -47,18 +47,13 @@ export default function HomePage() {
   const dynamicEvents = mergeEventsWithConfig(EVENTS, festConfig);
   const facultyCoordinator = getEffectiveFacultyCoordinator(festConfig);
 
-  const isGamingEvent = (subCategory?: string) =>
-    Boolean(subCategory?.includes('Esports') || subCategory?.includes('AR/VR'));
-
   const filteredEvents = dynamicEvents.filter((event) => {
     const matchesCategory =
       selectedCategory === 'all'
         ? true
         : selectedCategory === 'technical'
         ? event.category === 'technical'
-        : selectedCategory === 'gaming'
-        ? isGamingEvent(event.subCategory)
-        : event.category === 'non-technical' && !isGamingEvent(event.subCategory);
+        : event.category === 'non-technical';
 
     const matchesSearch =
       event.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -112,9 +107,9 @@ export default function HomePage() {
             </div>
 
             <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
-              <div className="text-xl sm:text-2xl font-black text-emerald-800 mb-1">Entrance Fee</div>
-              <div className="text-xs font-bold text-emerald-950">₹100/- &amp; ₹50/-</div>
-              <p className="text-[11px] text-emerald-800/80 mt-1">₹100/person for Events • ₹50/person for AR/VR Hub</p>
+              <div className="text-xl sm:text-2xl font-black text-emerald-800 mb-1">Registration Fee</div>
+              <div className="text-xs font-bold text-emerald-950">₹200/- • ₹500/- • ₹50/-</div>
+              <p className="text-[11px] text-emerald-800/80 mt-1">Fixed team fee: ₹200/team • ₹500/team Project Expo • ₹50 AR/VR Solo</p>
             </div>
 
             <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
@@ -137,19 +132,18 @@ export default function HomePage() {
               Explore Events
             </h2>
             <p className="text-xs sm:text-sm text-emerald-900/80">
-              Detailed instructions, rounds, and rules are provided for every event. Entrance fee is ₹100/- per person (₹50/- per person for AR/VR Gaming Hub).
+              Detailed instructions, rounds, and rules are provided for every event. Fixed team registration fee applies (₹200/- per team • ₹500/- Project Expo • ₹50/- AR/VR Solo).
             </p>
           </div>
 
           {/* Filter Bar & Search */}
           <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 sm:gap-4 mb-6 sm:mb-8 pb-4 border-b border-[#c8e6cb]">
             {/* Filter Tabs */}
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full md:w-auto">
+            <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 w-full md:w-auto">
               {[
                 { id: 'all', label: `All Events (${EVENTS.length})` },
                 { id: 'technical', label: `Technical (${EVENTS.filter((e) => e.category === 'technical').length})` },
-                { id: 'non-technical', label: `Non-Technical (${EVENTS.filter((e) => e.category === 'non-technical' && !isGamingEvent(e.subCategory)).length})` },
-                { id: 'gaming', label: `Gaming & Esports (${EVENTS.filter((e) => isGamingEvent(e.subCategory)).length})` },
+                { id: 'non-technical', label: `Non-Technical (${EVENTS.filter((e) => e.category === 'non-technical').length})` },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -308,8 +302,8 @@ export default function HomePage() {
                     <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
                       10:30 AM - 01:30 PM
                     </span>
-                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Paper Presentation, Web Designing, Logo Designing &amp; Logo Identification</h4>
-                    <p className="text-xs text-emerald-900/75 font-medium">Vishveshwarya Block (Rooms 302, 303, 304, 305, 314) &amp; APJ Block (Room 211)</p>
+                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Paper Presentation, Poster Presentation, Web Designing &amp; Business Quiz</h4>
+                    <p className="text-xs text-emerald-900/75 font-medium">Vishveshwarya Block (Rooms 302–305, 314) &amp; APJ Block (Rooms 211, 310)</p>
                   </div>
                   <span className="text-xs font-bold text-emerald-800">Morning Sessions</span>
                 </div>
@@ -319,10 +313,10 @@ export default function HomePage() {
                     <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
                       11:00 AM - 04:00 PM
                     </span>
-                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Robo Race (Technical Day Arena)</h4>
-                    <p className="text-xs text-emerald-900/75 font-medium">Vishveshwarya Block - Room 302 &amp; Arena Track • Speed, Strategy, Synergy</p>
+                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Robo Race &amp; Project Expo (Day 1)</h4>
+                    <p className="text-xs text-emerald-900/75 font-medium">Vishveshwarya Block - Rooms 302, 303 &amp; Arena Track</p>
                   </div>
-                  <span className="text-xs font-bold text-emerald-800">Technical Event</span>
+                  <span className="text-xs font-bold text-emerald-800">Technical Arenas</span>
                 </div>
 
                 <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
@@ -330,8 +324,8 @@ export default function HomePage() {
                     <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
                       02:00 PM - 05:00 PM
                     </span>
-                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Technical Quiz, AI Visual Generation, Act and Guess &amp; Free Fire</h4>
-                    <p className="text-xs text-emerald-900/75 font-medium">APJ Block (Rooms 110, 111, 210, 311) &amp; Vishveshwarya Block (Room 314)</p>
+                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Technical Quiz, Coding Contest, AI Visual Genius &amp; Logo Identification</h4>
+                    <p className="text-xs text-emerald-900/75 font-medium">APJ Block (Rooms 110, 111, 211) &amp; Vishveshwarya Block (Rooms 305, 314)</p>
                   </div>
                   <span className="text-xs font-bold text-emerald-800">Afternoon Sessions</span>
                 </div>
@@ -341,12 +335,12 @@ export default function HomePage() {
                 <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
                   <div>
                     <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
-                      09:30 AM - 01:00 PM
+                      09:30 AM - 04:00 PM
                     </span>
-                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Poster Presentations &amp; Project Expo</h4>
-                    <p className="text-xs text-emerald-900/75 font-medium">Vishveshwarya Block - Rooms 302, 303, 304 &amp; 305</p>
+                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Project Expo &amp; Robo Race (Day 2 Finals)</h4>
+                    <p className="text-xs text-emerald-900/75 font-medium">Vishveshwarya Block - Rooms 302, 303 &amp; Arena Track</p>
                   </div>
-                  <span className="text-xs font-bold text-emerald-800">Technical Symposium</span>
+                  <span className="text-xs font-bold text-emerald-800">Technical Finals</span>
                 </div>
 
                 <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
@@ -357,18 +351,18 @@ export default function HomePage() {
                     <h4 className="font-bold text-emerald-950 text-sm mt-1">AR/VR Gaming Hub (Day 1 &amp; Day 2)</h4>
                     <p className="text-xs text-emerald-900/75 font-medium">Vishveshwarya Block - Room 314 • ₹50/- Solo Only</p>
                   </div>
-                  <span className="text-xs font-bold text-emerald-800">AR/VR &amp; Gaming</span>
+                  <span className="text-xs font-bold text-emerald-800">AR/VR Zone</span>
                 </div>
 
                 <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
                   <div>
                     <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
-                      11:00 AM - 04:30 PM
+                      10:30 AM - 04:30 PM
                     </span>
-                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Cinema Quiz, Campus Treasure Hunt &amp; BGMI Finals</h4>
-                    <p className="text-xs text-emerald-900/75 font-medium">APJ Block - Rooms 111, 310, 311 &amp; College Central Quadrangle</p>
+                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Video Contest &amp; Campus Treasure Hunt</h4>
+                    <p className="text-xs text-emerald-900/75 font-medium">APJ Block - Rooms 111, 210 &amp; College Central Quadrangle</p>
                   </div>
-                  <span className="text-xs font-bold text-emerald-800">Grand Finals</span>
+                  <span className="text-xs font-bold text-emerald-800">Day 2 Events</span>
                 </div>
 
                 <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
@@ -446,10 +440,10 @@ export default function HomePage() {
             <div className="p-5 rounded-2xl bg-white border border-[#cbe9d0] space-y-2 shadow-sm">
               <h3 className="text-sm font-bold text-emerald-950 flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                Entrance Fee
+                Registration Fee
               </h3>
               <p className="text-xs text-emerald-900/80 leading-relaxed">
-                Entrance fee is ₹100/- per person across events (₹50/- per person for AR/VR Gaming Hub). Food will be provided for all registered participants.
+                Fixed registration fee of ₹200/- per team across events (₹500/- per team for Project Expo; ₹50/- Solo for AR/VR Gaming Hub). Fee remains the same even with fewer team members. Food will be provided for all registered participants.
               </p>
             </div>
 

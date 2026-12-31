@@ -209,8 +209,11 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     });
   };
 
-  // Per-person entrance fee based on selected event (e.g. ₹100/person or ₹50/person for AR/VR Gaming Hub)
-  const dynamicFee = memberCount * currentEvent.fee;
+  // Fixed team registration fee stays constant even if fewer members are selected (per sheet)
+  const dynamicFee =
+    currentEvent.feeType === 'per_team'
+      ? currentEvent.fee
+      : memberCount * currentEvent.fee;
 
   if (!isOpen) return null;
 
@@ -584,19 +587,30 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               </div>
 
               {/* Fee summary pill */}
-              <div className="p-3 rounded-xl bg-[#edf7ef] border border-[#cbe9d0] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 text-xs">
-                <div>
-                  <span className="font-bold text-emerald-950">{currentEvent.name}</span>
-                  <span className="text-emerald-800/80 ml-2">
-                    ({memberCount} {memberCount === 1 ? 'Participant' : 'Team Members'})
-                  </span>
+              <div className="p-3 rounded-xl bg-[#edf7ef] border border-[#cbe9d0] space-y-1 text-xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2">
+                  <div>
+                    <span className="font-bold text-emerald-950">{currentEvent.name}</span>
+                    <span className="text-emerald-800/80 ml-2">
+                      ({memberCount} {memberCount === 1 ? 'Member' : 'Team Members'} • Limit: {currentEvent.teamSize.min === currentEvent.teamSize.max ? 'Solo' : `1–${currentEvent.teamSize.max}`})
+                    </span>
+                  </div>
+                  <div className="sm:text-right">
+                    <span className="text-[10px] text-emerald-700 uppercase font-bold mr-1">
+                      {currentEvent.feeType === 'per_team'
+                        ? currentEvent.teamSize.max === 1
+                          ? 'Fixed Fee (Solo):'
+                          : 'Fixed Team Fee:'
+                        : `Entrance Fee (₹${currentEvent.fee}/person):`}
+                    </span>
+                    <span className="text-base font-black text-emerald-950">₹{dynamicFee}/-</span>
+                  </div>
                 </div>
-                <div className="sm:text-right">
-                  <span className="text-[10px] text-emerald-700 uppercase font-bold mr-1">
-                    Entrance Fee (₹{currentEvent.fee}/person):
-                  </span>
-                  <span className="text-base font-black text-emerald-950">₹{dynamicFee}/-</span>
-                </div>
+                {currentEvent.feeType === 'per_team' && currentEvent.teamSize.max > 1 && (
+                  <p className="text-[10.5px] text-emerald-800 font-semibold">
+                    Fixed registration fee of ₹{currentEvent.fee}/- applies per team (even if registering with fewer than {currentEvent.teamSize.max} members).
+                  </p>
+                )}
               </div>
             </div>
 

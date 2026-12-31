@@ -148,7 +148,7 @@ async function buildScenarioContent(ctx: EmailContextInput) {
       headline = 'Payment Amount Does Not Match Event Fee';
       leadMessage =
         ctx.issueReason ||
-        'The received payment amount does not match the required per-person registration fee for your team size.';
+        'The received payment amount does not match the required fixed registration fee for your selected event.';
       actionSteps =
         'Please contact your Event SPOC below to settle the balance difference and verify your pass.';
       break;

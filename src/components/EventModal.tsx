@@ -78,9 +78,9 @@ export const EventModal: React.FC<EventModalProps> = ({
             <div className="flex items-start gap-2">
               <IndianRupee className="w-4 h-4 text-emerald-700 flex-shrink-0 mt-0.5" />
               <div className="min-w-0">
-                <div className="text-[10px] text-emerald-800 font-medium">Entrance Fee</div>
+                <div className="text-[10px] text-emerald-800 font-medium">Registration Fee</div>
                 <div className="font-extrabold text-xs text-emerald-950">
-                  ₹{event.fee} / Person
+                  ₹{event.fee}/- {event.teamSize.max === 1 ? 'Solo' : 'per team'}
                 </div>
               </div>
             </div>

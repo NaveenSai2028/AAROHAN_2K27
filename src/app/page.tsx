@@ -100,13 +100,13 @@ export default function HomePage() {
 
           {/* Clean Metric Cards - NO CASH PRIZE */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 max-w-3xl mx-auto mb-2 sm:mb-4">
-            <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
+            <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center flex flex-col justify-center">
               <div className="text-xl sm:text-2xl font-black text-emerald-800 mb-1">Awards &amp; Certifications</div>
               <div className="text-xs font-bold text-emerald-950">Recognition &amp; Merit</div>
               <p className="text-[11px] text-emerald-800/80 mt-1">Official awards &amp; merit certificates for participants</p>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
+            <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center flex flex-col justify-center">
               <div className="text-xl sm:text-2xl font-black text-emerald-800 mb-1">Registration Fee</div>
               <div className="text-xs font-bold text-emerald-950">₹200/- • ₹500/- • ₹50/-</div>
               <p className="text-[11px] text-emerald-800/80 mt-1">Fixed team fee: ₹200/team • ₹500/team Project Expo • ₹50 AR/VR Solo</p>

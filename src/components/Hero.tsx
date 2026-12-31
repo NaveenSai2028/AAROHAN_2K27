@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Calendar, Sparkles, ArrowRight, Gamepad2, Bot, Info, MessageSquare } from 'lucide-react';
+import { Calendar, Sparkles, ArrowRight, Gamepad2, Bot, Info, MessageSquare, Music } from 'lucide-react';
 import { EVENTS } from '@/data/events';
 import { EventItem } from '@/lib/types';
 
@@ -273,18 +273,35 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onViewEvent, events 
         </div>
 
         {/* Quick Highlights Strip - NO CASH PRIZE */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 max-w-4xl mx-auto pt-5 sm:pt-6 border-t border-[#c2e2c6] text-center">
-          <div className="p-3 sm:p-3.5 bg-white rounded-xl sm:rounded-2xl border border-[#cce8d0] shadow-sm">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 max-w-5xl mx-auto pt-5 sm:pt-6 border-t border-[#c2e2c6] text-center">
+          <div className="p-3 sm:p-3.5 bg-white rounded-xl sm:rounded-2xl border border-[#cce8d0] shadow-sm flex flex-col justify-center">
             <div className="text-base sm:text-xl md:text-2xl font-black text-emerald-800">{EVENTS.length} Mega Events</div>
             <div className="text-[10px] sm:text-[11px] text-emerald-900/80 font-semibold mt-0.5">Tech, Non-Tech, Esports &amp; AR/VR</div>
           </div>
-          <div className="p-3 sm:p-3.5 bg-white rounded-xl sm:rounded-2xl border border-[#cce8d0] shadow-sm">
+          <div className="p-3 sm:p-3.5 bg-white rounded-xl sm:rounded-2xl border border-[#cce8d0] shadow-sm flex flex-col justify-center">
             <div className="text-base sm:text-xl md:text-2xl font-black text-emerald-800 leading-tight">Awards &amp; Certifications</div>
             <div className="text-[10px] sm:text-[11px] text-emerald-900/80 font-semibold mt-0.5">Merit Certificates for Winners</div>
           </div>
-          <div className="p-3 sm:p-3.5 bg-white rounded-xl sm:rounded-2xl border border-[#cce8d0] shadow-sm">
+          <div className="p-3 sm:p-3.5 bg-white rounded-xl sm:rounded-2xl border border-[#cce8d0] shadow-sm flex flex-col justify-center">
             <div className="text-base sm:text-xl md:text-2xl font-black text-emerald-800">Entrance Fee</div>
             <div className="text-[10px] sm:text-[11px] text-emerald-900/80 font-semibold mt-0.5">₹200 / team • ₹500 Expo • ₹50 AR/VR</div>
+          </div>
+          <div className="p-3 sm:p-3.5 bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-700 text-white rounded-xl sm:rounded-2xl border border-emerald-500/40 shadow-md hover:shadow-lg transition-all flex flex-col items-center justify-between gap-2">
+            <div>
+              <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 border border-white/25 text-[9px] font-black uppercase tracking-wider text-yellow-200 mb-1">
+                <Music className="w-2.5 h-2.5" />
+                <span>Cultural Spotlight</span>
+              </div>
+              <div className="text-sm sm:text-base font-black text-white leading-tight">Dance Competition</div>
+              <div className="text-[10px] text-emerald-100 font-semibold mt-0.5">Solo / Duet / Group • ₹200/-</div>
+            </div>
+            <button
+              onClick={() => onOpenRegister('dance-competition')}
+              className="w-full py-2 px-3 rounded-xl bg-white hover:bg-emerald-50 text-emerald-950 font-black text-[11px] sm:text-xs shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 group"
+            >
+              <span>Register for Dance</span>
+              <ArrowRight className="w-3.5 h-3.5 text-emerald-700 transition-transform group-hover:translate-x-0.5 flex-shrink-0" />
+            </button>
           </div>
         </div>
       </div>

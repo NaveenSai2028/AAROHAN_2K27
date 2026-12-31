@@ -40,5 +40,4 @@
 - **College:** Mother Theresa Institute of Engineering and Technology (MTIET)
 - **Affiliation:** AICTE Approved, Affiliated to JNTUA, Anantapuramu
 - **Campus Address:** Melumoi Post, Palamaner, Chittoor Dist., Andhra Pradesh - 517408
-- **Official Helpline:** +91 98765 43210
 - **College Web:** [mtiet.edu.in](https://mtiet.edu.in)

@@ -272,11 +272,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onViewEvent, events 
           </div>
         </div>
 
-        {/* Quick Highlights Strip - NO CASH PRIZE - (Food will be provided) */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 max-w-5xl mx-auto pt-5 sm:pt-6 border-t border-[#c2e2c6] text-center">
+        {/* Quick Highlights Strip - NO CASH PRIZE */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 max-w-4xl mx-auto pt-5 sm:pt-6 border-t border-[#c2e2c6] text-center">
           <div className="p-3 sm:p-3.5 bg-white rounded-xl sm:rounded-2xl border border-[#cce8d0] shadow-sm">
             <div className="text-base sm:text-xl md:text-2xl font-black text-emerald-800">{EVENTS.length} Mega Events</div>
-            <div className="text-[10px] sm:text-[11px] text-emerald-900/80 font-semibold mt-0.5">Tech, Robo Race &amp; AR/VR Gaming</div>
+            <div className="text-[10px] sm:text-[11px] text-emerald-900/80 font-semibold mt-0.5">Tech, Non-Tech, Esports &amp; AR/VR</div>
           </div>
           <div className="p-3 sm:p-3.5 bg-white rounded-xl sm:rounded-2xl border border-[#cce8d0] shadow-sm">
             <div className="text-base sm:text-xl md:text-2xl font-black text-emerald-800 leading-tight">Awards &amp; Certifications</div>
@@ -284,11 +284,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onViewEvent, events 
           </div>
           <div className="p-3 sm:p-3.5 bg-white rounded-xl sm:rounded-2xl border border-[#cce8d0] shadow-sm">
             <div className="text-base sm:text-xl md:text-2xl font-black text-emerald-800">Entrance Fee</div>
-            <div className="text-[10px] sm:text-[11px] text-emerald-900/80 font-semibold mt-0.5">₹100 / person • ₹50 AR/VR Hub</div>
-          </div>
-          <div className="p-3 sm:p-3.5 bg-white rounded-xl sm:rounded-2xl border border-[#cce8d0] shadow-sm">
-            <div className="text-base sm:text-xl md:text-2xl font-black text-emerald-800">Food Provided</div>
-            <div className="text-[10px] sm:text-[11px] text-emerald-900/80 font-semibold mt-0.5">(Food will be provided)</div>
+            <div className="text-[10px] sm:text-[11px] text-emerald-900/80 font-semibold mt-0.5">₹200 / team • ₹500 Expo • ₹50 AR/VR</div>
           </div>
         </div>
       </div>

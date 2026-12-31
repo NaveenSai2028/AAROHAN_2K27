@@ -99,7 +99,7 @@ export default function HomePage() {
           </p>
 
           {/* Clean Metric Cards - NO CASH PRIZE */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-4xl mx-auto mb-2 sm:mb-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 max-w-3xl mx-auto mb-2 sm:mb-4">
             <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
               <div className="text-xl sm:text-2xl font-black text-emerald-800 mb-1">Awards &amp; Certifications</div>
               <div className="text-xs font-bold text-emerald-950">Recognition &amp; Merit</div>
@@ -110,12 +110,6 @@ export default function HomePage() {
               <div className="text-xl sm:text-2xl font-black text-emerald-800 mb-1">Registration Fee</div>
               <div className="text-xs font-bold text-emerald-950">₹200/- • ₹500/- • ₹50/-</div>
               <p className="text-[11px] text-emerald-800/80 mt-1">Fixed team fee: ₹200/team • ₹500/team Project Expo • ₹50 AR/VR Solo</p>
-            </div>
-
-            <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#cbe9d0] shadow-sm text-center">
-              <div className="text-xl sm:text-2xl font-black text-emerald-800 mb-1">Food Provided</div>
-              <div className="text-xs font-bold text-emerald-950">Hospitality &amp; Refreshments</div>
-              <p className="text-[11px] text-emerald-800/80 mt-1">(Food will be provided for all participants)</p>
             </div>
           </div>
         </div>
@@ -324,8 +318,8 @@ export default function HomePage() {
                     <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
                       02:00 PM - 05:00 PM
                     </span>
-                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Technical Quiz, Coding Contest, AI Visual Genius &amp; Logo Identification</h4>
-                    <p className="text-xs text-emerald-900/75 font-medium">APJ Block (Rooms 110, 111, 211) &amp; Vishveshwarya Block (Rooms 305, 314)</p>
+                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Technical Quiz, Coding Contest, AI Visual Genius, Logo Identification, Dance Competition &amp; Free Fire</h4>
+                    <p className="text-xs text-emerald-900/75 font-medium">APJ Block (Auditorium &amp; Rooms 110, 111, 211, 311) &amp; Vishveshwarya Block (Rooms 305, 314)</p>
                   </div>
                   <span className="text-xs font-bold text-emerald-800">Afternoon Sessions</span>
                 </div>
@@ -357,10 +351,10 @@ export default function HomePage() {
                 <div className="p-4 rounded-xl bg-white border border-[#cbe9d0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
                   <div>
                     <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
-                      10:30 AM - 04:30 PM
+                      10:30 AM - 05:00 PM
                     </span>
-                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Video Contest &amp; Campus Treasure Hunt</h4>
-                    <p className="text-xs text-emerald-900/75 font-medium">APJ Block - Rooms 111, 210 &amp; College Central Quadrangle</p>
+                    <h4 className="font-bold text-emerald-950 text-sm mt-1">Video Contest, Treasure Hunt &amp; BGMI</h4>
+                    <p className="text-xs text-emerald-900/75 font-medium">APJ Block - Rooms 111, 210, 310, 311 &amp; College Central Quadrangle</p>
                   </div>
                   <span className="text-xs font-bold text-emerald-800">Day 2 Events</span>
                 </div>
@@ -443,7 +437,7 @@ export default function HomePage() {
                 Registration Fee
               </h3>
               <p className="text-xs text-emerald-900/80 leading-relaxed">
-                Fixed registration fee of ₹200/- per team across events (₹500/- per team for Project Expo; ₹50/- Solo for AR/VR Gaming Hub). Fee remains the same even with fewer team members. Food will be provided for all registered participants.
+                Fixed registration fee of ₹200/- per team across events (₹500/- per team for Project Expo; ₹50/- Solo for AR/VR Gaming Hub). Fee remains the same even with fewer team members.
               </p>
             </div>
 

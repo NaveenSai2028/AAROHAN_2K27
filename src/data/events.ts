@@ -18,7 +18,7 @@ export const FEST_DETAILS = {
   helpline: '+91 98765 43210',
   email: 'mtieat@gmail.com',
   website: 'https://mtieat.org',
-  totalEvents: 13,
+  totalEvents: 16,
   expectedFootfall: '1,500+',
   facultyCoordinator: {
     name: 'Dr. D. R. Srinivas',
@@ -469,7 +469,7 @@ export const EVENTS: EventItem[] = [
     gradient: 'from-emerald-700 to-cyan-700',
   },
 
-  // ================= NON-TECHNICAL EVENTS (5) =================
+  // ================= NON-TECHNICAL EVENTS (8) =================
   {
     id: 'video-contest',
     name: 'Video Contest',
@@ -677,6 +677,171 @@ export const EVENTS: EventItem[] = [
     ],
     iconName: 'Eye',
     gradient: 'from-green-600 to-emerald-700',
+  },
+  {
+    id: 'dance-competition',
+    name: 'Dance Competition',
+    category: 'non-technical',
+    subCategory: 'Cultural & Performing Arts',
+    tagline: 'Set the Stage Ablaze With Rhythm, Energy & Choreography',
+    description:
+      'Express your passion through movement! Compete in solo, duet, or group dance categories featuring classical, folk, hip-hop, freestyle, or fusion performances on the grand fest stage.',
+    feeType: 'per_team',
+    fee: 200,
+    teamSize: {
+      min: 1,
+      max: 4,
+      description: '1 to 4 members (₹200/- per team)',
+    },
+    date: '22nd January, 2027',
+    time: '02:00 PM - 05:00 PM',
+    venue: 'APJ Block - Auditorium',
+    rules: [
+      'Open for Solo, Duet, or Group performances (1 to 4 members allowed; registration fee is fixed at ₹200/- per entry/team).',
+      'Performance time limit: 3 to 5 minutes maximum (including stage entry and exit).',
+      'Audio tracks must be submitted in MP3 format at the stage console 1 hour prior to the event.',
+      'Props are permitted if brought by participants and must not damage or litter the stage floor.',
+      'Decent costumes and stage-appropriate choreography are strictly mandatory.',
+    ],
+    rounds: [
+      {
+        roundNumber: 1,
+        title: 'Audio Check & Stage Briefing',
+        description: 'Sound track verification, stage slot allotment, and prop check.',
+      },
+      {
+        roundNumber: 2,
+        title: 'Main Stage Live Performance',
+        description: 'Live choreography showcase in front of cultural judges and fest audience.',
+      },
+    ],
+    judgingCriteria: [
+      'Choreography, Rhythm & Synchronization (35%)',
+      'Expressions, Energy & Stage Presence (30%)',
+      'Costume, Song Selection & Creativity (20%)',
+      'Audience Engagement & Overall Impact (15%)',
+    ],
+    prizes: {
+      first: '1st Prize Trophy + Merit Certificate',
+      second: '2nd Prize Shield + Merit Certificate',
+      third: '3rd Prize Shield + Merit Certificate',
+      certificate: 'Official Cultural Participation Certificate for all performers',
+    },
+    coordinators: [
+      { name: 'K. Akhil', phone: '+91 97030 66778', role: 'SPOC' },
+      { name: 'P. Keerthi', phone: '+91 94920 11998', role: 'SPOC' },
+    ],
+    iconName: 'Music',
+    gradient: 'from-emerald-600 to-teal-700',
+  },
+  {
+    id: 'free-fire',
+    name: 'Free Fire',
+    category: 'non-technical',
+    subCategory: 'Esports Gaming',
+    tagline: 'Drop, Loot, Survive — Claim the Booyah Glory',
+    description:
+      'Prepare for the fiercest Free Fire mobile esports battle on Bermuda! Compete in custom lobby tournament rooms against top collegiate players and duos for ultimate Booyah supremacy.',
+    feeType: 'per_team',
+    fee: 200,
+    teamSize: {
+      min: 1,
+      max: 2,
+      description: '1 to 2 members (₹200/- per team)',
+    },
+    date: '22nd January, 2027',
+    time: '02:00 PM - 05:00 PM',
+    venue: 'APJ Block - Room 311',
+    rules: [
+      'Team limit: Maximum 2 members per team (1 or 2 players allowed; registration fee is fixed at ₹200/- per team).',
+      'Only mobile phones are allowed. Emulators, iPads, triggers, tablets, or hack clients are strictly banned.',
+      'Bring your own smartphone, earphones, and verified Free Fire ID (Level 35+).',
+      'Standard competitive esports room settings (Gun attributes: OFF, Character Skill: ON).',
+      'Scoring: Booyah (#1) = 12 pts, #2 = 9 pts, #3 = 8 pts + 1 pt per elimination.',
+      'Matches across Bermuda, Purgatory, and Kalahari maps.',
+    ],
+    rounds: [
+      {
+        roundNumber: 1,
+        title: 'Qualifier Custom Rooms',
+        description: 'Knockout lobby matches to shortlist top-performing teams.',
+      },
+      {
+        roundNumber: 2,
+        title: 'Grand Finals 3-Map Battle',
+        description: 'Bermuda, Purgatory, and Kalahari showdown for the championship.',
+      },
+    ],
+    judgingCriteria: [
+      'Cumulative Match Placement Points & Kill Points',
+      'Fair Play & Zero Third-Party Software Compliance',
+    ],
+    prizes: {
+      first: '1st Prize Champion Trophy + Merit Certificate',
+      second: '2nd Prize Shield + Merit Certificate',
+      certificate: 'Official Esports Participation Certificate for all players',
+    },
+    coordinators: [
+      { name: 'M. Shiva Kumar', phone: '+91 80080 33441', role: 'SPOC' },
+      { name: 'T. Jagadeesh', phone: '+91 94940 12389', role: 'SPOC' },
+    ],
+    iconName: 'Flame',
+    gradient: 'from-green-700 to-emerald-800',
+  },
+  {
+    id: 'bgmi',
+    name: 'BGMI (Battlegrounds Mobile India)',
+    category: 'non-technical',
+    subCategory: 'Esports Gaming',
+    tagline: 'Winner Winner Chicken Dinner — Elite Battlegrounds Showdown',
+    description:
+      'Drop into Erangel, Miramar, and Sanhok for the high-intensity collegiate BGMI tournament! Strategic rotations, pinpoint aim, and sharp zone control decide who lifts the AAROHAN Esports Crown.',
+    feeType: 'per_team',
+    fee: 200,
+    teamSize: {
+      min: 1,
+      max: 2,
+      description: '1 to 2 members (₹200/- per team)',
+    },
+    date: '23rd January, 2027',
+    time: '02:00 PM - 05:00 PM',
+    venue: 'APJ Block - Rooms 310 & 311',
+    rules: [
+      'Team limit: Maximum 2 members per team (1 or 2 players allowed; registration fee is fixed at ₹200/- per team).',
+      'Mobile devices only (Android / iOS smartphones). Emulators, external triggers, iPads, and tablets are strictly forbidden.',
+      'In-game rank must be Platinum V or higher to ensure competitive gameplay.',
+      'Official BGIS point system applies: Placement Points + 1 Point per finish.',
+      'Tournament maps: Erangel, Miramar, and Sanhok.',
+      'Any player caught teaming up or exploiting bugs will be immediately disqualified.',
+      'Room ID and password will be posted in the Official BGMI Fest Chat Group 15 minutes before match time.',
+    ],
+    rounds: [
+      {
+        roundNumber: 1,
+        title: 'Group Stage Erangel Clash',
+        description: 'Top scoring teams advance to the Grand Final lobby.',
+      },
+      {
+        roundNumber: 2,
+        title: 'Final Circle Battle (Erangel + Miramar + Sanhok)',
+        description: 'High-pressure finale matches to crown the BGMI champions.',
+      },
+    ],
+    judgingCriteria: [
+      'Official Points Table: Chicken Dinner / Placement Points + Finish Points',
+      'Tie-breaker: Total Finishes followed by Highest Single-Match Placement',
+    ],
+    prizes: {
+      first: '1st Prize Champion Trophy + Merit Certificate',
+      second: '2nd Prize Shield + Merit Certificate',
+      certificate: 'Official Esports Participation Certificate for all players',
+    },
+    coordinators: [
+      { name: 'K. Sai Charan', phone: '+91 93900 11224', role: 'SPOC' },
+      { name: 'P. Naresh', phone: '+91 94409 88776', role: 'SPOC' },
+    ],
+    iconName: 'Crosshair',
+    gradient: 'from-emerald-700 to-green-800',
   },
   {
     id: 'arvr-gaming-hub',

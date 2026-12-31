@@ -17,6 +17,7 @@ import {
   Crosshair,
   Gamepad2,
   Bot,
+  Music,
   Users,
   Calendar,
   MapPin,
@@ -48,6 +49,7 @@ const ICON_MAP: Record<string, React.ElementType> = {
   Crosshair,
   Gamepad2,
   Bot,
+  Music,
 };
 
 export const EventCard: React.FC<EventCardProps> = ({

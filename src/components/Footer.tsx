@@ -87,6 +87,7 @@ export const Footer: React.FC<FooterProps> = ({ facultyCoordinator }) => {
               <li>• Technical: Web Designing &amp; AI Visual Genius</li>
               <li>• Non-Tech: Video Contest &amp; Treasure Hunt</li>
               <li>• Non-Tech: Business Quiz &amp; Logo Identification</li>
+              <li>• Non-Tech: Dance Competition, Free Fire &amp; BGMI</li>
               <li>• Special Attraction: AR/VR Gaming Hub (Solo)</li>
             </ul>
           </div>

@@ -6,7 +6,7 @@
 ---
 
 ## 🌟 Overview
-**AAROHAN_2K26** is the official registration portal for the national symposium organized by Mother Theresa Institute of Engineering and Technology. The platform delivers an engaging cyber/neon festival UI, interactive event breakdowns, live countdown, dynamic fee calculator, integrated UPI payment flow, printable digital E-Ticket generation, and a **hidden, connected Admin Console (`/admin`)** to track participants, verify payments, and export registration records to Excel/CSV.
+**AAROHAN_2K26** is the official registration portal for the national symposium organized by Mother Theresa Institute of Engineering and Technology. The platform delivers an engaging cyber/neon festival UI, interactive event breakdowns, live countdown, dynamic fee calculator, integrated UPI payment flow, printable digital E-Ticket generation, and a admin account to track participants, verify payments, and export registration records to Excel/CSV.
 
 ---
 

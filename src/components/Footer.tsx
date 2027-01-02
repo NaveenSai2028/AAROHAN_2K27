@@ -44,7 +44,7 @@ export const Footer: React.FC<FooterProps> = ({ facultyCoordinator }) => {
             </p>
             <div className="flex items-center gap-2 text-emerald-800 font-bold text-xs pt-1">
               <Calendar className="w-4 h-4 text-emerald-600" />
-              <span>22nd &amp; 23rd January, 2027</span>
+              <span>29th &amp; 30th January, 2027</span>
             </div>
           </div>
 

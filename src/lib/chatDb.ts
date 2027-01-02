@@ -60,7 +60,7 @@ export function buildInitialMessages(): ChatMessage[] {
       senderRole: 'ADMIN',
       isPinned: true,
       content:
-        'Welcome to the Official AAROHAN-2K27 Announcements & Event Groups Hub!\n\nDates: 22nd & 23rd January, 2027\nCentral Registration & Inauguration: APJ Block - Auditorium\nEvent Blocks: Vishveshwarya Block (Rooms 302, 303, 304, 305, 314) & APJ Block (Rooms 110, 111, 210, 211, 310, 311)\n\nAll official schedule updates, room allotments, reporting times, and result notices will be posted here live by the Fest Organizing Committee.',
+        'Welcome to the Official AAROHAN-2K27 Announcements & Event Groups Hub!\n\nDates: 29th & 30th January, 2027\nCentral Registration & Inauguration: APJ Block - Auditorium\nEvent Blocks: Vishveshwarya Block (Rooms 302, 303, 304, 305, 314) & APJ Block (Rooms 110, 111, 210, 211, 310, 311)\n\nAll official schedule updates, room allotments, reporting times, and result notices will be posted here live by the Fest Organizing Committee.',
       createdAt: new Date(baseTime).toISOString(),
     },
     {
@@ -69,7 +69,7 @@ export function buildInitialMessages(): ChatMessage[] {
       senderName: 'AAROHAN-2K27 Admin',
       senderRole: 'ADMIN',
       content:
-        'Special Attraction Alert: AR/VR Gaming Hub is open on BOTH Days (22nd & 23rd January, 2027) at Vishveshwarya Block - Room 314! Registration fee is ₹50/- (Solo Only). Check the AR/VR Gaming Hub group on the left for live updates.',
+        'Special Attraction Alert: AR/VR Gaming Hub is open on BOTH Days (29th & 30th January, 2027) at Vishveshwarya Block - Room 314! Registration fee is ₹50/- (Solo Only). Check the AR/VR Gaming Hub group on the left for live updates.',
       createdAt: new Date(baseTime + 3600000).toISOString(),
     },
   ];

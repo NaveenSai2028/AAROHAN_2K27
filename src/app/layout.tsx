@@ -17,7 +17,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: 'AAROHAN_2K27 | Technical & Cultural Fest - Mother Theresa Institute of Engineering and Technology',
   description:
-    'Official Portal for AAROHAN-2K27 organized by Mother Theresa Institute of Engineering and Technology on 22nd & 23rd January, 2027. Register for Paper Presentation, Poster Presentations, Technical Quiz, Coding Contest, Web Designing, Robo Race, Project Expo, Dance Competition, Free Fire, BGMI, AR/VR Gaming Hub, Treasure Hunt, and more!',
+    'Official Portal for AAROHAN-2K27 organized by Mother Theresa Institute of Engineering and Technology on 29th & 30th January, 2027. Register for Paper Presentation, Poster Presentations, Technical Quiz, Coding Contest, Web Designing, Robo Race, Project Expo, Dance Competition, Free Fire, BGMI, AR/VR Gaming Hub, Treasure Hunt, and more!',
   keywords: [
     'AAROHAN_2K27',
     'AAROHAN 2027',

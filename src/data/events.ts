@@ -11,7 +11,7 @@ export const FEST_DETAILS = {
   collegeAccreditation:
     'Approved by AICTE & Affiliated to JNTUA, Anantapuramu, Accredited by NBA (ECE & CSE) & NAAC with A+ Grade • An ISO 9001:2015 Certified Institute',
   collegeTag: 'Mother Theresa Institute of Engineering and Technology',
-  dates: '22nd & 23rd January, 2027',
+  dates: '29th & 30th January, 2027',
   venue: 'Vishveshwarya Block & APJ Block, MTIEAT Campus, Palamaner - 517408',
   upiId: 'aarohan2k27@sbi',
   upiNumber: '+91 94942 67890',
@@ -44,7 +44,7 @@ export const EVENTS: EventItem[] = [
       max: 2,
       description: '1 to 2 members (₹200/- per team)',
     },
-    date: '22nd January, 2027',
+    date: '29th January, 2027',
     time: '10:30 AM - 01:30 PM',
     venue: 'Vishveshwarya Block - Rooms 302, 303 & 304',
     rules: [
@@ -101,7 +101,7 @@ export const EVENTS: EventItem[] = [
       max: 2,
       description: '1 to 2 members (₹200/- per team)',
     },
-    date: '22nd January, 2027',
+    date: '29th January, 2027',
     time: '10:30 AM - 01:30 PM',
     venue: 'Vishveshwarya Block - Rooms 304 & 305',
     rules: [
@@ -156,7 +156,7 @@ export const EVENTS: EventItem[] = [
       max: 5,
       description: '1 to 5 members (₹500/- per team)',
     },
-    date: '22nd & 23rd January, 2027',
+    date: '29th & 30th January, 2027',
     time: '09:30 AM - 04:00 PM (Both Days)',
     venue: 'Vishveshwarya Block - Rooms 302 & 303',
     rules: [
@@ -212,7 +212,7 @@ export const EVENTS: EventItem[] = [
       max: 2,
       description: '1 to 2 members (₹200/- per team)',
     },
-    date: '22nd & 23rd January, 2027',
+    date: '29th & 30th January, 2027',
     time: '11:00 AM - 04:00 PM (Both Days)',
     venue: 'Vishveshwarya Block - Room 302 & Arena Track',
     rules: [
@@ -268,7 +268,7 @@ export const EVENTS: EventItem[] = [
       max: 2,
       description: '1 to 2 members (₹200/- per team)',
     },
-    date: '22nd January, 2027',
+    date: '29th January, 2027',
     time: '02:00 PM - 05:00 PM',
     venue: 'APJ Block - Rooms 110 & 111',
     rules: [
@@ -320,7 +320,7 @@ export const EVENTS: EventItem[] = [
       max: 2,
       description: '1 to 2 members (₹200/- per team)',
     },
-    date: '22nd January, 2027',
+    date: '29th January, 2027',
     time: '02:00 PM - 04:30 PM',
     venue: 'Vishveshwarya Block - Room 314 (Coding Lab)',
     rules: [
@@ -374,7 +374,7 @@ export const EVENTS: EventItem[] = [
       max: 2,
       description: '1 to 2 members (₹200/- per team)',
     },
-    date: '22nd January, 2027',
+    date: '29th January, 2027',
     time: '10:30 AM - 01:00 PM',
     venue: 'Vishveshwarya Block - Room 314 (Coding Lab)',
     rules: [
@@ -429,7 +429,7 @@ export const EVENTS: EventItem[] = [
       max: 2,
       description: '1 to 2 members (₹200/- per team)',
     },
-    date: '22nd January, 2027',
+    date: '29th January, 2027',
     time: '02:30 PM - 04:30 PM',
     venue: 'Vishveshwarya Block - Room 305',
     rules: [
@@ -485,7 +485,7 @@ export const EVENTS: EventItem[] = [
       max: 2,
       description: '1 to 2 members (₹200/- per team)',
     },
-    date: '23rd January, 2027',
+    date: '30th January, 2027',
     time: '10:30 AM - 01:30 PM',
     venue: 'APJ Block - Room 210',
     rules: [
@@ -539,7 +539,7 @@ export const EVENTS: EventItem[] = [
       max: 2,
       description: '1 to 2 members (₹200/- per team)',
     },
-    date: '23rd January, 2027',
+    date: '30th January, 2027',
     time: '01:30 PM - 04:30 PM',
     venue: 'APJ Block - Room 111 & Central Quadrangle',
     rules: [
@@ -590,7 +590,7 @@ export const EVENTS: EventItem[] = [
       max: 2,
       description: '1 to 2 members (₹200/- per team)',
     },
-    date: '22nd January, 2027',
+    date: '29th January, 2027',
     time: '11:30 AM - 02:00 PM',
     venue: 'APJ Block - Room 310',
     rules: [
@@ -642,7 +642,7 @@ export const EVENTS: EventItem[] = [
       max: 2,
       description: '1 to 2 members (₹200/- per team)',
     },
-    date: '22nd January, 2027',
+    date: '29th January, 2027',
     time: '11:30 AM - 01:00 PM',
     venue: 'APJ Block - Room 211',
     rules: [
@@ -693,7 +693,7 @@ export const EVENTS: EventItem[] = [
       max: 4,
       description: '1 to 4 members (₹200/- per team)',
     },
-    date: '22nd January, 2027',
+    date: '29th January, 2027',
     time: '02:00 PM - 05:00 PM',
     venue: 'APJ Block - Auditorium',
     rules: [
@@ -749,7 +749,7 @@ export const EVENTS: EventItem[] = [
       max: 2,
       description: '1 to 2 members (₹200/- per team)',
     },
-    date: '22nd January, 2027',
+    date: '29th January, 2027',
     time: '02:00 PM - 05:00 PM',
     venue: 'APJ Block - Room 311',
     rules: [
@@ -803,7 +803,7 @@ export const EVENTS: EventItem[] = [
       max: 2,
       description: '1 to 2 members (₹200/- per team)',
     },
-    date: '23rd January, 2027',
+    date: '30th January, 2027',
     time: '02:00 PM - 05:00 PM',
     venue: 'APJ Block - Rooms 310 & 311',
     rules: [
@@ -858,13 +858,13 @@ export const EVENTS: EventItem[] = [
       max: 1,
       description: 'Solo Only (₹50/-)',
     },
-    date: '22nd & 23rd January, 2027',
+    date: '29th & 30th January, 2027',
     time: '10:00 AM - 05:00 PM (Both Days)',
     venue: 'Vishveshwarya Block - Room 314 (AR/VR Experience Zone)',
     rules: [
       'Open for Individual (Solo) participation only.',
       'Registration fee is ₹50/- fixed.',
-      'Available across both fest days: 22nd & 23rd January, 2027.',
+      'Available across both fest days: 29th & 30th January, 2027.',
       'Handle VR headsets, motion controllers, and AR sensors with utmost care.',
       'Each gameplay session slot lasts 10–15 minutes per participant.',
       'Overall leaderboard scores decide the Arena Champions.',

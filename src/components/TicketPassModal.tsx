@@ -171,7 +171,7 @@ export const TicketPassModal: React.FC<TicketPassModalProps> = ({
                       Mother Theresa Institute of Engineering and Technology (UGC-Autonomous)
                     </p>
                     <p className="text-[10px] sm:text-[11px] text-emerald-200/90 font-medium">
-                      Palamaner, Chittoor Dist., AP • 22nd &amp; 23rd January, 2027
+                      Palamaner, Chittoor Dist., AP • 29th &amp; 30th January, 2027
                     </p>
                   </div>
                 </div>
@@ -228,7 +228,7 @@ export const TicketPassModal: React.FC<TicketPassModalProps> = ({
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-emerald-800 pt-0.5">
                     <span className="inline-flex items-center gap-1">
                       <Calendar className="w-3.5 h-3.5 text-emerald-700" />
-                      {eventMeta?.date || '22nd & 23rd Jan 2027'}
+                      {eventMeta?.date || '29th & 30th Jan 2027'}
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <MapPin className="w-3.5 h-3.5 text-emerald-700" />
@@ -393,7 +393,7 @@ export const TicketPassModal: React.FC<TicketPassModalProps> = ({
                   Gate Entry &amp; Reporting Guidelines:
                 </p>
                 <p>• Bring this Digital E-Pass (printed or on phone) along with your College ID card.</p>
-                <p>• Reporting time: 08:30 AM on 22nd &amp; 23rd January 2027 at APJ Block Auditorium (Central Registration Desk).</p>
+                <p>• Reporting time: 08:30 AM on 29th &amp; 30th January 2027 at APJ Block Auditorium (Central Registration Desk).</p>
               </div>
             </div>
           </div>

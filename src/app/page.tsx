@@ -95,7 +95,7 @@ export default function HomePage() {
           </h2>
 
           <p className="text-xs sm:text-base text-emerald-900/90 leading-relaxed max-w-3xl mx-auto mb-8 sm:mb-10 font-normal">
-            <strong>Mother Theresa Institute of Engineering and Technology (UGC-Autonomous)</strong> is organizing the Technical and Cultural Fest <strong>AAROHAN-2K27</strong> on <strong>22nd &amp; 23rd January, 2027</strong> at our campus in Melumoi (Post), Palamaner-517408, Chittoor District, Andhra Pradesh. This fest unites collegiate visionaries, coders, research scholars, creative artists, and gaming enthusiasts for two days of competition and brilliance.
+            <strong>Mother Theresa Institute of Engineering and Technology (UGC-Autonomous)</strong> is organizing the Technical and Cultural Fest <strong>AAROHAN-2K27</strong> on <strong>29th &amp; 30th January, 2027</strong> at our campus in Melumoi (Post), Palamaner-517408, Chittoor District, Andhra Pradesh. This fest unites collegiate visionaries, coders, research scholars, creative artists, and gaming enthusiasts for two days of competition and brilliance.
           </p>
 
           {/* Clean Metric Cards - NO CASH PRIZE */}
@@ -239,7 +239,7 @@ export default function HomePage() {
               Event Timeline
             </h2>
             <p className="text-xs text-emerald-900/80 mt-1">
-              Scheduled on 22nd &amp; 23rd January, 2027.
+              Scheduled on 29th &amp; 30th January, 2027.
             </p>
 
             <div className="flex sm:inline-flex w-full sm:w-auto p-1 rounded-xl bg-white border border-[#c2e2c6] mt-4 shadow-sm">
@@ -251,7 +251,7 @@ export default function HomePage() {
                     : 'text-emerald-900 hover:bg-emerald-50'
                 }`}
               >
-                Day 1 • 22nd Jan 2027
+                Day 1 • 29th Jan 2027
               </button>
               <button
                 onClick={() => setScheduleDay(2)}
@@ -261,7 +261,7 @@ export default function HomePage() {
                     : 'text-emerald-900 hover:bg-emerald-50'
                 }`}
               >
-                Day 2 • 23rd Jan 2027
+                Day 2 • 30th Jan 2027
               </button>
             </div>
           </div>

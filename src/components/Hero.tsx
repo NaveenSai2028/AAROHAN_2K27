@@ -14,7 +14,7 @@ interface HeroProps {
 export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onViewEvent, events = EVENTS }) => {
   const roboEvent = events.find((e) => e.id === 'robo-race');
   const arvrEvent = events.find((e) => e.id === 'arvr-gaming-hub');
-  const targetDate = new Date('2027-01-22T09:00:00+05:30').getTime();
+  const targetDate = new Date('2027-01-29T09:00:00+05:30').getTime();
 
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
@@ -67,7 +67,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onViewEvent, events 
                   Technical Day
                 </span>
                 <span className="px-2.5 py-1 rounded-full bg-white/95 text-emerald-900 text-[10px] font-black uppercase tracking-wider shadow-sm">
-                  Both Days • 22 &amp; 23 Jan
+                  Both Days • 29 &amp; 30 Jan
                 </span>
               </div>
 
@@ -142,7 +142,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onViewEvent, events 
             <div className="flex items-center justify-center mb-6 sm:mb-7">
               <div className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-2xl bg-white border border-[#c2e2c6] shadow-sm text-xs sm:text-sm text-emerald-950">
                 <Calendar className="w-4 h-4 text-emerald-600" />
-                <span className="font-bold">22nd &amp; 23rd January, 2027</span>
+                <span className="font-bold">29th &amp; 30th January, 2027</span>
               </div>
             </div>
 
@@ -213,7 +213,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onViewEvent, events 
                   Special Attraction
                 </span>
                 <span className="px-2.5 py-1 rounded-full bg-white/95 text-emerald-800 text-[10px] font-black uppercase tracking-wider shadow-sm">
-                  Both Days • 22 &amp; 23 Jan
+                  Both Days • 29 &amp; 30 Jan
                 </span>
               </div>
 

@@ -102,7 +102,7 @@ async function buildScenarioContent(ctx: EmailContextInput) {
         ctx.issueReason ||
         'Your UPI payment and 12-digit UTR have been verified by the AAROHAN-2K27 Admin Desk. Your Digital VIP E-Pass is now active for gate check-in.';
       actionSteps =
-        'Report by 08:30 AM at APJ Block Auditorium (Central Registration Desk) on 22nd / 23rd January 2027 with your College ID card.';
+        'Report by 08:30 AM at APJ Block Auditorium (Central Registration Desk) on 29th / 30th January 2027 with your College ID card.';
       break;
 
     case 'duplicate_upi':
@@ -235,7 +235,7 @@ async function buildScenarioContent(ctx: EmailContextInput) {
     </div>
 
     <div style="padding:14px 28px;background:#f4fbf5;border-top:1px solid #d6eed9;font-size:11px;color:#166534;text-align:center;">
-      AAROHAN-2K27 • 22nd &amp; 23rd January, 2027 • Mother Theresa Institute of Engineering and Technology, Palamaner
+      AAROHAN-2K27 • 29th &amp; 30th January, 2027 • Mother Theresa Institute of Engineering and Technology, Palamaner
     </div>
   </div>
 </body>
